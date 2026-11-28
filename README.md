@@ -9,7 +9,7 @@ Kleine Spiele für Kinder – zum Ausprobieren im Browser, gemacht fürs iPad.
 - **Farbenfroh-Farm** – Züchte Kaninchen, Hühner, Schafe und Ponys – und entdecke die Sagen-Tiere aus Opas Zuchtbuch.
 - **Pfotenhof** – Hilf Tante Resi im Tierheim: Tiere pflegen, ihr Vertrauen gewinnen und ein Zuhause finden. *(bald)*
 - **Spurensucher** – Als Junior-Ranger Spuren lesen, Tiere fotografieren und den Bartgeier Fini finden. *(bald)*
-- **Tiergarten-Baumeister** – Gehege wie Puzzleteile legen, damit jedes Tier glücklich ist. *(bald)*
+- **Tiergarten-Baumeister** – Gehege wie Puzzleteile legen, damit jedes Tier glücklich ist.
 - **Die Tierbande** – Eichhörnchen Flitz und Dachs Brummer retten zu zweit die Igelkinder. *(bald)*
 - **Klappers große Reise** – Flieg als junger Storch von Rust bis nach Afrika – mit Freunden und viel Aufwind. *(bald)*
 
