@@ -1,0 +1,3038 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#7fbf4c">
+<title>Bello hütet!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* stil.css */
+/* Optik nach dem Mockup-Baukasten (pitch/mockups/kit.css), Masse in rem.
+   1rem = 16px bei iPad quer; die Schriftgroesse von <html> setzt das Skript je nach Bildschirm. */
+:root {
+  --ink: #23302a;
+  --ink-soft: #5b665f;
+  --paper: #fffaf0;
+  --paper-2: #f3ead6;
+  --line: #23302a;
+  --gold: #f5b731;
+  --gold-dark: #c98a0c;
+  --ok: #3f9b4c;
+  --warn: #e0533d;
+  --sky: #8fd0f0;
+  --f-titel: "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --f-text: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --sicher-l: env(safe-area-inset-left, 0px);
+  --sicher-r: env(safe-area-inset-right, 0px);
+  --sicher-o: env(safe-area-inset-top, 0px);
+  --sicher-u: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden; position: fixed; inset: 0;
+  background: #7fbf4c; color: var(--ink);
+  font-family: var(--f-text); -webkit-font-smoothing: antialiased;
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+canvas#leinwand { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.versteckt { display: none !important; }
+.f, .h, .lbl, .nr { font-family: var(--f-titel); }
+
+/* ---------- Bausteine (wie kit.css) ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: .6rem; height: 3.5rem; padding: 0 1.35rem 0 .5rem;
+  background: var(--paper); border: .25rem solid var(--line); border-radius: 1.9rem;
+  font-family: var(--f-titel); font-weight: 600; font-size: 1.75rem; color: var(--ink);
+  box-shadow: 0 .31rem 0 rgba(0,0,0,.25); white-space: nowrap;
+}
+.pill .ico { width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); flex: none; }
+.pill .ico svg { width: 2.1rem; height: 2.1rem; display: block; }
+.btn {
+  display: inline-grid; place-items: center; min-width: 5.5rem; height: 5.5rem; padding: 0 1.6rem; border-radius: 2.75rem;
+  font-family: var(--f-titel); font-weight: 600; font-size: 1.9rem; color: #fff; letter-spacing: .03rem;
+  background: var(--ok); border: .25rem solid var(--line); box-shadow: 0 .44rem 0 var(--line);
+  text-shadow: 0 .12rem 0 rgba(0,0,0,.25); transition: transform .08s, box-shadow .08s;
+}
+.btn:active { transform: translateY(.3rem); box-shadow: 0 .14rem 0 var(--line); }
+.btn.gold { background: var(--gold); color: var(--ink); text-shadow: none; }
+.btn.red { background: var(--warn); }
+.btn.white { background: var(--paper); color: var(--ink); text-shadow: none; }
+.btn.rund { width: 5.5rem; padding: 0; }
+.btn.klein { height: 4rem; min-width: 4rem; width: 4rem; font-size: 1.5rem; border-radius: 2rem; padding: 0; box-shadow: 0 .31rem 0 var(--line); }
+.btn.klein svg { width: 1.75rem; height: 1.75rem; display: block; }
+.btn.gross { height: 6rem; font-size: 2.6rem; padding: 0 3rem; border-radius: 3rem; }
+.panel { background: var(--paper); border: .25rem solid var(--line); border-radius: 1.75rem; box-shadow: 0 .5rem 0 rgba(0,0,0,.22); padding: 1.4rem 1.6rem; }
+.h { font-weight: 600; font-size: 1.9rem; line-height: 1.1; }
+.small { font-size: 1.25rem; line-height: 1.3; font-weight: 700; color: var(--ink-soft); }
+.lbl { font-weight: 600; font-size: 1.5rem; }
+.bar { height: 1.6rem; border-radius: .9rem; background: #e6dcc6; border: .25rem solid var(--line); overflow: hidden; position: relative; }
+.bar i { display: block; height: 100%; background: var(--ok); border-radius: .6rem 0 0 .6rem; box-shadow: inset 0 -.3rem 0 rgba(0,0,0,.15), inset 0 .3rem 0 rgba(255,255,255,.3); transition: width .3s, background-color .3s; }
+.bubble { background: var(--paper); border: .25rem solid var(--line); border-radius: 1.6rem; padding: 1rem 1.4rem; font-weight: 800; font-size: 1.5rem; line-height: 1.25; position: relative; box-shadow: 0 .38rem 0 rgba(0,0,0,.2); }
+.title-banner { font-family: var(--f-titel); font-weight: 700; color: #fff; -webkit-text-stroke: .6rem var(--line); paint-order: stroke fill; letter-spacing: .06rem; }
+
+.schirm { position: fixed; inset: 0; overflow: hidden; }
+.schirm > .bild { position: absolute; inset: 0; }
+.schirm > .bild > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- Schalter ---------- */
+.schalter { display: inline-flex; align-items: center; gap: .8rem; cursor: pointer; background: var(--paper); border: .25rem solid var(--line); border-radius: 1.6rem; padding: .6rem 1.1rem .6rem .6rem; box-shadow: 0 .31rem 0 rgba(0,0,0,.22); text-align: left; }
+.schalter .knubbel { flex: none; width: 4rem; height: 2.4rem; border-radius: 1.2rem; background: #d9cfb8; border: .22rem solid var(--line); position: relative; transition: background .2s; }
+.schalter .knubbel::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: #fff; border: .2rem solid var(--line); transition: left .2s; }
+.schalter.an .knubbel { background: var(--ok); }
+.schalter.an .knubbel::after { left: 1.75rem; }
+.schalter .txt { display: flex; flex-direction: column; }
+.schalter b { font-family: var(--f-titel); font-weight: 600; font-size: 1.4rem; line-height: 1.1; }
+.schalter small { font-size: 1rem; font-weight: 700; color: var(--ink-soft); line-height: 1.2; }
+.schalter.klein { padding: .4rem .9rem .4rem .4rem; }
+
+/* ---------- Titel ---------- */
+.titelInhalt { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; padding: calc(4vh + var(--sicher-o)) 1rem 1rem; pointer-events: none; }
+.titelInhalt > * { pointer-events: auto; }
+.logo { font-family: var(--f-titel); font-weight: 700; font-size: 7rem; line-height: 1; color: #fff; -webkit-text-stroke: 1rem var(--line); paint-order: stroke fill; letter-spacing: .1rem; text-shadow: 0 .6rem 0 rgba(0,0,0,.18); text-align: center; }
+.logo .ruf { color: var(--gold); }
+.unterzeile { margin-top: .6rem; font-family: var(--f-titel); font-weight: 600; font-size: 1.7rem; color: var(--ink); background: rgba(255,250,240,.85); border-radius: 1.2rem; padding: .25rem 1.1rem; }
+.titelKnoepfe { margin-top: 4vh; margin-bottom: auto; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+.schalterReihe { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.tonKnopf { position: absolute; right: calc(1.5rem + var(--sicher-r)); top: calc(1.4rem + var(--sicher-o)); }
+body.hoch .titelInhalt { padding-top: calc(6vh + var(--sicher-o)); }
+body.hoch .logo { font-size: 4.6rem; -webkit-text-stroke-width: .75rem; }
+body.hoch .unterzeile { font-size: 1.35rem; }
+body.hoch .schalterReihe { flex-direction: column; align-items: stretch; }
+
+/* ---------- Karte ---------- */
+.hudOben { position: absolute; left: calc(1.5rem + var(--sicher-l)); right: calc(1.5rem + var(--sicher-r)); top: calc(1.4rem + var(--sicher-o)); display: flex; align-items: flex-start; justify-content: space-between; gap: .9rem; pointer-events: none; }
+.hudOben > * { pointer-events: auto; }
+.karteOben { justify-content: flex-start; align-items: center; }
+.infokarte { position: absolute; right: calc(1.5rem + var(--sicher-r)); top: calc(6.5rem + var(--sicher-o)); width: 23.5rem; display: flex; flex-direction: column; gap: .9rem; transition: transform .25s, opacity .25s; }
+.infoPanel { display: flex; flex-direction: column; gap: .7rem; }
+.nr { font-weight: 600; font-size: 1.25rem; color: #4E8B3A; letter-spacing: .06rem; text-transform: uppercase; }
+.infoTitel { font-size: 2.1rem; }
+.vorschau { height: 9.4rem; border-radius: 1.1rem; border: .25rem solid var(--line); overflow: hidden; position: relative; background: #8cc65a; }
+.vorschau svg { width: 100%; height: 100%; display: block; }
+.ziel { display: flex; align-items: center; gap: .75rem; font-weight: 800; font-size: 1.3rem; line-height: 1.2; margin: .15rem 0; }
+.ziel svg { flex: none; width: 1.9rem; height: 1.9rem; }
+.neu { font-weight: 700; }
+.losKnopf { font-size: 2.1rem; height: 5.25rem; width: 100%; }
+.levelPunkt { cursor: pointer; }
+body.hoch .infokarte { left: calc(1rem + var(--sicher-l)); right: calc(1rem + var(--sicher-r)); top: auto; bottom: calc(1rem + var(--sicher-u)); width: auto; }
+body.hoch .infoPanel { padding: 1rem 1.2rem; gap: .45rem; }
+body.hoch .vorschau { display: none; }
+body.flach .vorschau { display: none; }
+body.flach .infokarte { top: calc(5.4rem + var(--sicher-o)); gap: .6rem; }
+body.flach .infoPanel { padding: .9rem 1.2rem; gap: .35rem; }
+body.flach .losKnopf { height: 4.4rem; }
+
+/* ---------- Spiel-HUD ---------- */
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud > * { pointer-events: auto; }
+#hud .hudOben { pointer-events: none; }
+.zaehler { position: relative; }
+.edelPunkt { display: none; width: 2.4rem; height: 2.4rem; margin-left: .2rem; }
+.edelPunkt.an { display: inline-block; }
+.edelPunkt svg { width: 100%; height: 100%; }
+.sonne { width: 15.6rem; height: 5.75rem; padding: 0; position: relative; pointer-events: none !important; }
+.sonne svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.sonneTxt { position: absolute; left: 0; right: 0; bottom: .3rem; text-align: center; font-size: 1.25rem; }
+.sonne.knapp .sonneTxt { color: var(--warn); animation: puls .8s infinite; }
+@keyframes puls { 50% { transform: scale(1.12); } }
+.ruhe { position: absolute; left: calc(1.5rem + var(--sicher-l)); bottom: calc(1.5rem + var(--sicher-u)); width: 18.75rem; padding: .9rem 1.25rem 1.1rem; display: flex; flex-direction: column; gap: .5rem; pointer-events: none !important; }
+.ruhe .reihe { display: flex; justify-content: space-between; align-items: baseline; }
+.tipp { position: absolute; right: calc(8.4rem + var(--sicher-r)); bottom: calc(1.5rem + var(--sicher-u)); display: flex; align-items: center; gap: .9rem; padding: .75rem 1.4rem .75rem .75rem; transition: opacity .6s; pointer-events: none !important; }
+.tipp.weg { opacity: 0; }
+.ruhe.durchsichtig, .wuff.durchsichtig { opacity: .4; }
+.tipp.durchsichtig:not(.weg) { opacity: .35; }
+.ruhe, .wuff { transition: opacity .25s, transform .08s, box-shadow .08s; }
+.tipp .hand { width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--paper-2); display: grid; place-items: center; flex: none; }
+.tipp .hand svg { width: 2.75rem; height: 2.75rem; }
+.wuff { position: absolute; right: calc(1.5rem + var(--sicher-r)); bottom: calc(1.5rem + var(--sicher-u)); width: 6rem; height: 6rem; border-radius: 50%; background: var(--paper); border: .25rem solid var(--line); box-shadow: 0 .44rem 0 var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; touch-action: none; }
+.wuff:active, .wuff.druck { transform: translateY(.3rem); box-shadow: 0 .14rem 0 var(--line); }
+.wuff .wuffIco svg { width: 3rem; height: 3rem; display: block; margin-top: -.2rem; }
+.wuff .wuffTxt { font-family: var(--f-titel); font-weight: 600; font-size: 1.05rem; line-height: 1; margin-top: -.1rem; }
+.wuff .wuffPunkte { position: absolute; top: -.9rem; left: 50%; transform: translateX(-50%); display: flex; gap: .18rem; }
+.wuff .wuffPunkte i { width: .9rem; height: .9rem; border-radius: 50%; background: var(--gold); border: .18rem solid var(--line); }
+.wuff .wuffPunkte i.leer { background: #d9cfb8; }
+.wuff.luna { right: auto; left: calc(1.5rem + var(--sicher-l)); }
+body.zuZweit .ruhe { left: 50%; transform: translateX(-50%); }
+body.zuZweit .tipp { display: none; }
+.intro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; background: rgba(35,48,42,.25); padding: 1rem; }
+.introKopf { text-align: center; }
+.introKopf .nr { color: #fff; text-shadow: 0 .12rem 0 rgba(0,0,0,.45); font-size: 1.5rem; }
+.introTitel { font-size: 4.2rem; line-height: 1.05; }
+.opa { display: flex; align-items: flex-end; gap: .8rem; max-width: 40rem; }
+.opaKopf { flex: none; width: 6rem; height: 6rem; border-radius: 50%; background: var(--paper); border: .25rem solid var(--line); overflow: hidden; box-shadow: 0 .38rem 0 rgba(0,0,0,.2); }
+.opaKopf svg { width: 100%; height: 100%; display: block; }
+.opaText { font-size: 1.6rem; margin-bottom: 1rem; }
+.opaText::after { content: ""; position: absolute; width: 1.4rem; height: 1.4rem; background: var(--paper); border-left: .25rem solid var(--line); border-bottom: .25rem solid var(--line); transform: rotate(45deg); left: -.85rem; bottom: 1.4rem; }
+.introWeiter { color: #fff; text-shadow: 0 .1rem 0 rgba(0,0,0,.5); animation: puls 1.4s infinite; }
+.meldung { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); background: var(--paper); border: .25rem solid var(--line); border-radius: 1.4rem; padding: .7rem 1.3rem; font-family: var(--f-titel); font-weight: 600; font-size: 1.6rem; box-shadow: 0 .38rem 0 rgba(0,0,0,.2); white-space: nowrap; pointer-events: none !important; animation: rein .3s; }
+@keyframes rein { from { transform: translateX(-50%) scale(.6); opacity: 0; } }
+body.flach .ruhe { width: 13rem; padding: .5rem .9rem .7rem; gap: .3rem; }
+body.flach .tipp { display: none; }
+body.flach .titelInhalt { padding-top: calc(2.5vh + var(--sicher-o)); }
+body.flach .logo { font-size: 5.2rem; }
+body.flach .titelKnoepfe { margin-top: 2.5vh; gap: .9rem; }
+body.schmal .nurBreit, body.flach .nurBreit { display: none; }
+body.schmal .tipp { display: none; }
+body.schmal .sonne { width: 12rem; height: 4.6rem; }
+body.schmal .ruhe { width: 13rem; padding: .5rem .9rem .7rem; gap: .3rem; }
+body.flach .introTitel, body.schmal .introTitel { font-size: 3rem; }
+body.flach .opaText, body.schmal .opaText { font-size: 1.3rem; }
+
+/* ---------- Dialoge ---------- */
+.overlay { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(35,48,42,.45); padding: 1rem; }
+.dialog { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; min-width: 20rem; max-width: 34rem; text-align: center; max-height: 100%; overflow: auto; }
+.dialog .btn { height: 4.6rem; font-size: 1.8rem; }
+.dialogReihe { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.dialogReihe .btn { flex: 1; min-width: 9rem; }
+.ergebnisPanel { padding-top: 1.2rem; animation: hoch .35s cubic-bezier(.2,1.4,.5,1); }
+@keyframes hoch { from { transform: translateY(2rem) scale(.9); opacity: 0; } }
+.ergTitel { font-size: 3.6rem; line-height: 1.05; }
+.ergSterne { display: flex; justify-content: center; gap: .6rem; height: 6.4rem; }
+.ergSterne svg { width: 6rem; height: 6rem; transform: scale(0); }
+.ergSterne svg.zeig { animation: sternPop .45s cubic-bezier(.2,1.6,.5,1) forwards; }
+@keyframes sternPop { from { transform: scale(0) rotate(-40deg); } to { transform: scale(1) rotate(0); } }
+.ergZiele { display: flex; flex-direction: column; gap: .35rem; align-items: flex-start; margin: 0 auto; text-align: left; }
+.ergHinweis:empty { display: none; }
+body.flach .ergTitel { font-size: 2.6rem; }
+body.flach .ergSterne { height: 4.4rem; }
+body.flach .ergSterne svg { width: 4.2rem; height: 4.2rem; }
+body.flach .dialog { gap: .6rem; padding: .9rem 1.4rem; }
+body.flach .dialog .btn { height: 3.8rem; font-size: 1.5rem; }
+
+
+</style>
+</head>
+<body>
+<canvas id="leinwand"></canvas>
+
+<!-- Titelbildschirm -->
+<section id="titel" class="schirm">
+  <div class="bild" id="titelBild"></div>
+  <div class="titelInhalt">
+    <h1 class="logo" id="logo">Bello hütet!</h1>
+    <div class="unterzeile">Ein Hütehund-Abenteuer auf der Alm</div>
+    <div class="titelKnoepfe">
+      <button class="btn gross" id="knopfSpielen">Spielen</button>
+      <div class="schalterReihe">
+        <label class="schalter" id="schHilfe"><span class="knubbel"></span><span class="txt"><b>Hirtenhilfe</b><small>leichter: mehr Zeit, ruhigere Schafe</small></span></label>
+        <label class="schalter" id="schWisch"><span class="knubbel"></span><span class="txt"><b>Wischen</b><small>Finger irgendwo – Bello macht's nach</small></span></label>
+        <label class="schalter" id="schZwei"><span class="knubbel"></span><span class="txt"><b>Zu zweit</b><small>Luna hilft – jeder Finger ein Hund</small></span></label>
+      </div>
+    </div>
+  </div>
+  <button class="btn white rund klein tonKnopf" id="tonTitel" aria-label="Ton"></button>
+</section>
+
+<!-- Almkarte -->
+<section id="karte" class="schirm versteckt">
+  <div class="bild" id="karteBild"></div>
+  <div class="hudOben karteOben">
+    <button class="btn white rund klein" id="karteZurueck" aria-label="Zum Titel"></button>
+    <div class="pill"><span class="ico" id="icoStern"></span><b id="sterneGesamt">0</b></div>
+    <div class="pill"><span class="ico" id="icoKranz"></span><b id="kraenze">0 / 10</b><span class="small nurBreit">Kränze</span></div>
+  </div>
+  <div class="infokarte" id="infokarte">
+    <div class="panel infoPanel">
+      <div class="nr" id="infoNr"></div>
+      <div class="h infoTitel" id="infoTitel"></div>
+      <div class="vorschau" id="infoVorschau"></div>
+      <div id="infoZiele"></div>
+      <div class="small neu" id="infoNeu"></div>
+    </div>
+    <button class="btn losKnopf" id="knopfLos">Los geht’s!</button>
+  </div>
+</section>
+
+<!-- Spiel-HUD -->
+<section id="hud" class="versteckt">
+  <div class="hudOben">
+    <div class="pill zaehler"><span class="ico" id="icoSchaf"></span><b id="zaehler">0 / 0</b><span class="small nurBreit">im Gatter</span><span class="edelPunkt" id="edelHud"></span></div>
+    <div class="panel sonne" id="sonne"><div id="sonneSvg"></div><div class="lbl sonneTxt" id="zeitTxt">noch 2:00</div></div>
+    <button class="btn white rund klein" id="knopfPause" aria-label="Pause"></button>
+  </div>
+  <div class="panel ruhe" id="ruhe">
+    <div class="reihe"><span class="lbl">Ruhe<span class="nurBreit"> in der Herde</span></span><span class="lbl" id="ruheTxt">gut</span></div>
+    <div class="bar"><i id="ruheBalken" style="width:100%"></i></div>
+  </div>
+  <div class="panel tipp" id="tipp">
+    <div class="hand" id="tippIco"></div>
+    <div><div class="lbl" id="tippTitel">Zwei Finger = Bellen</div><div class="small" id="tippText">Schiebt stark – macht aber Unruhe!</div></div>
+  </div>
+  <button class="wuff" id="wuffBello" aria-label="Bello bellt"><span class="wuffIco"></span><span class="wuffTxt">Wuff!</span><span class="wuffPunkte"></span></button>
+  <button class="wuff luna versteckt" id="wuffLuna" aria-label="Luna bellt"><span class="wuffIco"></span><span class="wuffTxt">Wuff!</span><span class="wuffPunkte"></span></button>
+  <div class="intro versteckt" id="intro">
+    <div class="introKopf"><div class="nr" id="introNr"></div><div class="title-banner introTitel" id="introTitel"></div></div>
+    <div class="opa"><div class="opaKopf" id="opaKopf"></div><div class="bubble opaText" id="introText"></div></div>
+    <div class="small introWeiter">Tippen zum Starten</div>
+  </div>
+  <div class="meldung versteckt" id="meldung"></div>
+</section>
+
+<!-- Pause -->
+<section id="pause" class="overlay versteckt">
+  <div class="panel dialog">
+    <div class="h">Pause</div>
+    <button class="btn" id="pWeiter">Weiter</button>
+    <button class="btn gold" id="pNochmal">Nochmal</button>
+    <button class="btn white" id="pKarte">Zur Karte</button>
+    <div class="dialogReihe">
+      <label class="schalter klein" id="pTon"><span class="knubbel"></span><span class="txt"><b>Ton</b></span></label>
+      <label class="schalter klein" id="pZwei"><span class="knubbel"></span><span class="txt"><b>Zu zweit</b></span></label>
+    </div>
+  </div>
+</section>
+
+<!-- Ergebnis -->
+<section id="ergebnis" class="overlay versteckt">
+  <div class="panel dialog ergebnisPanel">
+    <div class="title-banner ergTitel" id="ergTitel">Geschafft!</div>
+    <div class="ergSterne" id="ergSterne"></div>
+    <div class="ergZiele" id="ergZiele"></div>
+    <div class="small ergHinweis" id="ergHinweis"></div>
+    <div class="dialogReihe">
+      <button class="btn gold" id="eNochmal">Nochmal</button>
+      <button class="btn" id="eWeiter">Weiter</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+'use strict';
+// ===== 01-basis.js =====
+// 01-basis.js – Helfer: Mathe, Zufall, SVG-Pfade (wie im Mockup lib.js), Zeichnen, Speicher, Ton.
+
+const TAU = Math.PI * 2;
+const GRAD = Math.PI / 180;
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const glatt = t => t * t * (3 - 2 * t);
+const winkelDiff = (a, b) => { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; };
+
+// Wiederholbarer Zufall (wie M.rng im Mockup)
+const rng = (seed = 1) => { seed = Math.max(1, Math.floor(seed) % 2147483646); return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; };
+// Spielzufall: ebenfalls wiederholbar, damit Bot-Laeufe gleich ausgehen
+let ZUF = rng(12345);
+const zz = (a = 0, b = 1) => a + (b - a) * ZUF();
+
+// ---------- Pfade als SVG-Text (aus pitch/mockups/lib.js) ----------
+const PF = {};
+PF.smooth = (pts, closed = false) => {
+  const p = closed ? [pts[pts.length - 1], ...pts, pts[0], pts[1]] : [pts[0], ...pts, pts[pts.length - 1]];
+  let d = `M${p[1][0]},${p[1][1]}`;
+  for (let i = 1; i < p.length - 2; i++) {
+    const [x0, y0] = p[i - 1], [x1, y1] = p[i], [x2, y2] = p[i + 1], [x3, y3] = p[i + 2];
+    d += ` C${x1 + (x2 - x0) / 6},${y1 + (y2 - y0) / 6} ${x2 - (x3 - x1) / 6},${y2 - (y3 - y1) / 6} ${x2},${y2}`;
+  }
+  return d + (closed ? 'Z' : '');
+};
+PF.blob = (cx, cy, r, n = 8, bump = 0.28, rot = 0) => {
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const a0 = rot + (i / n) * TAU, a1 = rot + ((i + 1) / n) * TAU, am = (a0 + a1) / 2;
+    const x0 = cx + Math.cos(a0) * r, y0 = cy + Math.sin(a0) * r;
+    const x1 = cx + Math.cos(a1) * r, y1 = cy + Math.sin(a1) * r;
+    const xm = cx + Math.cos(am) * r * (1 + bump * 1.6), ym = cy + Math.sin(am) * r * (1 + bump * 1.6);
+    d += (i === 0 ? `M${x0.toFixed(1)},${y0.toFixed(1)}` : '') + ` Q${xm.toFixed(1)},${ym.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+  }
+  return d + 'Z';
+};
+PF.starPath = (cx, cy, R, r = R * 0.48) => {
+  let d = '';
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R;
+    d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ',' + (cy + Math.sin(a) * rr).toFixed(1);
+  }
+  return d + 'Z';
+};
+// Stern als SVG-Text (an = gold, aus = grau)
+PF.star = (cx, cy, R, on = true) =>
+  `<path d="${PF.starPath(cx, cy, R)}" fill="${on ? '#f5b731' : '#d9cfb8'}" stroke="#23302a" stroke-width="${R * 0.16}" stroke-linejoin="round"/>` +
+  (on ? `<path d="${PF.starPath(cx - R * 0.12, cy - R * 0.14, R * 0.42)}" fill="#ffe08a" opacity=".8"/>` : '');
+PF.svg = (w, h, inner, attr = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${attr}>${inner}</svg>`;
+
+// Catmull-Rom-Kurve dicht abtasten (fuer Bach-Kollision, gleiche Kurve wie PF.smooth)
+function kurvePunkte(pts, schritt = 8) {
+  const p = [pts[0], ...pts, pts[pts.length - 1]];
+  const out = [];
+  for (let i = 1; i < p.length - 2; i++) {
+    const [x0, y0] = p[i - 1], [x1, y1] = p[i], [x2, y2] = p[i + 1], [x3, y3] = p[i + 2];
+    const c1x = x1 + (x2 - x0) / 6, c1y = y1 + (y2 - y0) / 6, c2x = x2 - (x3 - x1) / 6, c2y = y2 - (y3 - y1) / 6;
+    const n = Math.max(2, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / schritt));
+    for (let k = 0; k < n; k++) {
+      const t = k / n, u = 1 - t;
+      out.push([u * u * u * x1 + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * x2,
+                u * u * u * y1 + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * y2]);
+    }
+  }
+  out.push(pts[pts.length - 1].slice());
+  return out;
+}
+
+// ---------- Zeichenhelfer fuer Canvas (SVG-Pfadtext → Path2D) ----------
+const PCACHE = new Map();
+function p2(d) { let p = PCACHE.get(d); if (!p) { p = new Path2D(d); if (PCACHE.size < 4000) PCACHE.set(d, p); } return p; }
+function fuell(ctx, d, farbe, alpha = 1) { ctx.globalAlpha = alpha; ctx.fillStyle = farbe; ctx.fill(typeof d === 'string' ? p2(d) : d); ctx.globalAlpha = 1; }
+function zieh(ctx, d, farbe, breite, alpha = 1, cap = 'round') {
+  ctx.globalAlpha = alpha; ctx.strokeStyle = farbe; ctx.lineWidth = breite; ctx.lineCap = cap; ctx.lineJoin = 'round';
+  ctx.stroke(typeof d === 'string' ? p2(d) : d); ctx.globalAlpha = 1;
+}
+function ell(ctx, cx, cy, rx, ry, farbe, alpha = 1, rot = 0, rand = null, randB = 0) {
+  ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(0.01, rx), Math.max(0.01, ry), rot, 0, TAU);
+  ctx.globalAlpha = alpha;
+  if (farbe) { ctx.fillStyle = farbe; ctx.fill(); }
+  if (rand) { ctx.strokeStyle = rand; ctx.lineWidth = randB; ctx.stroke(); }
+  ctx.globalAlpha = 1;
+}
+function kreis(ctx, cx, cy, r, farbe, alpha = 1, rand = null, randB = 0) { ell(ctx, cx, cy, r, r, farbe, alpha, 0, rand, randB); }
+function rrect(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+// Leinwand freigeben (iOS-Safari gibt Canvas-Speicher sonst spaet frei und meldet irgendwann „zu viel Canvas-Speicher“)
+function freigeben(c) { if (c && c.width) { c.width = 0; c.height = 0; } }
+function leinwand(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
+
+// ---------- Speicher (localStorage, alles in try/catch – Spiel laeuft auch ohne) ----------
+const SPEICHER_KEY = 'bello-huetet-v1';
+const STAND = { ziele: [], hilfe: false, zuZweit: false, ton: true, gespielt: 0, wischen: true };
+function ladeStand() {
+  try {
+    const t = window.localStorage && localStorage.getItem(SPEICHER_KEY);
+    if (t) { const o = JSON.parse(t); if (o && typeof o === 'object') Object.assign(STAND, o); }
+  } catch (e) { /* kein Speicher – egal */ }
+  if (!Array.isArray(STAND.ziele)) STAND.ziele = [];
+}
+function speichereStand() {
+  try { localStorage.setItem(SPEICHER_KEY, JSON.stringify(STAND)); } catch (e) { /* egal */ }
+}
+// Bitmaske je Level: 1 = alle Schafe, 2 = wenig gebellt (und keine Kuh), 4 = Edelweiss
+const sterneVon = m => ((m & 1) ? 1 : 0) + ((m & 2) ? 1 : 0) + ((m & 4) ? 1 : 0);
+
+// ---------- Ton (WebAudio, leise, alles synthetisch) ----------
+const TON = { ctx: null, master: null, rausch: null, letzt: {} };
+function tonStart() {
+  if (!STAND.ton) return;
+  try {
+    if (!TON.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      TON.ctx = new AC();
+      TON.master = TON.ctx.createGain();
+      TON.master.gain.value = 0.22;
+      TON.master.connect(TON.ctx.destination);
+      const n = TON.ctx.sampleRate * 1.5, buf = TON.ctx.createBuffer(1, n, TON.ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      TON.rausch = buf;
+    }
+    if (TON.ctx.state === 'suspended') TON.ctx.resume();
+  } catch (e) { TON.ctx = null; }
+}
+function tonAn(an) { STAND.ton = an; speichereStand(); if (an) tonStart(); else if (TON.ctx) { try { TON.ctx.suspend(); } catch (e) { /* egal */ } } }
+
+// Ein Klang; abstand = Mindestzeit zwischen gleichen Klaengen (s)
+function klang(name, opt = {}) {
+  if (!STAND.ton || !TON.ctx || TON.ctx.state !== 'running' || SP.zeitraffer) return;
+  const c = TON.ctx, t = c.currentTime;
+  const ab = { maeh: 0.35, muh: 1.2, pling: 0.06, wuff: 0.1, donner: 1, schritt: 0.2 }[name] || 0.05;
+  if (TON.letzt[name] && t - TON.letzt[name] < ab) return;
+  TON.letzt[name] = t;
+  const vol = opt.vol == null ? 1 : opt.vol;
+  const g = c.createGain(); g.connect(TON.master);
+  const osz = (typ, f) => { const o = c.createOscillator(); o.type = typ; o.frequency.value = f; return o; };
+  try {
+    if (name === 'wuff') {
+      for (const [dt, f] of [[0, 1], [0.17, 0.9]]) {
+        const o = osz('sawtooth', 380 * f), bp = c.createBiquadFilter(), gg = c.createGain();
+        bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = 1.4;
+        o.frequency.setValueAtTime(420 * f, t + dt); o.frequency.exponentialRampToValueAtTime(190 * f, t + dt + 0.11);
+        gg.gain.setValueAtTime(0.0001, t + dt); gg.gain.exponentialRampToValueAtTime(0.9 * vol, t + dt + 0.012); gg.gain.exponentialRampToValueAtTime(0.0001, t + dt + 0.13);
+        o.connect(bp); bp.connect(gg); gg.connect(g); o.start(t + dt); o.stop(t + dt + 0.15);
+      }
+    } else if (name === 'maeh') {
+      const f = opt.hoch ? 520 : 300 + Math.random() * 60;
+      const o = osz('sawtooth', f), lfo = osz('sine', 7.5), lg = c.createGain(), lp = c.createBiquadFilter(), bp = c.createBiquadFilter();
+      lg.gain.value = f * 0.06; lfo.connect(lg); lg.connect(o.frequency);
+      lp.type = 'lowpass'; lp.frequency.value = 1800; bp.type = 'peaking'; bp.frequency.value = 1100; bp.gain.value = 8;
+      o.frequency.setValueAtTime(f * 1.05, t); o.frequency.linearRampToValueAtTime(f * 0.92, t + 0.45);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22 * vol, t + 0.05); g.gain.setValueAtTime(0.2 * vol, t + 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+      o.connect(lp); lp.connect(bp); bp.connect(g); o.start(t); lfo.start(t); o.stop(t + 0.52); lfo.stop(t + 0.52);
+    } else if (name === 'muh') {
+      const o = osz('sawtooth', 120), lp = c.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 520;
+      o.frequency.setValueAtTime(125, t); o.frequency.linearRampToValueAtTime(100, t + 0.9);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35 * vol, t + 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
+      o.connect(lp); lp.connect(g); o.start(t); o.stop(t + 1.05);
+    } else if (name === 'pling') {
+      const st = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24][(opt.n || 0) % 11];
+      const o = osz('sine', 660 * Math.pow(2, st / 12));
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25 * vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+      o.connect(g); o.start(t); o.stop(t + 0.4);
+    } else if (name === 'sieg' || name === 'stern') {
+      const noten = name === 'sieg' ? [0, 4, 7, 12, 16] : [12 + (opt.n || 0) * 4];
+      noten.forEach((st, i) => {
+        const o = osz('triangle', 523 * Math.pow(2, st / 12)), gg = c.createGain(), t0 = t + i * 0.11;
+        gg.gain.setValueAtTime(0.0001, t0); gg.gain.exponentialRampToValueAtTime(0.3 * vol, t0 + 0.02); gg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
+        o.connect(gg); gg.connect(g); o.start(t0); o.stop(t0 + 0.55);
+      });
+    } else if (name === 'schade') {
+      [7, 4, 0].forEach((st, i) => {
+        const o = osz('triangle', 392 * Math.pow(2, st / 12)), gg = c.createGain(), t0 = t + i * 0.2;
+        gg.gain.setValueAtTime(0.0001, t0); gg.gain.exponentialRampToValueAtTime(0.25 * vol, t0 + 0.02); gg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.45);
+        o.connect(gg); gg.connect(g); o.start(t0); o.stop(t0 + 0.5);
+      });
+    } else if (name === 'donner') {
+      const s = c.createBufferSource(), lp = c.createBiquadFilter();
+      s.buffer = TON.rausch; lp.type = 'lowpass'; lp.frequency.value = 160;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1.2 * vol, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.45);
+      s.connect(lp); lp.connect(g); s.start(t); s.stop(t + 1.5);
+    } else if (name === 'tor') {
+      const s = c.createBufferSource(), bp = c.createBiquadFilter();
+      s.buffer = TON.rausch; bp.type = 'bandpass'; bp.frequency.value = 300; bp.Q.value = 3;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5 * vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+      s.connect(bp); bp.connect(g); s.start(t); s.stop(t + 0.3);
+    } else if (name === 'klick') {
+      const o = osz('sine', 880);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12 * vol, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+      o.connect(g); o.start(t); o.stop(t + 0.1);
+    }
+  } catch (e) { /* Ton ist Beiwerk */ }
+}
+
+// ===== 02-sprites.js =====
+// 02-sprites.js – Figuren vorab in Offscreen-Leinwaende zeichnen (Formen aus den Mockups g1/spiel.html).
+// Ein Sprite: { c: Leinwand, ox, oy: Ursprung in Welteinheiten, w, h: Groesse in Welteinheiten }.
+// Aufloesung k = Bildpunkte je Welteinheit (Kameramassstab × devicePixelRatio), wird bei Groessenwechsel neu gebaut.
+
+const SPR = { k: 0 };
+const SCHRIFT_TITEL = '"Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif';
+
+function sprite(w, h, ox, oy, k, mal) {
+  const c = leinwand(w * k, h * k), ctx = c.getContext('2d');
+  ctx.scale(c.width / w, c.height / h);
+  ctx.translate(ox, oy);
+  mal(ctx);
+  return { c, ox, oy, w, h };
+}
+
+// ---------- Schafe (von oben, Blick nach +x) ----------
+const SCHAF_FARBEN = {
+  weiss:  { wolle: '#f8f6ef', rand: '#d2cbb9', hell: '#ffffff', kopf: '#3b3330' },
+  schwarz:{ wolle: '#3c3634', rand: '#242020', hell: '#57504c', kopf: '#151212' },
+  bruno:  { wolle: '#efe7d2', rand: '#c4b898', hell: '#fbf6ea', kopf: '#4a3b33' },
+  lamm:   { wolle: '#fffdf7', rand: '#ddd6c6', hell: '#ffffff', kopf: '#5a4a44' },
+};
+function malSchafKoerper(ctx, f, wolle) {
+  // Wolle; mit wolle = 1.12 etwas zotteliger (Bruno)
+  fuell(ctx, PF.blob(0, 0, 15 * wolle, 8, .2, .3), f.wolle);
+  zieh(ctx, PF.blob(0, 0, 15 * wolle, 8, .2, .3), f.rand, 2.2);
+  fuell(ctx, PF.blob(-3, -3, 7 * wolle, 6, .25, 1), f.hell, .9);
+}
+// Kopf um den Kopfmittelpunkt (im Schaf bei x=21)
+function malSchafKopf(ctx, f, art, extra) {
+  const k = f.kopf;
+  if (extra === 'bruno') { // Hoerner (geschwungen, seitlich)
+    for (const s of [-1, 1]) {
+      zieh(ctx, `M-4,${s * 4} Q-12,${s * 15} -3,${s * 15.5} Q5,${s * 15} 3,${s * 9}`, '#7d6646', 7);
+      zieh(ctx, `M-4,${s * 4} Q-12,${s * 15} -3,${s * 15.5} Q5,${s * 15} 3,${s * 9}`, '#e3d2a8', 4.2);
+    }
+  }
+  if (art === 'gras') { // Kopf gesenkt: kuerzer, Ohren haengen seitlich
+    ell(ctx, 1.5, 0, 7, 6, k);
+    ell(ctx, -3.5, -8.6, 4.6, 2.4, k, 1, -60 * GRAD);
+    ell(ctx, -3.5, 8.6, 4.6, 2.4, k, 1, 60 * GRAD);
+    fuell(ctx, PF.blob(-6.5, 0, 4.2, 5, .3, 0), f.wolle);
+  } else {
+    ell(ctx, 0, 0, 8, 6.5, k);
+    ell(ctx, -3, -8, 4.5, 2.6, k, 1, -35 * GRAD);
+    ell(ctx, -3, 8, 4.5, 2.6, k, 1, 35 * GRAD);
+    fuell(ctx, PF.blob(-6, 0, 4.2, 5, .3, 0), f.wolle);
+    if (art === 'auge') { kreis(ctx, 3, -3, 1.3, '#fff'); kreis(ctx, 3, 3, 1.3, '#fff'); }
+  }
+  if (extra === 'kranz') { // Blumenkranz fuer das Almabtrieb-Finale
+    ctx.beginPath(); ctx.arc(-6, 0, 6.5, 0, TAU); ctx.strokeStyle = '#3f7d48'; ctx.lineWidth = 2.6; ctx.stroke();
+    const fa = ['#e0433a', '#f5b731', '#ffffff', '#6d9eea', '#d98ad8', '#f5b731'];
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; kreis(ctx, -6 + Math.cos(a) * 6.5, Math.sin(a) * 6.5, 2.4, fa[i], 1, '#23302a', .6); }
+  }
+}
+
+// ---------- Hunde (Border Collie von oben, aus dem Mockup) ----------
+const HUND_FARBEN = {
+  bello: { fell: '#1d1b1d', weiss: '#f4f1ea', band: '#e0533d', nase: '#111' },
+  luna:  { fell: '#8a5530', weiss: '#f6efe2', band: '#3f86d6', nase: '#2a1810' },
+};
+// pose: 'lauf0'..'lauf3', 'steh', 'platz', 'schwimm'
+function malHund(ctx, f, pose) {
+  let beine;
+  if (pose.startsWith('lauf')) {
+    const ph = Number(pose[4]) / 4 * TAU, a = Math.sin(ph) * 7, b = Math.cos(ph) * 3;
+    beine = [[18 + a, -14, -30 + a * 3], [18 - a, 14, 20 - a * 3], [-20 - a, -14 + b * .3, 30 - a * 3], [-20 + a, 14, -20 + a * 3]];
+  } else if (pose === 'steh') {
+    beine = [[16, -13, -10], [16, 13, 10], [-20, -14, 15], [-20, 14, -15]];
+  } else if (pose === 'platz') {
+    beine = [[34, -9, -4], [34, 9, 4], [-16, -18, 65], [-16, 18, -65]];
+  } else beine = [];
+  for (const [lx, ly, a] of beine) ell(ctx, lx, ly, 10, 5, f.weiss, 1, a * GRAD, f.fell, 2);
+  if (pose === 'platz') ell(ctx, -2, 0, 33, 17.5, f.fell); else ell(ctx, 0, 0, 34, 16, f.fell);
+  fuell(ctx, 'M14,-14 C26,-12 28,12 14,14 C20,6 20,-6 14,-14z', f.weiss);
+  const hx = pose === 'platz' ? 37 : 34;
+  ctx.save(); ctx.translate(hx - 34, 0);
+  ell(ctx, 34, 0, 14, 12, f.fell);
+  fuell(ctx, 'M30,-2 L50,-3 Q54,0 50,3 L30,2z', f.weiss);
+  ell(ctx, 51, 0, 3.4, 3, f.nase);
+  if (pose === 'platz') { // Ohren angelegt
+    fuell(ctx, 'M29,-9 q-9,-5 -10,-10 q8,0 12,7z', f.fell); fuell(ctx, 'M29,9 q-9,5 -10,10 q8,0 12,-7z', f.fell);
+  } else {
+    fuell(ctx, 'M28,-10 q-6,-10 -2,-14 q6,4 6,12z', f.fell); fuell(ctx, 'M28,10 q-6,10 -2,14 q6,-4 6,-12z', f.fell);
+  }
+  ctx.restore();
+  zieh(ctx, 'M18,-13 C18,-4 18,4 18,13', f.band, 4, 1, 'butt');
+}
+function malRute(ctx, f) { // Drehpunkt (0,0) = Rumpfende
+  zieh(ctx, 'M0,0 C-16,-6 -28,-2 -36,6', f.fell, 10);
+  zieh(ctx, 'M-30,4 l-8,4', f.weiss, 10);
+}
+
+// ---------- Kuh (von oben, im gleichen Stil) ----------
+function malKuhKoerper(ctx) {
+  zieh(ctx, 'M-34,0 Q-42,2 -48,8', '#2a2626', 3);
+  fuell(ctx, PF.blob(-50, 9, 3.5, 5, .3, 0), '#2a2626');
+  ell(ctx, 0, 0, 36, 22, '#f6f3ec', 1, 0, '#cfc6b2', 2.5);
+  fuell(ctx, PF.blob(-13, -7, 9, 6, .25, 1), '#2a2626');
+  fuell(ctx, PF.blob(11, 9, 7.5, 6, .25, 2), '#2a2626');
+  fuell(ctx, PF.blob(-22, 11, 5.5, 5, .2, 3), '#2a2626');
+  fuell(ctx, PF.blob(16, -13, 4.5, 5, .2, 0), '#2a2626');
+  ell(ctx, -6, -6, 10, 6, '#ffffff', .5);
+}
+function malKuhKopf(ctx, art) { // um Kopfmitte (im Koerper bei x=40)
+  ell(ctx, -4, -12.5, 6.5, 3.2, '#2a2626', 1, -30 * GRAD);
+  ell(ctx, -4, 12.5, 6.5, 3.2, '#2a2626', 1, 30 * GRAD);
+  zieh(ctx, 'M1,-8 Q4,-15 9,-16', '#7d6646', 5.5); zieh(ctx, 'M1,8 Q4,15 9,16', '#7d6646', 5.5);
+  zieh(ctx, 'M1,-8 Q4,-15 9,-16', '#efe2c0', 3.2); zieh(ctx, 'M1,8 Q4,15 9,16', '#efe2c0', 3.2);
+  ell(ctx, 0, 0, art === 'gras' ? 12 : 13, 11, '#f6f3ec', 1, 0, '#cfc6b2', 2);
+  fuell(ctx, PF.blob(-3, -4, 4.5, 5, .25, 0), '#2a2626');
+  ell(ctx, art === 'gras' ? 9 : 10, 0, 5.5, 8, '#e8b0a6');
+  kreis(ctx, 12, -3, 1.3, '#9b5a52'); kreis(ctx, 12, 3, 1.3, '#9b5a52');
+  kreis(ctx, -11, 0, 4, '#f2c341', 1, '#9b7414', 1.5); // Glocke
+}
+
+// ---------- Baeume (Laubbaum aus dem Mockup, Laerche dunkler und zackiger) ----------
+function malBaum(ctx, r, seed, typ) {
+  const R = rng(seed);
+  ell(ctx, r * .35, r * .45, r * 1.05, r * .9, '#1d3a12', .22);
+  if (typ === 'laerche') {
+    fuell(ctx, PF.blob(0, 0, r * .92, 11, .34, R() * 6), '#2a6b3a');
+    fuell(ctx, PF.blob(-r * .12, -r * .12, r * .64, 9, .32, R() * 6), '#367f45');
+    fuell(ctx, PF.blob(-r * .26, -r * .26, r * .3, 7, .3, R() * 6), '#5aa45f');
+  } else {
+    fuell(ctx, PF.blob(0, 0, r, 9, .22, R()), '#2f7a3b');
+    fuell(ctx, PF.blob(-r * .15, -r * .15, r * .68, 8, .22, R()), '#3f9149');
+    fuell(ctx, PF.blob(-r * .3, -r * .3, r * .32, 6, .25, R()), '#5aae5c');
+  }
+}
+
+// ---------- Edelweiss (aus dem Mockup) ----------
+function malEdelweiss(ctx) {
+  kreis(ctx, 0, 0, 26, '#fff8c4', .45);
+  for (let i = 0; i < 7; i++) {
+    const a = i / 7 * TAU;
+    ell(ctx, Math.cos(a) * 9, Math.sin(a) * 9, 8, 4.5, '#f6f6f0', 1, a, '#c9cbbd', 1.2);
+  }
+  kreis(ctx, 0, 0, 5, '#e8d36a');
+}
+
+// ---------- Sprechblasen (Text in Fredoka) ----------
+const BLASEN = new Map();
+function blase(text, farbe = '#fffaf0') {
+  const key = text + '|' + farbe + '|' + SPR.k;
+  let b = BLASEN.get(key);
+  if (b) return b;
+  const fs = 15, mess = leinwand(4, 4).getContext('2d');
+  mess.font = `600 ${fs}px ${SCHRIFT_TITEL}`;
+  const tw = mess.measureText(text).width, w = tw + 18, h = fs + 12;
+  b = sprite(w + 6, h + 14, (w + 6) / 2, h + 10, SPR.k, ctx => {
+    ctx.fillStyle = 'rgba(0,0,0,.2)'; rrect(ctx, -w / 2, -h - 6, w, h, 10); ctx.fill();
+    rrect(ctx, -w / 2, -h - 8, w, h, 10); ctx.fillStyle = farbe; ctx.fill();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#23302a'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-6, -9.5); ctx.lineTo(0, -1); ctx.lineTo(6, -9.5); ctx.fillStyle = farbe; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-6, -8); ctx.lineTo(0, -1); ctx.lineTo(6, -8); ctx.stroke();
+    ctx.fillStyle = '#23302a'; ctx.font = `600 ${fs}px ${SCHRIFT_TITEL}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, 0, -h / 2 - 7.5);
+  });
+  BLASEN.set(key, b);
+  return b;
+}
+
+// ---------- alle festen Sprites bauen ----------
+function baueSprites(k) {
+  SPR.k = k;
+  // alte Sprites freigeben
+  const alle = o => { if (!o || typeof o !== 'object') return; if (o.c instanceof HTMLCanvasElement) { freigeben(o.c); return; } for (const v of Object.values(o)) alle(v); };
+  for (const n of ['schafSchatten', 'schaf', 'hund', 'hundSchatten', 'kuh', 'kuhSchatten', 'edelweiss', 'funkel', 'herz', 'staub', 'ausruf', 'ziel', 'welle', 'tropfen', 'pfeil']) alle(SPR[n]);
+  for (const b of BLASEN.values()) freigeben(b.c);
+  for (const b of BAUM_CACHE.values()) freigeben(b.c);
+  BLASEN.clear();
+  BAUM_CACHE.clear();
+  SPR.schafSchatten = sprite(46, 38, 23, 19, k, c => ell(c, 0, 0, 21, 17, '#1d3a12', .22));
+  SPR.schaf = {};
+  for (const v of ['weiss', 'schwarz', 'bruno', 'lamm']) {
+    const f = SCHAF_FARBEN[v], wolle = v === 'bruno' ? 1.1 : 1;
+    SPR.schaf[v] = {
+      koerper: sprite(48, 48, 24, 24, k, c => malSchafKoerper(c, f, wolle)),
+      kopf: sprite(30, 36, 15, 18, k, c => malSchafKopf(c, f, 'normal', v === 'bruno' ? 'bruno' : '')),
+      gras: sprite(30, 36, 15, 18, k, c => malSchafKopf(c, f, 'gras', v === 'bruno' ? 'bruno' : '')),
+      kranz: sprite(30, 36, 15, 18, k, c => malSchafKopf(c, f, 'normal', v === 'bruno' ? 'bruno' : 'kranz')),
+      kranzGras: sprite(30, 36, 15, 18, k, c => malSchafKopf(c, f, 'gras', v === 'bruno' ? 'bruno' : 'kranz')),
+    };
+  }
+  SPR.hund = {};
+  for (const n of ['bello', 'luna']) {
+    const f = HUND_FARBEN[n], o = {};
+    for (const p of ['lauf0', 'lauf1', 'lauf2', 'lauf3', 'steh', 'platz', 'schwimm']) o[p] = sprite(100, 60, 42, 30, k, c => malHund(c, f, p));
+    o.rute = sprite(52, 30, 46, 14, k, c => malRute(c, f));
+    SPR.hund[n] = o;
+  }
+  SPR.hundSchatten = sprite(96, 48, 48, 24, k, c => ell(c, 0, 0, 44, 20, '#1d3a12', .25));
+  SPR.kuh = {
+    koerper: sprite(110, 56, 56, 28, k, malKuhKoerper),
+    kopf: sprite(40, 44, 18, 22, k, c => malKuhKopf(c, 'normal')),
+    gras: sprite(40, 44, 18, 22, k, c => malKuhKopf(c, 'gras')),
+  };
+  SPR.kuhSchatten = sprite(100, 64, 50, 32, k, c => ell(c, 0, 0, 44, 28, '#1d3a12', .22));
+  SPR.edelweiss = sprite(60, 60, 30, 30, k, malEdelweiss);
+  SPR.funkel = sprite(20, 20, 10, 10, k, c => fuell(c, 'M0,-8 l2.4,5.6 l5.6,2.4 l-5.6,2.4 l-2.4,5.6 l-2.4,-5.6 l-5.6,-2.4 l5.6,-2.4z', '#ffffff'));
+  SPR.herz = sprite(28, 26, 14, 13, k, c => {
+    const d = 'M0,8 C-13,-1 -11,-12 -4,-11.5 C-1,-11 0,-8.5 0,-7 C0,-8.5 1,-11 4,-11.5 C11,-12 13,-1 0,8Z';
+    fuell(c, d, '#e0533d'); zieh(c, d, '#23302a', 2.2); ell(c, -4.5, -6, 2.6, 1.8, '#ffb3a6', .9, -0.5);
+  });
+  SPR.staub = sprite(40, 40, 20, 20, k, c => {
+    const g = c.createRadialGradient(0, 0, 2, 0, 0, 19);
+    g.addColorStop(0, 'rgba(243,234,214,.95)'); g.addColorStop(.6, 'rgba(236,225,196,.55)'); g.addColorStop(1, 'rgba(236,225,196,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(0, 0, 19, 0, TAU); c.fill();
+  });
+  SPR.ausruf = sprite(48, 48, 24, 24, k, c => {
+    kreis(c, 0, 0, 18, '#e0533d', 1, '#23302a', 4); c.fillStyle = '#fff'; rrect(c, -3.2, -11, 6.4, 13, 3); c.fill(); kreis(c, 0, 7, 3.3, '#fff');
+  });
+  SPR.ziel = sprite(76, 76, 38, 38, k, c => { kreis(c, 0, 0, 34, '#fffbe6', .35); kreis(c, 0, 0, 22, '#fffbe6', .55, '#ffffff', 3); });
+  SPR.welle = sprite(44, 22, 22, 11, k, c => { zieh(c, 'M-14,0 q7,-6 14,0 t14,0', '#e6f7ff', 3, .85); });
+  SPR.tropfen = sprite(6, 26, 3, 13, k, c => zieh(c, 'M0,-10 L0,10', '#dcefff', 2.2, .65));
+  // Bello-Kopf (Markierung auf der Karte / Pfeil am Rand)
+  SPR.pfeil = sprite(60, 60, 30, 30, k, c => {
+    kreis(c, 0, 0, 22, '#fffaf0', 1, '#23302a', 4);
+    fuell(c, 'M-9,-10 L11,0 L-9,10 L-4,0Z', '#23302a');
+  });
+}
+
+// Baeume einzeln, nach Groesse/Saat zwischengespeichert
+const BAUM_CACHE = new Map();
+function baumSprite(r, seed, typ) {
+  const key = `${typ}|${r}|${seed}|${SPR.k}`;
+  let s = BAUM_CACHE.get(key);
+  if (!s) { s = sprite(r * 2.95, r * 2.95, r * 1.4, r * 1.4, SPR.k, c => malBaum(c, r, seed, typ)); BAUM_CACHE.set(key, s); }
+  return s;
+}
+
+// ===== 03-level.js =====
+// 03-level.js – die 10 Level des Prototyps (Daten). Welt standardmaessig 1200 × 840 Einheiten.
+//
+// | Nr | Gebiet      | Name                  | Schafe | Zeit | Bellen | Neu / Besonderes                         |
+// |----|-------------|-----------------------|--------|------|--------|------------------------------------------|
+// |  1 | Talwiese    | Der erste Tag         |   8    | 150  |   3    | Lernlevel, freie Wiese                   |
+// |  2 | Talwiese    | Die Blumenwiese       |  12    | 160  |   3    | Baumgruppe in der Mitte, Tor unten       |
+// |  3 | Talwiese    | Opas Kühe             |  14    | 170  |   3    | 3 Kühe – nicht ins Gatter treiben        |
+// |  4 | Bachgraben  | Die Holzbrücke        |  16    | 180  |   3    | Bach, nur über die Brücke                |
+// |  5 | Bachgraben  | Flocke, das Lamm      |  20    | 200  |   3    | Lamm folgt der Mama, Brücke quer         |
+// |  6 | Lärchenwald | Rußi büxt aus         |  24    | 210  |   3    | schwarzes Schaf haut ab, Waldgasse       |
+// |  7 | Lärchenwald | Nebel im Wald         |  26    | 220  |   4    | Nebel, verstreute Lärchen                |
+// |  8 | Gipfelweide | Bruno, der Sture      |  30    | 230  |   4    | sturer Widder, Felsen, 2 Kühe, Tor links |
+// |  9 | Gipfelweide | Das Gewitter          |  34    | 240  |   4    | Blitz/Donner erschrecken, Bach + Brücke  |
+// | 10 | Almabtrieb  | Ab ins Dorf!          |  40    | 300  |   5    | grosse Welt, alle Sonderschafe, Kränze   |
+//
+// Felder: start {x,y,r} = Herdenmitte/Streuung, hund = Startpunkt Bello, gatter {x,y,w,h,tor:'l'|'r'|'o'|'u',pos,breite},
+// bach {pts, breite}, bruecken [{x,y,ang (Grad, Laufrichtung), len, br}], baeume [[x,y,r]], felsen [[x,y,r]],
+// kuehe [[x,y]], edelweiss [x,y], pfad = Trampelpfad (nur Deko), sog = wie stark die Herde dem Weg folgt (0..1),
+// besondere {russi, bruno, flocke}, wetter 'nebel' | 'gewitter'.
+
+const LEVELS = [
+  {
+    nr: 1, gebiet: 'Talwiese', typ: 'tal', name: 'Der erste Tag',
+    text: 'Lauf hinter die Schafe – sie laufen von dir weg. Treib sie ins Gatter!',
+    neu: 'Halte den Finger hinter die Herde.',
+    schafe: 8, start: { x: 360, y: 480, r: 70 }, hund: { x: 170, y: 570 },
+    gatter: { x: 800, y: 270, w: 250, h: 230, tor: 'l', pos: .5, breite: 130 },
+    baeume: [[60, 110, 55], [175, 50, 44], [1140, 740, 60], [1030, 805, 48], [70, 790, 52], [640, 80, 40], [1150, 160, 46]],
+    felsen: [[620, 660, 30], [668, 694, 18]],
+    edelweiss: [560, 700], pfad: [[360, 480], [560, 440], [800, 385]],
+    zeit: 150, bellMax: 3, sog: .55,
+  },
+  {
+    nr: 2, gebiet: 'Talwiese', typ: 'tal', name: 'Die Blumenwiese',
+    text: 'Die Bäume stehen im Weg. Treib die Schafe außen herum!',
+    neu: 'Neu: Bäume in der Mitte, das Tor ist unten.',
+    schafe: 12, start: { x: 260, y: 620, r: 80 }, hund: { x: 110, y: 730 },
+    gatter: { x: 840, y: 150, w: 260, h: 230, tor: 'u', pos: .5, breite: 130 },
+    baeume: [[560, 430, 52], [640, 520, 40], [490, 330, 36], [60, 90, 50], [1140, 600, 55], [1080, 770, 60], [300, 60, 40], [700, 70, 36]],
+    felsen: [[770, 640, 32], [818, 668, 20]],
+    edelweiss: [800, 580], pfad: [[280, 620], [520, 650], [800, 560], [970, 400]],
+    zeit: 160, bellMax: 3, sog: .5,
+  },
+  {
+    nr: 3, gebiet: 'Talwiese', typ: 'tal', name: 'Opas Kühe',
+    text: 'Das sind meine Kühe! Die gehören nicht ins Gatter.',
+    neu: 'Neu: Kühe – lass sie in Ruhe grasen.',
+    schafe: 14, start: { x: 240, y: 300, r: 80 }, hund: { x: 80, y: 400 },
+    gatter: { x: 860, y: 470, w: 250, h: 240, tor: 'l', pos: .45, breite: 125 },
+    kuehe: [[560, 640], [650, 720], [470, 730]],
+    baeume: [[70, 90, 50], [420, 110, 44], [1130, 120, 55], [1010, 80, 40], [1150, 800, 50], [290, 790, 50]],
+    felsen: [[700, 250, 28]],
+    edelweiss: [745, 205], pfad: [[240, 300], [560, 380], [760, 500], [860, 578]],
+    zeit: 170, bellMax: 3, sog: .45,
+  },
+  {
+    nr: 4, gebiet: 'Bachgraben', typ: 'bach', name: 'Die Holzbrücke',
+    text: 'Schafe mögen kein nasses Fell. Nimm die Brücke!',
+    neu: 'Neu: der Bach – nur über die Brücke.',
+    schafe: 16, start: { x: 200, y: 390, r: 85 }, hund: { x: 80, y: 540 },
+    bach: { pts: [[372, -30], [338, 120], [392, 250], [402, 380], [372, 520], [440, 660], [420, 870]], breite: 80 },
+    bruecken: [{ x: 398, y: 312, ang: -4, len: 190, br: 96 }],
+    gatter: { x: 800, y: 132, w: 290, h: 250, tor: 'l', pos: .48, breite: 120 },
+    baeume: [[40, 40, 60], [150, 20, 48], [70, 150, 38], [1120, 480, 58], [1010, 560, 52], [1120, 650, 64], [930, 700, 50], [1060, 780, 55], [800, 790, 40], [600, 30, 34]],
+    felsen: [[660, 540, 34], [712, 575, 20], [260, 770, 26]],
+    edelweiss: [705, 505], pfad: [[470, 312], [580, 305], [690, 280], [800, 262]],
+    zeit: 180, bellMax: 3, sog: .5,
+  },
+  {
+    nr: 5, gebiet: 'Bachgraben', typ: 'bach', name: 'Flocke, das Lamm',
+    text: 'Flocke ist noch klein. Sie bleibt immer bei ihrer Mama.',
+    neu: 'Neu: Flocke, das Lamm – erschrickt leicht.',
+    schafe: 20, start: { x: 250, y: 690, r: 90 }, hund: { x: 80, y: 770 },
+    bach: { pts: [[-30, 470], [200, 430], [420, 500], [640, 450], [860, 500], [1230, 460]], breite: 84 },
+    bruecken: [{ x: 640, y: 452, ang: 90, len: 196, br: 96 }],
+    gatter: { x: 820, y: 120, w: 280, h: 230, tor: 'l', pos: .72, breite: 120 },
+    baeume: [[100, 120, 55], [230, 80, 42], [1140, 650, 58], [1040, 750, 50], [1150, 810, 45], [480, 790, 46], [50, 300, 40]],
+    felsen: [[380, 640, 30], [520, 250, 28], [560, 280, 18]],
+    edelweiss: [440, 210], besondere: { flocke: true },
+    pfad: [[260, 650], [460, 610], [620, 560], [640, 380], [760, 310], [820, 285]],
+    zeit: 200, bellMax: 3, sog: .45,
+  },
+  {
+    nr: 6, gebiet: 'Lärchenwald', typ: 'wald', name: 'Rußi büxt aus',
+    text: 'Rußi, das schwarze Schaf, haut gern ab. Hol ihn zurück!',
+    neu: 'Neu: Rußi büxt aus.',
+    schafe: 24, start: { x: 210, y: 440, r: 95 }, hund: { x: 60, y: 560 },
+    gatter: { x: 900, y: 300, w: 250, h: 260, tor: 'l', pos: .5, breite: 125 },
+    baeume: [[400, 120, 42], [470, 225, 46], [560, 130, 50], [645, 245, 40], [720, 120, 44], [810, 215, 38], [380, 290, 34], [560, 300, 30],
+             [420, 650, 44], [500, 750, 48], [600, 625, 40], [680, 725, 46], [780, 640, 42], [870, 760, 44], [360, 800, 40],
+             [60, 80, 50], [160, 40, 40], [1150, 120, 50], [1150, 790, 55], [1030, 810, 40], [60, 790, 48]],
+    felsen: [[650, 445, 26]], baumTyp: 'laerche',
+    edelweiss: [610, 190], besondere: { russi: true },
+    pfad: [[210, 440], [450, 455], [700, 445], [900, 430]],
+    zeit: 210, bellMax: 3, sog: .4,
+  },
+  {
+    nr: 7, gebiet: 'Lärchenwald', typ: 'wald', name: 'Nebel im Wald',
+    text: 'So ein Nebel! Hör auf das Mäh, dann findest du die Schafe.',
+    neu: 'Neu: Nebel – du siehst nur, was nah ist.',
+    schafe: 26, start: { x: 230, y: 650, r: 100 }, hund: { x: 70, y: 770 },
+    gatter: { x: 860, y: 140, w: 270, h: 250, tor: 'u', pos: .5, breite: 130 },
+    baeume: [[420, 540, 40], [520, 720, 44], [370, 400, 36], [610, 470, 46], [720, 640, 40], [760, 430, 34], [560, 300, 40], [420, 230, 44],
+             [300, 110, 40], [680, 160, 44], [860, 560, 42], [960, 710, 48], [1110, 560, 40], [160, 300, 44], [110, 470, 36], [1160, 90, 40]],
+    felsen: [[300, 520, 24]], baumTyp: 'laerche',
+    edelweiss: [1100, 690], wetter: 'nebel',
+    pfad: [[230, 650], [480, 620], [660, 560], [850, 480], [995, 410]],
+    zeit: 220, bellMax: 4, sog: .42,
+  },
+  {
+    nr: 8, gebiet: 'Gipfelweide', typ: 'gipfel', name: 'Bruno, der Sture',
+    text: 'Bruno ist ein sturer Widder. Bei ihm musst du ganz nah ran.',
+    neu: 'Neu: Bruno, der sture Widder.',
+    schafe: 30, start: { x: 900, y: 560, r: 105 }, hund: { x: 1110, y: 720 },
+    gatter: { x: 90, y: 250, w: 260, h: 250, tor: 'r', pos: .55, breite: 125 },
+    kuehe: [[560, 490], [630, 540]],
+    felsen: [[600, 300, 36], [650, 340, 22], [470, 620, 40], [530, 660, 24], [770, 200, 30], [300, 690, 34], [740, 470, 28], [1000, 250, 40], [1060, 300, 24]],
+    baeume: [[1150, 80, 48], [60, 80, 44], [1150, 820, 50], [650, 800, 40]],
+    edelweiss: [705, 285], besondere: { bruno: true },
+    pfad: [[900, 560], [700, 420], [500, 395], [350, 387]],
+    zeit: 230, bellMax: 4, sog: .38,
+  },
+  {
+    nr: 9, gebiet: 'Gipfelweide', typ: 'gipfel', name: 'Das Gewitter',
+    text: 'Ein Gewitter kommt! Bleib ruhig und duck dich, wenn es donnert.',
+    neu: 'Neu: Blitz und Donner machen Angst.',
+    schafe: 34, start: { x: 260, y: 320, r: 110 }, hund: { x: 70, y: 200 },
+    bach: { pts: [[640, -30], [600, 150], [660, 320], [620, 500], [680, 680], [640, 870]], breite: 80 },
+    bruecken: [{ x: 624, y: 500, ang: 3, len: 190, br: 100 }],
+    gatter: { x: 860, y: 520, w: 270, h: 250, tor: 'l', pos: .4, breite: 125 },
+    felsen: [[400, 570, 32], [300, 650, 22], [900, 250, 36], [960, 300, 22], [170, 530, 28]],
+    baeume: [[60, 770, 50], [1150, 90, 50], [1000, 110, 40], [400, 80, 40]],
+    edelweiss: [930, 190], wetter: 'gewitter',
+    pfad: [[260, 320], [450, 430], [620, 500], [760, 580], [860, 620]],
+    zeit: 240, bellMax: 4, sog: .4,
+  },
+  {
+    nr: 10, gebiet: 'Almabtrieb', typ: 'dorf', name: 'Ab ins Dorf!',
+    text: 'Almabtrieb! Bring alle 40 Schafe heim in meinen Hof.',
+    neu: 'Finale: alle zusammen – mit Blumenkränzen!',
+    welt: [1700, 1050],
+    schafe: 40, start: { x: 270, y: 290, r: 125 }, hund: { x: 90, y: 470 },
+    bach: { pts: [[900, -30], [860, 200], [930, 420], [880, 640], [950, 860], [920, 1080]], breite: 84 },
+    bruecken: [{ x: 928, y: 420, ang: -3, len: 196, br: 104 }],
+    gatter: { x: 1320, y: 620, w: 300, h: 290, tor: 'l', pos: .42, breite: 135 },
+    kuehe: [[1190, 330], [1270, 400], [1130, 420]],
+    baeume: [[500, 110, 46], [580, 50, 40], [620, 170, 44], [705, 95, 46], [420, 50, 38],
+             [180, 730, 48], [265, 830, 44], [120, 910, 50], [370, 950, 46],
+             [1160, 170, 50], [1260, 110, 44], [1400, 230, 46], [1600, 130, 50], [1650, 420, 44], [1130, 990, 40]],
+    felsen: [[560, 570, 36], [622, 610, 22], [1150, 590, 30], [400, 440, 26]],
+    haeuser: [[1450, 995, 120, 70, 0], [1250, 995, 90, 70, 0]],
+    edelweiss: [665, 240], besondere: { russi: true, bruno: true, flocke: true }, kranz: true,
+    pfad: [[270, 290], [520, 340], [760, 400], [928, 420], [1100, 500], [1250, 690], [1320, 742]],
+    zeit: 300, bellMax: 5, sog: .38,
+  },
+];
+const KUH_LEVEL = L => !!(L.kuehe && L.kuehe.length);
+
+// ===== 04-welt.js =====
+// 04-welt.js – Welt aus den Leveldaten: Hindernisse, Bach, Bruecken, Gatter mit Tor, Kollision,
+// Wegfeld (Abstand zum Gatter je Rasterzelle, fuer Bot und „Herde folgt dem Weg“) und das Hintergrundbild.
+
+let WELT = null;
+const RAND_W = 14; // Abstand der Tiere zum Weltrand
+
+function baueWelt(L, hilfe) {
+  const w = L.welt ? L.welt[0] : 1200, h = L.welt ? L.welt[1] : 840;
+  const W = { w, h, L, kreise: [], strecken: [], bach: null, bruecken: [], gatter: null, haeuser: [] };
+  const R = rng(L.nr * 101);
+  for (const [x, y, r] of L.baeume || []) W.kreise.push({ x, y, r: r * .78, rb: r, typ: 'baum', seed: Math.floor(R() * 1e6) + 1, art: L.baumTyp || 'laub' });
+  for (const [x, y, r] of L.felsen || []) W.kreise.push({ x, y, r: r * .98, rb: r, typ: 'fels' });
+
+  if (L.bach) {
+    const pts = kurvePunkte(L.bach.pts, 9);
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    W.bach = { pts, hb: L.bach.breite / 2, box: [x0, y0, x1, y1] };
+  }
+  for (const b of L.bruecken || []) {
+    const a = b.ang * GRAD, c = Math.cos(a), s = Math.sin(a), hl = b.len / 2, hb = b.br / 2;
+    const br = { x: b.x, y: b.y, c, s, hl, hb, ang: a, len: b.len, br: b.br };
+    W.bruecken.push(br);
+    // Gelaender nur ueber dem Wasser (plus etwas Ufer), damit die Bruecke einen offenen Einlauf hat
+    let u0 = hl, u1 = -hl;
+    if (W.bach) for (let u = -hl; u <= hl; u += 2) for (const v of [-hb - 4, -hb / 2, 0, hb / 2, hb + 4]) {
+      const px = b.x + c * u - s * v, py = b.y + s * u + c * v;
+      if (bachAbstandIn(W, px, py) < W.bach.hb + 3) { u0 = Math.min(u0, u); u1 = Math.max(u1, u); }
+    }
+    if (u0 > u1) { u0 = -hl * .5; u1 = hl * .5; }
+    br.r0 = Math.max(-hl, u0 - 4); br.r1 = Math.min(hl, u1 + 4);
+    for (const sg of [-1, 1]) { // Gelaender entlang der Laengsseiten
+      const ox = -s * sg * hb, oy = c * sg * hb;
+      W.strecken.push({ x1: b.x + c * br.r0 + ox, y1: b.y + s * br.r0 + oy, x2: b.x + c * br.r1 + ox, y2: b.y + s * br.r1 + oy, r: 5, typ: 'gelaender', springbar: true });
+    }
+  }
+  for (const [x, y, hw, hh] of L.haeuser || []) {
+    W.haeuser.push({ x, y, w: hw, h: hh });
+    const e = [[x - hw / 2, y - hh / 2], [x + hw / 2, y - hh / 2], [x + hw / 2, y + hh / 2], [x - hw / 2, y + hh / 2]];
+    for (let i = 0; i < 4; i++) W.strecken.push({ x1: e[i][0], y1: e[i][1], x2: e[(i + 1) % 4][0], y2: e[(i + 1) % 4][1], r: 3, typ: 'haus' });
+  }
+  for (const z of L.zaeune || []) W.strecken.push({ x1: z[0], y1: z[1], x2: z[2], y2: z[3], r: 5, typ: 'zaun', springbar: true });
+
+  // Gatter: Rechteck, eine Seite mit Luecke (Tor)
+  const g = L.gatter, ob = Math.min(g.breite + (hilfe ? 40 : 0), (g.tor === 'l' || g.tor === 'r' ? g.h : g.w) - 50);
+  const ecken = { o: [[g.x, g.y], [g.x + g.w, g.y]], r: [[g.x + g.w, g.y], [g.x + g.w, g.y + g.h]], u: [[g.x + g.w, g.y + g.h], [g.x, g.y + g.h]], l: [[g.x, g.y + g.h], [g.x, g.y]] };
+  const normalen = { o: [0, -1], r: [1, 0], u: [0, 1], l: [-1, 0] };
+  let A, B;
+  for (const seite of ['o', 'r', 'u', 'l']) {
+    const [[ax, ay], [bx, by]] = ecken[seite];
+    if (seite !== g.tor) { W.strecken.push({ x1: ax, y1: ay, x2: bx, y2: by, r: 5, typ: 'gatter', springbar: true }); continue; }
+    const len = Math.hypot(bx - ax, by - ay), dx = (bx - ax) / len, dy = (by - ay) / len;
+    // pos zaehlt immer von oben bzw. links
+    const vonAnfang = (seite === 'u' || seite === 'l') ? 1 - g.pos : g.pos;
+    const m = clamp(vonAnfang * len, ob / 2 + 20, len - ob / 2 - 20);
+    A = [ax + dx * (m - ob / 2), ay + dy * (m - ob / 2)];
+    B = [ax + dx * (m + ob / 2), ay + dy * (m + ob / 2)];
+    W.strecken.push({ x1: ax, y1: ay, x2: A[0], y2: A[1], r: 5, typ: 'gatter', springbar: true });
+    W.strecken.push({ x1: B[0], y1: B[1], x2: bx, y2: by, r: 5, typ: 'gatter', springbar: true });
+  }
+  const [nx, ny] = normalen[g.tor];
+  const dX = (B[0] - A[0]) / ob, dY = (B[1] - A[1]) / ob;
+  // Doppeltor: zwei halbe Fluegel an A und B. Offen liegen sie flach aussen am Zaun (ohne Kollision,
+  // damit keine Tasche entsteht), beim Schliessen schwingen sie nach aussen herum zu.
+  const restA = Math.hypot(A[0] - ecken[g.tor][0][0], A[1] - ecken[g.tor][0][1]), restB = Math.hypot(B[0] - ecken[g.tor][1][0], B[1] - ecken[g.tor][1][1]);
+  const fluegel = [
+    { hx: A[0], hy: A[1], offen: Math.atan2(-dY, -dX), zu: Math.atan2(dY, dX), lenOffen: Math.min(ob / 2, restA - 2) },
+    { hx: B[0], hy: B[1], offen: Math.atan2(dY, dX), zu: Math.atan2(-dY, -dX), lenOffen: Math.min(ob / 2, restB - 2) },
+  ];
+  for (const f of fluegel) {
+    f.winkel = f.offen; f.len = f.lenOffen;
+    f.s = { x1: f.hx, y1: f.hy, x2: f.hx + Math.cos(f.winkel) * f.len, y2: f.hy + Math.sin(f.winkel) * f.len, r: 5, typ: 'fluegel', springbar: true, aus: true };
+    W.strecken.push(f.s);
+  }
+  // zu = 0..1 (Schliessanimation)
+  W.gatter = {
+    x: g.x, y: g.y, breiteG: g.w, hoeheG: g.h, tor: g.tor, A, B, nx, ny, breite: ob,
+    mx: (A[0] + B[0]) / 2, my: (A[1] + B[1]) / 2, cx: g.x + g.w / 2, cy: g.y + g.h / 2,
+    fluegel, zu: 0,
+  };
+  engstellenSchliessen(W);
+  baueFeld(W);
+  return W;
+}
+
+// Luecken, in denen sich ein Schaf verkeilen koennte (schmaler als ein Schaf), werden geschlossen:
+// zwischen zwei Hindernissen eine Verbindungsstrecke, zum Weltrand hin ein groesserer Radius.
+const ENG = 36;
+function engstellenSchliessen(W) {
+  const alt = WELT; WELT = W;
+  const K = W.kreise, feste = W.strecken.filter(s => s.typ !== 'fluegel');
+  for (let i = 0; i < K.length; i++) {
+    const a = K[i];
+    for (let j = i + 1; j < K.length; j++) {
+      const b = K[j], gap = Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r;
+      if (gap > -4 && gap < ENG) W.strecken.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, r: Math.min(a.r, b.r) * .7, typ: 'eng' });
+    }
+    // zum Weltrand: Radius bis an den Rand vergroessern
+    const m = RAND_W + 7;
+    const rand = Math.min(a.x - m, W.w - m - a.x, a.y - m, W.h - m - a.y) - a.r;
+    if (rand < ENG) a.r += Math.max(0, rand + 2);
+    // zum Bach
+    if (W.bach) {
+      const [d, nx, ny] = bachAbstand(a.x, a.y), gap = d - W.bach.hb - a.r;
+      const zx = a.x - nx * (d - W.bach.hb * .5), zy = a.y - ny * (d - W.bach.hb * .5);
+      if (gap > -10 && gap < ENG && !aufBruecke(zx, zy, 30)) W.strecken.push({ x1: a.x, y1: a.y, x2: zx, y2: zy, r: a.r * .6, typ: 'eng' });
+    }
+    // zu Zaeunen, Gatter, Gelaender, Haeusern
+    for (const s of feste) {
+      const [qx, qy] = naechsterAufStrecke(a.x, a.y, s), gap = Math.hypot(a.x - qx, a.y - qy) - a.r - s.r;
+      if (gap > -4 && gap < ENG) W.strecken.push({ x1: a.x, y1: a.y, x2: qx, y2: qy, r: Math.min(a.r * .6, 10), typ: 'eng' });
+    }
+  }
+  WELT = alt;
+}
+
+// Liegt (x,y) im Gatter (Abstand m nach innen)?
+function imGatter(x, y, m = 0) {
+  const g = WELT.gatter;
+  return x > g.x + m && x < g.x + g.breiteG - m && y > g.y + m && y < g.y + g.hoeheG - m;
+}
+
+// ---------- Geometrie ----------
+function naechsterAufStrecke(px, py, s) {
+  const dx = s.x2 - s.x1, dy = s.y2 - s.y1, l2 = dx * dx + dy * dy;
+  let t = l2 > 0 ? ((px - s.x1) * dx + (py - s.y1) * dy) / l2 : 0;
+  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  return [s.x1 + dx * t, s.y1 + dy * t];
+}
+function schneiden(ax, ay, bx, by, cx, cy, dx, dy) { // schneiden sich AB und CD?
+  const d = (bx - ax) * (dy - cy) - (by - ay) * (dx - cx);
+  if (Math.abs(d) < 1e-9) return false;
+  const u = ((cx - ax) * (dy - cy) - (cy - ay) * (dx - cx)) / d, v = ((cx - ax) * (by - ay) - (cy - ay) * (bx - ax)) / d;
+  return u >= 0 && u <= 1 && v >= 0 && v <= 1;
+}
+// naechster Bachpunkt: [abstand, nx, ny] (n zeigt vom Bach weg)
+const BACH_ERG = [0, 0, 0];
+function bachAbstand(x, y) {
+  const b = WELT.bach;
+  BACH_ERG[0] = 1e9;
+  if (!b) return BACH_ERG;
+  const bx = b.box, rr = b.hb + 60;
+  if (x < bx[0] - rr || x > bx[2] + rr || y < bx[1] - rr || y > bx[3] + rr) return BACH_ERG;
+  let best = 1e18, qx = 0, qy = 0;
+  const p = b.pts;
+  for (let i = 0; i < p.length - 1; i++) {
+    const x1 = p[i][0], y1 = p[i][1], dx = p[i + 1][0] - x1, dy = p[i + 1][1] - y1;
+    // grobe Vorpruefung
+    const mx = x1 + dx * .5 - x, my = y1 + dy * .5 - y;
+    if (mx * mx + my * my > (rr + 12) * (rr + 12) * 4) continue;
+    const l2 = dx * dx + dy * dy;
+    let t = l2 > 0 ? ((x - x1) * dx + (y - y1) * dy) / l2 : 0;
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    const cx = x1 + dx * t, cy = y1 + dy * t, d2 = (x - cx) * (x - cx) + (y - cy) * (y - cy);
+    if (d2 < best) { best = d2; qx = cx; qy = cy; }
+  }
+  const d = Math.sqrt(best);
+  BACH_ERG[0] = d; BACH_ERG[1] = d > 1e-6 ? (x - qx) / d : 1; BACH_ERG[2] = d > 1e-6 ? (y - qy) / d : 0;
+  return BACH_ERG;
+}
+function aufBruecke(x, y, rand = 0) {
+  for (const b of WELT.bruecken) {
+    const dx = x - b.x, dy = y - b.y, u = dx * b.c + dy * b.s, v = -dx * b.s + dy * b.c;
+    if (Math.abs(u) < b.hl + rand && Math.abs(v) < b.hb + rand) return b;
+  }
+  return null;
+}
+function imWasser(x, y, rand = 0) {
+  if (!WELT.bach) return false;
+  const d = bachAbstand(x, y)[0];
+  return d < WELT.bach.hb + rand && !aufBruecke(x, y);
+}
+
+// Kollision eines Tieres o {x,y,vx,vy} mit Radius r. opt: { springen, schwimmen, gatterFrei }
+// Rueckgabe: Bitmaske 1 = im Wasser, 2 = ueber Zaun gesprungen
+function kollidiere(o, r, opt) {
+  const W = WELT;
+  let erg = 0;
+  // Kreise (Baeume, Felsen)
+  for (let i = 0; i < W.kreise.length; i++) {
+    const k = W.kreise[i], dx = o.x - k.x, dy = o.y - k.y, rr = k.r + r;
+    if (dx > rr || dx < -rr || dy > rr || dy < -rr) continue;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < rr * rr) {
+      const d = Math.sqrt(d2) || 0.01, nx = dx / d, ny = dy / d;
+      o.x = k.x + nx * rr; o.y = k.y + ny * rr;
+      const vn = o.vx * nx + o.vy * ny;
+      if (vn < 0) { o.vx -= vn * nx; o.vy -= vn * ny; }
+    }
+  }
+  // Strecken (Zaeune, Gatter, Gelaender, Haeuser)
+  for (let i = 0; i < W.strecken.length; i++) {
+    const s = W.strecken[i];
+    if (s.aus) continue;
+    if (s.springbar && opt && opt.springen) continue;
+    if (opt && opt.gatterFrei && (s.typ === 'gatter' || s.typ === 'fluegel')) continue;
+    const rr = s.r + r;
+    const [qx, qy] = naechsterAufStrecke(o.x, o.y, s);
+    const dx = o.x - qx, dy = o.y - qy, d2 = dx * dx + dy * dy;
+    if (d2 < rr * rr) {
+      const d = Math.sqrt(d2) || 0.01, nx = dx / d, ny = dy / d;
+      o.x = qx + nx * rr; o.y = qy + ny * rr;
+      const vn = o.vx * nx + o.vy * ny;
+      if (vn < 0) { o.vx -= vn * nx; o.vy -= vn * ny; }
+    }
+  }
+  // Bach (ausser auf der Bruecke)
+  if (W.bach) {
+    const [d, nx, ny] = bachAbstand(o.x, o.y);
+    const grenze = W.bach.hb + r * .55;
+    if (d < grenze && !aufBruecke(o.x, o.y)) {
+      if (opt && opt.schwimmen) { if (d < W.bach.hb - 4) erg |= 1; }
+      else {
+        o.x += nx * (grenze - d); o.y += ny * (grenze - d);
+        const vn = o.vx * nx + o.vy * ny;
+        if (vn < 0) { o.vx -= vn * nx; o.vy -= vn * ny; }
+      }
+    }
+  }
+  // Weltrand
+  const m = RAND_W + r * .5;
+  if (o.x < m) { o.x = m; if (o.vx < 0) o.vx = 0; }
+  if (o.x > W.w - m) { o.x = W.w - m; if (o.vx > 0) o.vx = 0; }
+  if (o.y < m) { o.y = m; if (o.vy < 0) o.vy = 0; }
+  if (o.y > W.h - m) { o.y = W.h - m; if (o.vy > 0) o.vy = 0; }
+  return erg;
+}
+
+// ---------- Wegfeld: Abstand jeder Rasterzelle zum Gatterinneren (Dijkstra) ----------
+const ZELLE = 20;
+function zellFrei(W, x, y, r) {
+  if (x < RAND_W + r * .5 || y < RAND_W + r * .5 || x > W.w - RAND_W - r * .5 || y > W.h - RAND_W - r * .5) return false;
+  for (const k of W.kreise) if (Math.hypot(x - k.x, y - k.y) < k.r + r) return false;
+  for (const s of W.strecken) { if (s.typ === 'fluegel') continue; const [qx, qy] = naechsterAufStrecke(x, y, s); if (Math.hypot(x - qx, y - qy) < s.r + r * .75) return false; }
+  if (W.bach) { const d = bachAbstand(x, y)[0]; if (d < W.bach.hb + r * .55 && !aufBruecke(x, y)) return false; }
+  return true;
+}
+function baueFeld(W) {
+  const gw = Math.ceil(W.w / ZELLE), gh = Math.ceil(W.h / ZELLE), n = gw * gh;
+  const alt = WELT; WELT = W; // bachAbstand/aufBruecke lesen WELT
+  const frei = new Uint8Array(n), dist = new Float64Array(n).fill(Infinity);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) frei[j * gw + i] = zellFrei(W, (i + .5) * ZELLE, (j + .5) * ZELLE, 12) ? 1 : 0;
+  // Ziel: Zellen im Gatter
+  const heap = [];
+  const push = (d, idx) => { heap.push([d, idx]); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
+  const g = W.gatter;
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+    const x = (i + .5) * ZELLE, y = (j + .5) * ZELLE;
+    if (x > g.x + 22 && x < g.x + g.breiteG - 22 && y > g.y + 22 && y < g.y + g.hoeheG - 22) { dist[j * gw + i] = 0; frei[j * gw + i] = 1; push(0, j * gw + i); }
+  }
+  const sperr = W.strecken.filter(s => s.typ !== 'fluegel');
+  const nb = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.4142], [-1, 1, 1.4142], [1, -1, 1.4142], [-1, -1, 1.4142]];
+  while (heap.length) {
+    const [d, idx] = pop();
+    if (d > dist[idx]) continue;
+    const i = idx % gw, j = (idx - i) / gw, x = (i + .5) * ZELLE, y = (j + .5) * ZELLE;
+    for (const [di, dj, c] of nb) {
+      const ii = i + di, jj = j + dj;
+      if (ii < 0 || jj < 0 || ii >= gw || jj >= gh) continue;
+      const k = jj * gw + ii;
+      if (!frei[k]) continue;
+      const nd = d + c * ZELLE;
+      if (nd >= dist[k]) continue;
+      const x2 = (ii + .5) * ZELLE, y2 = (jj + .5) * ZELLE;
+      let block = false;
+      for (const s of sperr) if (schneiden(x, y, x2, y2, s.x1, s.y1, s.x2, s.y2)) { block = true; break; }
+      if (block) continue;
+      if (W.bach && imWasser((x + x2) / 2, (y + y2) / 2, 4)) continue;
+      dist[k] = nd; push(nd, k);
+    }
+  }
+  // Richtungen: zur Nachbarzelle mit kleinstem Abstand, danach geglaettet
+  const rx = new Float32Array(n), ry = new Float32Array(n);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+    const idx = j * gw + i;
+    if (!isFinite(dist[idx])) continue;
+    if (dist[idx] === 0) { const x = (i + .5) * ZELLE, y = (j + .5) * ZELLE, dx = g.cx - x, dy = g.cy - y, l = Math.hypot(dx, dy) || 1; rx[idx] = dx / l * .3; ry[idx] = dy / l * .3; continue; }
+    let best = dist[idx], bx = 0, by = 0;
+    for (const [di, dj] of nb) {
+      const ii = i + di, jj = j + dj;
+      if (ii < 0 || jj < 0 || ii >= gw || jj >= gh) continue;
+      const k = jj * gw + ii;
+      if (dist[k] < best) { best = dist[k]; bx = di; by = dj; }
+    }
+    const l = Math.hypot(bx, by) || 1; rx[idx] = bx / l; ry[idx] = by / l;
+  }
+  const sx = new Float32Array(n), sy = new Float32Array(n);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+    const idx = j * gw + i;
+    if (!isFinite(dist[idx])) continue;
+    let ax = 0, ay = 0;
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      const ii = i + di, jj = j + dj;
+      if (ii < 0 || jj < 0 || ii >= gw || jj >= gh) continue;
+      const k = jj * gw + ii;
+      if (!isFinite(dist[k])) continue;
+      const wgt = (di === 0 && dj === 0) ? 2 : 1;
+      ax += rx[k] * wgt; ay += ry[k] * wgt;
+    }
+    const l = Math.hypot(ax, ay);
+    if (l > 1e-6) { sx[idx] = ax / l * Math.min(1, Math.hypot(rx[idx], ry[idx]) + .001); sy[idx] = ay / l * Math.min(1, Math.hypot(rx[idx], ry[idx]) + .001); }
+  }
+  W.feld = { gw, gh, dist, rx: sx, ry: sy, frei };
+  WELT = alt;
+}
+// Wegrichtung an (x,y): [rx, ry, abstand] (bilinear aus erreichbaren Zellen)
+const FELD_ERG = [0, 0, 0];
+function feldAn(x, y) {
+  const F = WELT.feld, fx = x / ZELLE - .5, fy = y / ZELLE - .5;
+  const i0 = Math.floor(fx), j0 = Math.floor(fy), tx = fx - i0, ty = fy - j0;
+  let sx = 0, sy = 0, sd = 0, sw = 0;
+  for (let dj = 0; dj <= 1; dj++) for (let di = 0; di <= 1; di++) {
+    const i = clamp(i0 + di, 0, F.gw - 1), j = clamp(j0 + dj, 0, F.gh - 1), k = j * F.gw + i;
+    if (!isFinite(F.dist[k])) continue;
+    const w = (di ? tx : 1 - tx) * (dj ? ty : 1 - ty) + 1e-4;
+    sx += F.rx[k] * w; sy += F.ry[k] * w; sd += F.dist[k] * w; sw += w;
+  }
+  if (sw === 0) { // in gesperrter Zelle: naechste erreichbare suchen
+    const ic = Math.round(fx), jc = Math.round(fy);
+    let best = null;
+    for (let rad = 1; rad <= 3 && !best; rad++) for (let dj = -rad; dj <= rad; dj++) for (let di = -rad; di <= rad; di++) {
+      const i = ic + di, j = jc + dj;
+      if (i < 0 || j < 0 || i >= F.gw || j >= F.gh) continue;
+      const k = j * F.gw + i;
+      if (!isFinite(F.dist[k])) continue;
+      const cx = (i + .5) * ZELLE, cy = (j + .5) * ZELLE, dd = Math.hypot(cx - x, cy - y);
+      if (!best || dd + F.dist[k] < best[2]) best = [cx, cy, dd + F.dist[k]];
+    }
+    if (!best) { FELD_ERG[0] = 0; FELD_ERG[1] = 0; FELD_ERG[2] = 1e6; return FELD_ERG; }
+    const l = Math.hypot(best[0] - x, best[1] - y) || 1;
+    FELD_ERG[0] = (best[0] - x) / l; FELD_ERG[1] = (best[1] - y) / l; FELD_ERG[2] = best[2];
+    return FELD_ERG;
+  }
+  FELD_ERG[0] = sx / sw; FELD_ERG[1] = sy / sw; FELD_ERG[2] = sd / sw;
+  return FELD_ERG;
+}
+
+// ---------- Hintergrund (einmal je Level und Massstab vorgerendert) ----------
+const PALETTEN = {
+  tal:    { g: ['#a9db6c', '#7fbf4c'], f: ['#93cc5c', '#79b847'], h: ['#5f9e35', '#a8dd70'], rand: '#6aa83f' },
+  bach:   { g: ['#a9db6c', '#7fbf4c'], f: ['#93cc5c', '#79b847'], h: ['#5f9e35', '#a8dd70'], rand: '#6aa83f' },
+  wald:   { g: ['#9ccd66', '#6aa845'], f: ['#86bf55', '#5f9a3f'], h: ['#4f8a2e', '#9dd068'], rand: '#4e8a35' },
+  gipfel: { g: ['#b8da80', '#8fbd5a'], f: ['#a4cd6c', '#88b654'], h: ['#6a9e3c', '#c4e290'], rand: '#7aa64c' },
+  dorf:   { g: ['#a9db6c', '#7fbf4c'], f: ['#93cc5c', '#79b847'], h: ['#5f9e35', '#a8dd70'], rand: '#6aa83f' },
+};
+
+function malZaun(ctx, x1, y1, x2, y2) {
+  const len = Math.hypot(x2 - x1, y2 - y1), n = Math.max(1, Math.round(len / 46));
+  ctx.lineCap = 'round';
+  ctx.globalAlpha = .15; ctx.strokeStyle = '#000'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x1 + 4, y1 + 6); ctx.lineTo(x2 + 4, y2 + 6); ctx.stroke(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = '#8a5a2e'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.strokeStyle = '#b07a45'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  for (let i = 0; i <= n; i++) {
+    const x = x1 + (x2 - x1) * i / n, y = y1 + (y2 - y1) * i / n;
+    ctx.fillStyle = '#6e4723'; rrect(ctx, x - 7, y - 7, 14, 14, 3); ctx.fill();
+    ctx.fillStyle = '#9b6a3a'; rrect(ctx, x - 4, y - 5, 8, 5, 2); ctx.fill();
+  }
+}
+function malFels(ctx, x, y, r) {
+  fuell(ctx, PF.blob(x + 6, y + 8, r, 6, .12, 1), '#000', .16);
+  fuell(ctx, PF.blob(x, y, r, 6, .12, 1), '#9d9a90');
+  fuell(ctx, PF.blob(x - r * .2, y - r * .25, r * .55, 5, .1, 2), '#bdbab0');
+}
+function malBruecke(ctx, b) {
+  ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.ang);
+  const hl = b.hl, hb = b.hb;
+  ctx.globalAlpha = .18; ctx.fillStyle = '#000'; rrect(ctx, -hl + 4 + 5, -hb + 6 + 7, b.len - 8, b.br - 12, 6); ctx.fill(); ctx.globalAlpha = 1;
+  const n = Math.round((b.len - 10) / 15.4), sw = (b.len - 10) / n;
+  for (let i = 0; i < n; i++) { ctx.fillStyle = i % 2 ? '#b07a45' : '#a06c3a'; rrect(ctx, -hl + 5 + i * sw, -hb + 6, sw - 1.4, b.br - 12, 3); ctx.fill(); ctx.strokeStyle = '#6e4723'; ctx.lineWidth = 2; ctx.stroke(); }
+  const r0 = b.r0 - 6, rl = b.r1 - b.r0 + 12;
+  ctx.fillStyle = '#7a4e28'; rrect(ctx, r0, -hb - 4, rl, 10, 5); ctx.fill(); rrect(ctx, r0, hb - 6, rl, 10, 5); ctx.fill();
+  ctx.fillStyle = '#9b6a3a'; rrect(ctx, r0 + 4, -hb - 2, rl - 8, 3, 1.5); ctx.fill(); rrect(ctx, r0 + 4, hb - 4, rl - 8, 3, 1.5); ctx.fill();
+  for (const u of [b.r0, b.r1]) for (const v of [-hb + 1, hb - 1]) { ctx.fillStyle = '#5e3b1c'; rrect(ctx, u - 7, v - 7, 14, 14, 3); ctx.fill(); ctx.fillStyle = '#9b6a3a'; rrect(ctx, u - 4, v - 5, 8, 5, 2); ctx.fill(); }
+  ctx.restore();
+}
+function malHaus(ctx, hx, hy, w, h) {
+  const x = hx - w / 2, y = hy - h / 2;
+  ctx.globalAlpha = .22; ctx.fillStyle = '#1d3a12'; ctx.fillRect(x + 8, y + 10, w, h); ctx.globalAlpha = 1;
+  ctx.fillStyle = '#f4ead2'; ctx.fillRect(x - 3, y - 3, w + 6, h + 6);
+  if (w >= h) { ctx.fillStyle = '#b5532f'; ctx.fillRect(x, y, w, h / 2); ctx.fillStyle = '#9b4a2e'; ctx.fillRect(x, y + h / 2, w, h / 2); ctx.fillStyle = '#7a3520'; ctx.fillRect(x, y + h / 2 - 2, w, 4); }
+  else { ctx.fillStyle = '#b5532f'; ctx.fillRect(x, y, w / 2, h); ctx.fillStyle = '#9b4a2e'; ctx.fillRect(x + w / 2, y, w / 2, h); ctx.fillStyle = '#7a3520'; ctx.fillRect(x + w / 2 - 2, y, 4, h); }
+  ctx.strokeStyle = 'rgba(80,30,15,.35)'; ctx.lineWidth = 1.5;
+  for (let i = 1; i < 8; i++) { ctx.beginPath(); if (w >= h) { ctx.moveTo(x + w * i / 8, y); ctx.lineTo(x + w * i / 8, y + h); } else { ctx.moveTo(x, y + h * i / 8); ctx.lineTo(x + w, y + h * i / 8); } ctx.stroke(); }
+  ctx.fillStyle = '#a9a49a'; ctx.fillRect(x + w * .68, y + h * .18, 12, 12); ctx.fillStyle = '#5c4a3c'; ctx.fillRect(x + w * .68 + 3, y + h * .18 + 3, 6, 6);
+}
+
+// Hintergrund malen: Welt plus Rand m (Einheiten) ringsum, Aufloesung k (Bildpunkte je Einheit)
+function malHintergrund(W, k, mx, my) {
+  const L = W.L, pal = PALETTEN[L.typ] || PALETTEN.tal, R = rng(L.nr * 7 + 3);
+  const tw = W.w + 2 * mx, th = W.h + 2 * my;
+  const c = leinwand(tw * k, th * k), ctx = c.getContext('2d');
+  ctx.scale(c.width / tw, c.height / th);
+  ctx.translate(mx, my);
+  // Grundflaeche mit Licht von links oben
+  const gr = ctx.createRadialGradient(W.w * .35, W.h * .25, 0, W.w * .35, W.h * .25, Math.max(W.w, W.h) * 1.05);
+  gr.addColorStop(0, pal.g[0]); gr.addColorStop(1, pal.g[1]);
+  ctx.fillStyle = gr; ctx.fillRect(-mx, -my, tw, th);
+  const flaeche = tw * th / (1180 * 820);
+  // Grasflecken
+  for (let i = 0; i < 30 * flaeche; i++) {
+    const x = -mx + R() * tw, y = -my + R() * th, r = 40 + R() * 90;
+    fuell(ctx, PF.blob(x, y, r, 7, .18, R() * 6), R() > .5 ? pal.f[0] : pal.f[1], .55);
+  }
+  if (L.typ === 'wald') for (let i = 0; i < 40 * flaeche; i++) { const x = -mx + R() * tw, y = -my + R() * th; fuell(ctx, PF.blob(x, y, 10 + R() * 22, 6, .2, R() * 6), '#a08a5a', .22); }
+  // Pfad (Trampelpfad)
+  if (L.pfad) {
+    const d = PF.smooth(L.pfad);
+    zieh(ctx, d, '#c9b27a', 58, .75); zieh(ctx, d, '#dcc894', 34, .6);
+  }
+  // Grashalme (gesammelt je Farbe, schnell)
+  for (const farbe of pal.h) {
+    const p = new Path2D();
+    for (let i = 0; i < 230 * flaeche; i++) {
+      const x = -mx + R() * tw, y = -my + R() * th;
+      p.moveTo(x, y); p.quadraticCurveTo(x + 2, y - 7, x + 5, y - 9);
+      p.moveTo(x + 3, y); p.quadraticCurveTo(x + 4, y - 6, x + 1, y - 10);
+    }
+    zieh(ctx, p, farbe, 2, .7);
+  }
+  // Steinchen auf der Gipfelweide
+  if (L.typ === 'gipfel') for (let i = 0; i < 60 * flaeche; i++) { const x = -mx + R() * tw, y = -my + R() * th, r = 3 + R() * 6; ell(ctx, x + 1.5, y + 2, r, r * .75, '#000', .12); ell(ctx, x, y, r, r * .75, '#b4b1a7'); ell(ctx, x - r * .3, y - r * .25, r * .45, r * .3, '#d2cfc6'); }
+  // Bach
+  if (W.bach) {
+    const d = PF.smooth(L.bach.pts), b = L.bach.breite;
+    zieh(ctx, d, '#d7c69a', b + 32); zieh(ctx, d, '#9c8f6e', b + 12, .35);
+    zieh(ctx, d, '#62bde6', b); zieh(ctx, d, '#7ccff0', b * .55, .8); zieh(ctx, d, '#93daf4', b * .18, .5);
+    const pts = W.bach.pts;
+    for (let i = 0; i < pts.length; i += 6) {
+      const [x, y] = pts[i], ox = (R() - .5) * b * .6;
+      if (!aufBrueckeIn(W, x, y)) zieh(ctx, `M${x + ox - 12},${y} q6,-6 12,0 t12,0`, '#e6f7ff', 3, .85);
+    }
+    for (let i = 0; i < pts.length; i += 14) {
+      const [x, y] = pts[i], s = R() > .5 ? 1 : -1, r = 8 + R() * 6;
+      const [, nx, ny] = (() => { const j = Math.min(i + 1, pts.length - 1), i0 = Math.max(0, j - 1); const tx = pts[j][0] - pts[i0][0], ty = pts[j][1] - pts[i0][1], l = Math.hypot(tx, ty) || 1; return [0, -ty / l, tx / l]; })();
+      const sx = x + nx * s * (b / 2 + 6), sy = y + ny * s * (b / 2 + 6);
+      if (aufBrueckeIn(W, sx, sy, 20)) continue;
+      ell(ctx, sx + 3, sy + 4, r, r * .75, '#000', .15); ell(ctx, sx, sy, r, r * .75, '#a7a49b'); ell(ctx, sx - r * .3, sy - r * .25, r * .45, r * .3, '#c9c6bd');
+    }
+  }
+  for (const b of W.bruecken) malBruecke(ctx, b);
+  // Felsen
+  for (const k2 of W.kreise) if (k2.typ === 'fels') malFels(ctx, k2.x, k2.y, k2.rb);
+  // Blumen
+  const blumen = ['#fff', '#f7d24a', '#d98ad8', '#fff'];
+  for (let i = 0; i < 80 * flaeche; i++) {
+    const x = -mx + R() * tw, y = -my + R() * th, c2 = blumen[Math.floor(R() * 4)];
+    if (W.bach) { const dd = bachAbstandIn(W, x, y); if (dd < W.bach.hb + 20) continue; }
+    kreis(ctx, x, y, 3.2, c2);
+  }
+  // Gatter: Stroh, Zaeune, Pfeil vor dem Tor
+  const g = W.gatter;
+  ctx.globalAlpha = .7; ctx.fillStyle = '#b9d77f'; ctx.fillRect(g.x, g.y, g.breiteG, g.hoeheG); ctx.globalAlpha = 1;
+  for (let i = 0; i < g.breiteG * g.hoeheG / 1800; i++) zieh(ctx, `M${g.x + 10 + R() * (g.breiteG - 20)},${g.y + 10 + R() * (g.hoeheG - 20)} l6,-3`, '#e8d68e', 3);
+  for (const s of W.strecken) if (s.typ === 'gatter' || s.typ === 'zaun') malZaun(ctx, s.x1, s.y1, s.x2, s.y2);
+  const px = g.mx + g.nx * 46, py = g.my + g.ny * 46, a = Math.atan2(-g.ny, -g.nx);
+  ctx.save(); ctx.translate(px, py); ctx.rotate(a);
+  zieh(ctx, 'M-13,0 l26,0 m-10,-12 l12,12 l-12,12', '#fffbe6', 7, .9); ctx.restore();
+  for (const hs of W.haeuser) malHaus(ctx, hs.x, hs.y, hs.w, hs.h);
+  // Rand: ausserhalb der Welt etwas dunkler, mit Bueschen als Grenze
+  ctx.fillStyle = 'rgba(29,58,18,.12)';
+  ctx.fillRect(-mx, -my, tw, my); ctx.fillRect(-mx, W.h, tw, my); ctx.fillRect(-mx, 0, mx, W.h); ctx.fillRect(W.w, 0, mx, W.h);
+  const busch = (x, y, r) => { ell(ctx, x + r * .3, y + r * .4, r, r * .85, '#1d3a12', .2); fuell(ctx, PF.blob(x, y, r, 8, .22, R() * 6), pal.rand); fuell(ctx, PF.blob(x - r * .2, y - r * .2, r * .55, 7, .22, R() * 6), '#5fa04a', .8); };
+  for (let x = -mx; x < W.w + mx; x += 46 + R() * 20) { busch(x, -16 - R() * 14, 22 + R() * 12); busch(x + 20, W.h + 16 + R() * 14, 22 + R() * 12); }
+  for (let y = 0; y < W.h; y += 46 + R() * 20) { busch(-16 - R() * 14, y, 22 + R() * 12); busch(W.w + 16 + R() * 14, y + 20, 22 + R() * 12); }
+  // weiter draussen noch Baeume, falls viel Rand sichtbar ist
+  for (let i = 0; i < 400; i++) {
+    const x = -mx + R() * tw, y = -my + R() * th, r = 34 + R() * 26;
+    if (x > -50 && x < W.w + 50 && y > -50 && y < W.h + 50) continue;
+    ctx.save(); ctx.translate(x, y); malBaum(ctx, r, Math.floor(R() * 1e6) + 1, L.typ === 'wald' ? 'laerche' : 'laub'); ctx.restore();
+  }
+  return { c, mx, my, k };
+}
+// Varianten von bachAbstand/aufBruecke fuer eine Welt, die (noch) nicht WELT ist
+function bachAbstandIn(W, x, y) { const alt = WELT; WELT = W; const d = bachAbstand(x, y)[0]; WELT = alt; return d; }
+function aufBrueckeIn(W, x, y, rand = 0) { const alt = WELT; WELT = W; const b = aufBruecke(x, y, rand); WELT = alt; return b; }
+
+// ===== 05-herde.js =====
+// 05-herde.js – Spielzustand SP und das Verhalten von Schafen (Boids), Hunden und Kuehen.
+
+// Spielwerte (Welteinheiten, Sekunden)
+const PAR = {
+  schafR: 13, sep: 36, nachbar: 125, flucht: 150,
+  lauf: 34, renn: 104, bummel: 15,
+  hundMax: 285, hundBeschl: 1700, hundR: 18,
+  bellRadius: 290, bellStoss: 175,
+  kuhR: 22, kuhFlucht: 115, kuhRenn: 58,
+};
+const SCHAF_TYP = {
+  weiss:   { r: 13, flucht: 1,   tempo: 1,    stress: 1,   bell: 1,   koh: 1 },
+  lamm:    { r: 9,  flucht: 1.2, tempo: 1.05, stress: 1.4, bell: 1.2, koh: .5 },
+  bruno:   { r: 15, flucht: .55, tempo: .62, stress: .4,  bell: .35, koh: .6 },
+  schwarz: { r: 13, flucht: 1,   tempo: 1.1,  stress: 1,   bell: 1,   koh: .8 },
+};
+
+const SP = {
+  nr: 0, L: null, hilfe: false, zuZweit: false,
+  schafe: [], kuehe: [], hunde: [], fx: [],
+  t: 0, zeit: 0, zeitMax: 0, gebellt: 0, kuhFehler: 0, edelweiss: false, edel: null, drin: 0,
+  zustand: 'aus', ende: null, ruhe: 1, zeitraffer: false, bot: false,
+  wetter: null, pruef: null, meldungen: [], namenZeit: 0, schliessen: 0,
+};
+
+function neuesSchaf(x, y, typ, id) {
+  const T = SCHAF_TYP[typ];
+  return {
+    id, x, y, vx: 0, vy: 0, ang: zz(0, TAU), typ, T, r: T.r, s: 0, drin: false,
+    modus: 'gras', t: zz(0, 4), wx: Math.cos(zz(0, TAU)), wy: Math.sin(zz(0, TAU)),
+    kopf: 0, kopfZiel: 0, maeh: 0, maehTxt: '', maehNaechst: zz(5, 16), px: 0, py: 0,
+    schritt: zz(0, TAU), bedroht: 0, panik: false, name: '', buex: null, mama: null, kranz: false,
+  };
+}
+function neuerHund(name, x, y) {
+  return { name, x, y, vx: 0, vy: 0, v: 0, ang: -0.3, ziel: null, still: 1, platz: true, nass: false, sprung: 0,
+           bellCd: 0, bell: 0, rute: 0, freude: 0, schritt: 0, anstoss: 0 };
+}
+function neueKuh(x, y) {
+  return { x, y, vx: 0, vy: 0, ang: zz(0, TAU), heimX: x, heimY: y, modus: 'gras', t: zz(1, 5), wx: 1, wy: 0, kopf: 0,
+           drin: false, raus: 0, maeh: 0, maehTxt: '', maehNaechst: zz(6, 20), schritt: 0 };
+}
+
+// ---------- Level aufbauen ----------
+function levelAufbauen(nr) {
+  const L = LEVELS[nr - 1];
+  SP.nr = nr; SP.L = L; SP.hilfe = STAND.hilfe; SP.zuZweit = STAND.zuZweit;
+  ZUF = rng(nr * 977 + (SP.hilfe ? 5 : 0) + (SP.saat || 0) * 7919);
+  WELT = baueWelt(L, SP.hilfe);
+  SP.t = 0; SP.zeitMax = Math.round(L.zeit * (SP.hilfe ? 1.5 : 1)); SP.zeit = SP.zeitMax;
+  SP.gebellt = 0; SP.kuhFehler = 0; SP.edelweiss = false; SP.drin = 0; SP.ende = null; SP.ruhe = 1;
+  SP.fx = []; SP.meldungen = []; SP.namenZeit = 5; SP.schliessen = 0; SP.letztRein = -10;
+  SP.edel = L.edelweiss ? { x: L.edelweiss[0], y: L.edelweiss[1] } : null;
+  SP.pruef = { wasser: 0, baum: 0, zaun: 0, raus: 0, tiefe: 0 };
+  SP.sog = L.sog * (SP.hilfe ? 1.6 : 1);
+  SP.stressF = SP.hilfe ? .5 : 1;
+  // Schafe in einer lockeren Gruppe verteilen (nur auf freie Stellen)
+  SP.schafe = [];
+  const b = L.besondere || {};
+  const typen = [];
+  for (let i = 0; i < L.schafe; i++) typen.push('weiss');
+  if (b.russi) typen[3] = 'schwarz';
+  if (b.bruno) typen[6] = 'bruno';
+  if (b.flocke) typen[1] = 'lamm';
+  for (let i = 0; i < typen.length; i++) {
+    let x = 0, y = 0;
+    for (let v = 0; v < 200; v++) {
+      const a = zz(0, TAU), d = Math.sqrt(zz()) * L.start.r;
+      x = L.start.x + Math.cos(a) * d * 1.15; y = L.start.y + Math.sin(a) * d * .85;
+      if (!zellFrei(WELT, x, y, 15)) continue;
+      if (SP.schafe.every(o => Math.hypot(o.x - x, o.y - y) > 33)) break;
+    }
+    const sf = neuesSchaf(x, y, typen[i], i);
+    sf.ang = Math.atan2(WELT.gatter.my - y, WELT.gatter.mx - x) + zz(-1, 1);
+    SP.schafe.push(sf);
+  }
+  for (const sf of SP.schafe) {
+    if (sf.typ === 'schwarz') { sf.name = 'Rußi'; sf.buex = { zustand: 'ruhig', t: zz(10, 16) * (SP.hilfe ? 1.5 : 1), mal: 0 }; }
+    if (sf.typ === 'bruno') sf.name = 'Bruno';
+    if (sf.typ === 'lamm') {
+      sf.name = 'Flocke';
+      let best = null;
+      for (const o of SP.schafe) if (o.typ === 'weiss' && (!best || Math.hypot(o.x - sf.x, o.y - sf.y) < Math.hypot(best.x - sf.x, best.y - sf.y))) best = o;
+      sf.mama = best;
+    }
+  }
+  if (L.kranz) { // pro Kranz (Level mit allen 3 Sternen) bekommen 4 Schafe einen Blumenkranz
+    const n = STAND.ziele.filter(m => m === 7).length * 4;
+    SP.schafe.filter(s => s.typ === 'weiss').slice(0, n).forEach(s => { s.kranz = true; });
+  }
+  SP.kuehe = (L.kuehe || []).map(([x, y]) => neueKuh(x, y));
+  SP.hunde = [neuerHund('bello', L.hund.x, L.hund.y)];
+  if (SP.zuZweit) SP.hunde.push(neuerHund('luna', L.hund.x + (L.hund.x < WELT.w / 2 ? 30 : -30), L.hund.y + (L.hund.y < WELT.h / 2 ? 90 : -90)));
+  for (const h of SP.hunde) h.ang = Math.atan2(L.start.y - h.y, L.start.x - h.x);
+  // Wetter
+  SP.wetter = { art: L.wetter || null, blitz: 0, naechster: 9, regen: [], dunkel: L.wetter === 'gewitter' ? .22 : 0 };
+  if (SP.wetter.art === 'gewitter') for (let i = 0; i < 160; i++) SP.wetter.regen.push({ x: zz(0, 1), y: zz(0, 1), v: zz(.8, 1.2) });
+}
+
+// ---------- Hilfsabfragen ----------
+function herdeMitte(nurDraussen = true) {
+  let x = 0, y = 0, n = 0;
+  for (const s of SP.schafe) { if (nurDraussen && s.drin) continue; x += s.x; y += s.y; n++; }
+  return n ? { x: x / n, y: y / n, n } : null;
+}
+function naechsterHund(x, y) {
+  let best = null, bd = 1e9;
+  for (const h of SP.hunde) { const d = Math.hypot(h.x - x, h.y - y); if (d < bd) { bd = d; best = h; } }
+  return [best, bd];
+}
+function maehen(o, txt, ton = true) {
+  o.maeh = 1.3; o.maehTxt = txt;
+  if (ton && !SP.zeitraffer && imBild(o.x, o.y)) klang(txt === 'Muh!' ? 'muh' : 'maeh', { hoch: o.typ === 'lamm', vol: .8 });
+}
+function effekt(art, x, y, extra = {}) {
+  if (SP.zeitraffer && art !== 'ring') return;
+  if (SP.fx.length > 160) SP.fx.shift();
+  SP.fx.push(Object.assign({ art, x, y, t: 0, dauer: 1, vx: 0, vy: 0 }, extra));
+}
+function meldung(txt, dauer = 2.2) { SP.meldungen.push({ txt, dauer }); }
+
+// ---------- Hund ----------
+function hundSchritt(h, dt) {
+  let wx = 0, wy = 0;
+  const maxV = PAR.hundMax * (h.nass ? .5 : 1);
+  if (h.ziel) {
+    const dx = h.ziel.x - h.x, dy = h.ziel.y - h.y, d = Math.hypot(dx, dy);
+    if (d > 5) { const v = Math.min(maxV * (h.ziel.tempo || 1), d * 3.4); wx = dx / d * v; wy = dy / d * v; }
+  }
+  const ax = wx - h.vx, ay = wy - h.vy, al = Math.hypot(ax, ay), amax = PAR.hundBeschl * dt;
+  if (al > amax) { h.vx += ax / al * amax; h.vy += ay / al * amax; } else { h.vx = wx; h.vy = wy; }
+  const px = h.x, py = h.y;
+  h.x += h.vx * dt; h.y += h.vy * dt;
+  const e = kollidiere(h, PAR.hundR, { springen: true, schwimmen: true });
+  h.nass = !!(e & 1);
+  if (h.sprung <= 0) for (const s of WELT.strecken) if (s.springbar && !s.aus && s.typ !== 'haus' && schneiden(px, py, h.x, h.y, s.x1, s.y1, s.x2, s.y2)) { h.sprung = .4; break; }
+  h.sprung = Math.max(0, h.sprung - dt);
+  h.v = Math.hypot(h.vx, h.vy);
+  if (h.v > 12) h.ang += winkelDiff(h.ang, Math.atan2(h.vy, h.vx)) * Math.min(1, dt * 12);
+  h.still = h.v < 16 ? h.still + dt : 0;
+  h.platz = h.still > .35;
+  h.schritt += h.v * dt * .055;
+  h.bellCd = Math.max(0, h.bellCd - dt); h.bell = Math.max(0, h.bell - dt); h.freude = Math.max(0, h.freude - dt);
+  // Rute: wedelt im Platz und vor Freude
+  h.rute += dt * (h.freude > 0 ? 20 : h.platz ? 9 : 14);
+  // Staub beim Rennen, Wellen beim Schwimmen
+  if (h.nass && zz() < dt * 8) effekt('welle', h.x - Math.cos(h.ang) * 20, h.y - Math.sin(h.ang) * 20, { dauer: .9 });
+  else if (h.v > 200 && zz() < dt * 10) effekt('staub', h.x - Math.cos(h.ang) * 30, h.y - Math.sin(h.ang) * 30, { dauer: .7, gr: .8 });
+  // Edelweiss einsammeln
+  if (SP.edel && !SP.edelweiss && Math.hypot(h.x - SP.edel.x, h.y - SP.edel.y) < 40) {
+    SP.edelweiss = true; h.freude = 1.5;
+    for (let i = 0; i < 7; i++) effekt('funkel', SP.edel.x, SP.edel.y, { vx: zz(-60, 60), vy: zz(-90, -20), dauer: 1 });
+    meldung('Edelweiß gefunden!'); klang('stern', { n: 1 });
+  }
+}
+
+function bellen(h) {
+  if (!h || h.bellCd > 0 || SP.zustand !== 'spiel') return false;
+  h.bellCd = .6; h.bell = .5; SP.gebellt++;
+  effekt('ring', h.x, h.y, { dauer: .6 });
+  effekt('blase', h.x, h.y - 40, { txt: 'Wuff!', dauer: .9, folge: h });
+  klang('wuff');
+  for (const sf of SP.schafe) {
+    if (sf.drin) continue;
+    const dx = sf.x - h.x, dy = sf.y - h.y, d = Math.hypot(dx, dy) || 1;
+    if (d > PAR.bellRadius) continue;
+    const k = 1 - d / PAR.bellRadius, st = PAR.bellStoss * k * sf.T.bell;
+    sf.vx += dx / d * st; sf.vy += dy / d * st;
+    sf.px = dx / d; sf.py = dy / d;
+    sf.s = Math.min(1, sf.s + .42 * k * sf.T.stress * SP.stressF);
+    sf.modus = 'lauf'; sf.t = 0;
+    if (zz() < .3 * k) sf.maehNaechst = Math.min(sf.maehNaechst, zz(.1, .7));
+  }
+  for (const kuh of SP.kuehe) {
+    const dx = kuh.x - h.x, dy = kuh.y - h.y, d = Math.hypot(dx, dy) || 1;
+    if (d > PAR.bellRadius * .8) continue;
+    kuh.vx += dx / d * 50; kuh.vy += dy / d * 50;
+    if (zz() < .5) kuh.maehNaechst = Math.min(kuh.maehNaechst, zz(.2, .8));
+  }
+  return true;
+}
+
+// ---------- Schaf ----------
+function schafSchritt(sf, dt) {
+  const T = sf.T, g = WELT.gatter;
+  let sepX = 0, sepY = 0, cohX = 0, cohY = 0, aliX = 0, aliY = 0, n = 0, sSum = 0;
+  const SEP = PAR.sep * (sf.typ === 'lamm' ? .8 : 1), NB2 = PAR.nachbar * PAR.nachbar;
+  for (let i = 0; i < SP.schafe.length; i++) {
+    const o = SP.schafe[i];
+    if (o === sf || o.drin !== sf.drin) continue;
+    const dx = sf.x - o.x, dy = sf.y - o.y, d2 = dx * dx + dy * dy;
+    if (d2 > NB2) continue;
+    const d = Math.sqrt(d2) || .01;
+    if (d < SEP) { const f = (SEP - d) / SEP; sepX += dx / d * f; sepY += dy / d * f; }
+    cohX += o.x; cohY += o.y; aliX += o.vx; aliY += o.vy; sSum += o.s; n++;
+  }
+  // Abstand zu Kuehen halten
+  for (const k of SP.kuehe) {
+    const dx = sf.x - k.x, dy = sf.y - k.y, d = Math.hypot(dx, dy) || .01;
+    if (d < 60) { const f = (60 - d) / 60; sepX += dx / d * f * 1.5; sepY += dy / d * f * 1.5; }
+  }
+  // Bedrohung durch Hunde
+  let fX = 0, fY = 0, t = 0, hundNah = 1e9, hx = 0, hy = 0;
+  for (const h of SP.hunde) {
+    const dx = sf.x - h.x, dy = sf.y - h.y, d = Math.hypot(dx, dy) || .01;
+    if (d < hundNah) { hundNah = d; hx = h.x; hy = h.y; }
+    if (sf.drin) continue;
+    const R = PAR.flucht * T.flucht * (h.platz ? .62 : 1);
+    if (d < R) {
+      const k = (R - d) / R;
+      fX += dx / d * k; fY += dy / d * k;
+      if (k > t) t = k;
+      const hv = h.v / PAR.hundMax; // schnelles Anrennen macht Stress
+      if (hv > .5) sf.s = Math.min(1, sf.s + dt * 1.1 * (hv - .5) * k * T.stress * SP.stressF);
+    }
+  }
+  sf.bedroht = t;
+  if (n) { sf.s += (sSum / n - sf.s) * .5 * dt; } // Stress steckt an
+  sf.panik = sf.s > .62 && !sf.drin;
+
+  let dX = 0, dY = 0, tempo = 0, reakt = 3;
+  const nl = (x, y) => { const l = Math.hypot(x, y); return l > 1e-6 ? [x / l, y / l] : [0, 0]; };
+  const [sxN, syN] = [sepX, sepY];
+  let cX = 0, cY = 0;
+  if (n) [cX, cY] = nl(cohX / n - sf.x, cohY / n - sf.y);
+  const bx = sf.buex;
+
+  if (sf.drin) {
+    // im Gatter: ruhig grasen und bummeln
+    sf.s = Math.max(0, sf.s - dt * .4);
+    if (sf.modus !== 'bummel' && sf.modus !== 'gras') sf.modus = 'gras';
+    sf.t -= dt;
+    if (sf.t <= 0) { sf.modus = sf.modus === 'gras' ? 'bummel' : 'gras'; sf.t = sf.modus === 'gras' ? zz(2, 6) : zz(.8, 2); const a = zz(0, TAU); sf.wx = Math.cos(a); sf.wy = Math.sin(a); }
+    const [ix, iy] = nl(g.cx - sf.x, g.cy - sf.y);
+    dX = sxN * 2 + (sf.modus === 'bummel' ? sf.wx + ix * .3 : 0); dY = syN * 2 + (sf.modus === 'bummel' ? sf.wy + iy * .3 : 0);
+    tempo = sf.modus === 'bummel' ? PAR.bummel : 6;
+    // Tor freihalten: wer nah an der Torseite steht, geht weiter hinein
+    const abTor = (sf.x - g.mx) * -g.nx + (sf.y - g.my) * -g.ny;
+    if (abTor < 70) { dX += -g.nx * 1.6 * (1 - abTor / 70); dY += -g.ny * 1.6 * (1 - abTor / 70); tempo = Math.max(tempo, 18); }
+    reakt = 2.5;
+  } else if (bx && bx.zustand === 'weg' && t === 0) {
+    // Russi bueext aus
+    dX = bx.dx + sxN; dY = bx.dy + syN; tempo = 36; reakt = 3;
+  } else if (t > 0) {
+    // Flucht vor dem Hund
+    const [ffx, ffy] = nl(fX, fY);
+    const panikF = sf.panik ? .25 : 1;
+    dX = ffx * 1.15 + cX * .38 * T.koh * panikF + sxN * 1.6;
+    dY = ffy * 1.15 + cY * .38 * T.koh * panikF + syN * 1.6;
+    if (n) { const [ax, ay] = nl(aliX, aliY); dX += ax * .25; dY += ay * .25; }
+    // dem Weg folgen (Bruecke, Gattertor), wenn die Fluchtrichtung grob passt
+    if (!sf.panik) {
+      const [rx, ry] = feldAn(sf.x, sf.y);
+      const dot = rx * ffx + ry * ffy;
+      const nahBruecke = brueckenNaehe(sf.x, sf.y);
+      if (dot > -.25 || nahBruecke) { const w = SP.sog * (1.1 + Math.max(0, dot)) * Math.min(1, t * 2.5) * (nahBruecke ? 2.8 : 1); dX += rx * w; dY += ry * w; }
+    }
+    if (sf.mama && !sf.mama.drin) { const [mx, my] = wegZu(sf, sf.mama); dX += mx * .8; dY += my * .8; }
+    tempo = lerp(PAR.lauf, PAR.renn, Math.min(1, t * 1.25)) * T.tempo * (sf.panik ? 1.3 : 1);
+    reakt = sf.panik ? 6 : 4.5;
+    if (sf.panik) { dX += zz(-.8, .8); dY += zz(-.8, .8); }
+    sf.modus = 'lauf'; sf.t = zz(.6, 1.5);
+  } else if (sf.panik) {
+    // Panik ohne Hund in der Naehe: weiter weg rennen, zerstreuen
+    dX = sf.px + sxN * 2 + zz(-.5, .5); dY = sf.py + syN * 2 + zz(-.5, .5);
+    tempo = PAR.renn * .75 * sf.s * T.tempo; reakt = 4;
+  } else {
+    // ruhig: grasen, bummeln, Anschluss halten
+    sf.t -= dt;
+    if (sf.modus === 'lauf' && sf.t <= 0) { sf.modus = 'gras'; sf.t = zz(1, 3); }
+    if (sf.t <= 0) {
+      sf.modus = sf.modus === 'gras' ? 'bummel' : 'gras';
+      sf.t = sf.modus === 'gras' ? zz(2, 6) : zz(1, 3);
+      const a = zz(0, TAU); sf.wx = Math.cos(a); sf.wy = Math.sin(a);
+    }
+    if (sf.modus === 'lauf') { // nach der Flucht austrudeln
+      const [vx, vy] = nl(sf.vx, sf.vy); dX = vx + sxN * 1.5 + cX * .4; dY = vy + syN * 1.5 + cY * .4; tempo = PAR.lauf * .8; reakt = 2;
+    } else if (sf.modus === 'bummel') {
+      let zx = sf.wx, zy = sf.wy;
+      if (n && Math.hypot(cohX / n - sf.x, cohY / n - sf.y) > 55) { zx += cX * 1.2; zy += cY * 1.2; }
+      dX = zx + sxN * 2; dY = zy + syN * 2; tempo = PAR.bummel; reakt = 2;
+    } else { dX = sxN * 2; dY = syN * 2; tempo = sxN || syN ? PAR.bummel : 0; reakt = 3; }
+    // allein? zur naechsten Gruppe zurueck
+    if (n < 2 && !(bx && bx.zustand === 'weg')) {
+      let best = null, bd = 1e9;
+      for (const o of SP.schafe) if (o !== sf && !o.drin) { const d = Math.hypot(o.x - sf.x, o.y - sf.y); if (d < bd) { bd = d; best = o; } }
+      if (best && bd > 70) {
+        // ist die Herde schon weiter vorne (naeher am Gatter), dem Weg folgen – z. B. ueber die Bruecke
+        const fs = feldAn(sf.x, sf.y), meinD = fs[2], fsx = fs[0], fsy = fs[1], ihrD = feldAn(best.x, best.y)[2];
+        let ox, oy;
+        if (ihrD < meinD - 40 && !freieSicht(sf.x, sf.y, best.x, best.y)) { ox = fsx; oy = fsy; } else [ox, oy] = nl(best.x - sf.x, best.y - sf.y);
+        dX = ox + sxN; dY = oy + syN; tempo = PAR.lauf * .9; reakt = 2;
+      }
+    }
+    // Lamm: zur Mama; ist die Mama im Gatter, findet das Lamm den Weg allein
+    if (sf.mama) {
+      const m = sf.mama, dm = Math.hypot(m.x - sf.x, m.y - sf.y);
+      if (m.drin) { const [rx, ry] = feldAn(sf.x, sf.y); dX = rx + sxN; dY = ry + syN; tempo = PAR.lauf; reakt = 2.5; }
+      else if (dm > 26) {
+        const [mx, my] = wegZu(sf, m);
+        dX = mx * 1.5 + sxN; dY = my * 1.5 + syN; tempo = Math.min(PAR.lauf * 1.3, dm * .8); reakt = 3;
+      }
+    }
+  }
+  if (!sf.drin) {
+    // Wandscheu: vom Weltrand fernhalten
+    const WR = 55, wx0 = sf.x - RAND_W, wx1 = WELT.w - RAND_W - sf.x, wy0 = sf.y - RAND_W, wy1 = WELT.h - RAND_W - sf.y;
+    let wsx = 0, wsy = 0;
+    if (wx0 < WR) wsx += (WR - wx0) / WR; if (wx1 < WR) wsx -= (WR - wx1) / WR;
+    if (wy0 < WR) wsy += (WR - wy0) / WR; if (wy1 < WR) wsy -= (WR - wy1) / WR;
+    if (wsx || wsy) { dX += wsx * 1.4; dY += wsy * 1.4; if (tempo < 12) tempo = 12; }
+    // in die Enge getrieben (bedroht, kommt aber nicht vom Fleck): seitlich am Hund vorbei ausbrechen
+    if (t > .25 && sf.gedrueckt > .5) {
+      if (!sf.ausbruch) { const f = feldAn(sf.x, sf.y); sf.ausbruch = (f[0] * -fY + f[1] * fX) < 0 ? -1 : 1; sf.ausbruchT = 0; }
+      // klappt es nicht, nach 1,2 s die andere Seite versuchen
+      sf.ausbruchT += dt;
+      if (sf.ausbruchT > 1.2) { sf.ausbruchT = 0; sf.ausbruch = -sf.ausbruch; }
+      // seitlich, mit der Zeit etwas zurueck am Hund vorbei (90° … 120° zur Fluchtrichtung)
+      const l = Math.hypot(fX, fY) || 1, w = (90 + (brueckenNaehe(sf.x, sf.y) ? 0 : Math.min(30, sf.ausbruchT * 40))) * GRAD * sf.ausbruch;
+      const ex = (fX * Math.cos(w) - fY * Math.sin(w)) / l, ey = (fX * Math.sin(w) + fY * Math.cos(w)) / l;
+      dX = ex * 2.4 + sxN; dY = ey * 2.4 + syN;
+    } else if (sf.gedrueckt <= 0) sf.ausbruch = 0;
+  }
+  // am Gattertor: Stroh lockt hinein
+  if (!sf.drin) {
+    const dgx = g.mx - sf.x, dgy = g.my - sf.y, dg = Math.hypot(dgx, dgy);
+    if (dg < 105 && (sf.x - g.mx) * g.nx + (sf.y - g.my) * g.ny > -30) {
+      // steht das Schaf in der Torbreite: hinein; sonst erst seitlich vor die Tormitte
+      const vor = (sf.x - g.mx) * g.nx + (sf.y - g.my) * g.ny, lat = (sf.x - g.mx) * -g.ny + (sf.y - g.my) * g.nx;
+      const ein = Math.abs(lat) < g.breite / 2 - sf.r - 8 || vor < 0 ? -60 : Math.max(vor, 28);
+      const ix = g.mx + g.nx * ein - sf.x, iy = g.my + g.ny * ein - sf.y, [ux, uy] = nl(ix, iy);
+      const w = (1 - dg / 105) * (SP.hilfe ? 2.2 : 1.5);
+      dX += ux * w; dY += uy * w;
+      tempo = Math.max(tempo, PAR.lauf * .8 * (1 - dg / 105) + 8);
+    }
+  }
+  // Ziel-Geschwindigkeit ansteuern
+  const [ux, uy] = nl(dX, dY);
+  const zvx = ux * tempo, zvy = uy * tempo;
+  const f = Math.min(1, reakt * dt);
+  sf.vx += (zvx - sf.vx) * f; sf.vy += (zvy - sf.vy) * f;
+  const vmax = PAR.renn * 1.5 * T.tempo, v = Math.hypot(sf.vx, sf.vy);
+  if (v > vmax) { sf.vx *= vmax / v; sf.vy *= vmax / v; }
+  sf.x += sf.vx * dt; sf.y += sf.vy * dt;
+  // Blickrichtung, Kopf, Schritt
+  const sp = Math.hypot(sf.vx, sf.vy);
+  if (sp > 6) sf.ang += winkelDiff(sf.ang, Math.atan2(sf.vy, sf.vx)) * Math.min(1, dt * (sf.panik ? 9 : 5));
+  if (hundNah < PAR.flucht * 1.7 && !sf.drin) sf.kopfZiel = clamp(winkelDiff(sf.ang, Math.atan2(hy - sf.y, hx - sf.x)), -.7, .7);
+  else if (sf.modus === 'gras') sf.kopfZiel = Math.sin(SP.t * 1.3 + sf.id) * .35;
+  else sf.kopfZiel = 0;
+  sf.kopf += (sf.kopfZiel - sf.kopf) * Math.min(1, dt * 6);
+  sf.schritt += sp * dt * .22;
+  // Staub beim Rennen
+  if (sp > 78 && zz() < dt * 5) effekt('staub', sf.x - Math.cos(sf.ang) * 14, sf.y - Math.sin(sf.ang) * 14, { dauer: .8, gr: .7 });
+  // Russi: Ausbuexen steuern
+  if (bx && !sf.drin) {
+    if (bx.zustand === 'ruhig') {
+      bx.t -= dt;
+      if (bx.t <= 0 && hundNah > 140 && sf.s < .5) {
+        const m = herdeMitte();
+        let a = m ? Math.atan2(sf.y - m.y, sf.x - m.x) : zz(0, TAU);
+        a += zz(-.7, .7);
+        bx.zustand = 'weg'; bx.t = zz(5, 8); bx.dx = Math.cos(a); bx.dy = Math.sin(a); bx.mal++;
+        maehen(sf, 'Tschüss!', false);
+        if (bx.mal === 1) meldung('Rußi büxt aus!');
+      }
+    } else if (bx.zustand === 'weg') {
+      bx.t -= dt;
+      // am Rand oder Hindernis abprallen
+      if (sf.x < 60 || sf.x > WELT.w - 60) bx.dx = -Math.sign(sf.x - WELT.w / 2) * Math.abs(bx.dx);
+      if (sf.y < 60 || sf.y > WELT.h - 60) bx.dy = -Math.sign(sf.y - WELT.h / 2) * Math.abs(bx.dy);
+      if (bx.t <= 0 || t > .15) { bx.zustand = 'ruhig'; bx.t = zz(16, 26) * (SP.hilfe ? 1.6 : 1); }
+    }
+  }
+  // Bloeken
+  sf.maeh = Math.max(0, sf.maeh - dt);
+  sf.maehNaechst -= dt * (sf.panik ? 3 : n < 2 ? 2 : 1) * (SP.wetter.art === 'nebel' ? 1.6 : 1);
+  if (sf.maehNaechst <= 0) {
+    sf.maehNaechst = zz(7, 20);
+    let aktiv = 0; for (const o of SP.schafe) if (o.maeh > 0) aktiv++;
+    if (aktiv < (SP.wetter.art === 'nebel' ? 7 : 4)) {
+      const txt = sf.typ === 'lamm' ? 'Mih!' : sf.typ === 'bruno' ? (t > 0 ? 'Nö!' : 'Bäh!') : sf.panik ? 'Määäh!' : ['Mäh!', 'Mäh!', 'Määh!', 'Mäh?'][Math.floor(zz(0, 4))];
+      maehen(sf, txt);
+    }
+  }
+}
+
+// Richtung zu einem anderen Tier: gerade, oder – wenn Bach/Zaun dazwischen und es weiter vorne ist – dem Weg nach
+function wegZu(sf, z) {
+  const dx = z.x - sf.x, dy = z.y - sf.y, d = Math.hypot(dx, dy) || 1;
+  if (d > 50 && !freieSicht(sf.x, sf.y, z.x, z.y)) { const f = feldAn(sf.x, sf.y), fx = f[0], fy = f[1], meinD = f[2]; if (feldAn(z.x, z.y)[2] < meinD) return [fx, fy]; }
+  return [dx / d, dy / d];
+}
+// liegt (x,y) nahe an einem Brueckenende (dort folgen Schafe dem Weg staerker)?
+function brueckenNaehe(x, y) {
+  for (const b of WELT.bruecken) for (const u of [b.r0, b.r1]) {
+    const ex = b.x + b.c * u, ey = b.y + b.s * u;
+    if ((x - ex) * (x - ex) + (y - ey) * (y - ey) < 120 * 120) return true;
+  }
+  return false;
+}
+
+// ---------- Kuh ----------
+function kuhSchritt(k, dt) {
+  const g = WELT.gatter;
+  let dX = 0, dY = 0, tempo = 0, reakt = 2;
+  const nl = (x, y) => { const l = Math.hypot(x, y); return l > 1e-6 ? [x / l, y / l] : [0, 0]; };
+  let fX = 0, fY = 0, t = 0;
+  for (const h of SP.hunde) {
+    const dx = k.x - h.x, dy = k.y - h.y, d = Math.hypot(dx, dy) || .01, R = PAR.kuhFlucht * (h.platz ? .6 : 1);
+    if (d < R) { const q = (R - d) / R; fX += dx / d * q; fY += dy / d * q; t = Math.max(t, q); }
+  }
+  let sepX = 0, sepY = 0;
+  for (const o of SP.kuehe) { if (o === k) continue; const dx = k.x - o.x, dy = k.y - o.y, d = Math.hypot(dx, dy) || .01; if (d < 70) { sepX += dx / d * (70 - d) / 70; sepY += dy / d * (70 - d) / 70; } }
+  if (k.raus) {
+    // Kuh wieder hinaus: erst zum Tor innen, dann davor, dann heim
+    const ziele = [[g.mx - g.nx * 40, g.my - g.ny * 40], [g.mx + g.nx * 90, g.my + g.ny * 90], [k.heimX, k.heimY]];
+    const [zx, zy] = ziele[k.raus - 1];
+    if (Math.hypot(zx - k.x, zy - k.y) < 28) { k.raus++; if (k.raus > 3) k.raus = 0; }
+    [dX, dY] = nl(zx - k.x, zy - k.y); dX += sepX; dY += sepY; tempo = 40; reakt = 2.5;
+  } else if (t > 0) {
+    const [a, b] = nl(fX, fY); dX = a + sepX; dY = b + sepY; tempo = lerp(20, PAR.kuhRenn, t); reakt = 2.5;
+    k.modus = 'gras';
+  } else {
+    k.t -= dt;
+    if (k.t <= 0) { k.modus = k.modus === 'gras' ? 'bummel' : 'gras'; k.t = k.modus === 'gras' ? zz(4, 9) : zz(1.5, 3); const a = zz(0, TAU); k.wx = Math.cos(a); k.wy = Math.sin(a); }
+    const dh = Math.hypot(k.heimX - k.x, k.heimY - k.y);
+    if (dh > 130) { [dX, dY] = nl(k.heimX - k.x, k.heimY - k.y); tempo = 14; }
+    else if (k.modus === 'bummel') { dX = k.wx + sepX; dY = k.wy + sepY; tempo = 9; }
+    else { dX = sepX; dY = sepY; tempo = sepX || sepY ? 8 : 0; }
+  }
+  const [ux, uy] = nl(dX, dY), f = Math.min(1, reakt * dt);
+  k.vx += (ux * tempo - k.vx) * f; k.vy += (uy * tempo - k.vy) * f;
+  k.x += k.vx * dt; k.y += k.vy * dt;
+  const sp = Math.hypot(k.vx, k.vy);
+  if (sp > 5) k.ang += winkelDiff(k.ang, Math.atan2(k.vy, k.vx)) * Math.min(1, dt * 3);
+  k.kopf += ((k.modus === 'gras' && t === 0 ? Math.sin(SP.t * .9 + k.heimX) * .3 : 0) - k.kopf) * Math.min(1, dt * 4);
+  k.schritt += sp * dt * .15;
+  // Kuh im Gatter?
+  if (!k.raus && imGatter(k.x, k.y, 24)) {
+    SP.kuhFehler++; k.raus = 1;
+    maehen(k, 'Muh!'); meldung('Die Kuh muss wieder raus!');
+  }
+  k.maeh = Math.max(0, k.maeh - dt);
+  k.maehNaechst -= dt * (t > 0 ? 3 : 1);
+  if (k.maehNaechst <= 0) { k.maehNaechst = zz(10, 24); maehen(k, 'Muh!'); }
+}
+
+// ---------- ein Simulationsschritt ----------
+function simSchritt(dt) {
+  SP.t += dt;
+  for (const h of SP.hunde) hundSchritt(h, dt);
+  for (const sf of SP.schafe) { sf.ox = sf.x; sf.oy = sf.y; }
+  for (const sf of SP.schafe) schafSchritt(sf, dt);
+  for (const k of SP.kuehe) kuhSchritt(k, dt);
+  // Ueberlappungen aufloesen (Schafe untereinander, mit Kuehen und Hunden)
+  const S = SP.schafe;
+  for (let i = 0; i < S.length; i++) {
+    const a = S[i];
+    for (let j = i + 1; j < S.length; j++) {
+      const b = S[j];
+      if (a.drin !== b.drin) continue;
+      const dx = b.x - a.x, dy = b.y - a.y, rr = (a.r + b.r) * 1.08, d2 = dx * dx + dy * dy;
+      if (d2 < rr * rr) {
+        const d = Math.sqrt(d2) || .01, p = Math.min(3, (rr - d) * .5), nx = dx / d, ny = dy / d;
+        a.x -= nx * p; a.y -= ny * p; b.x += nx * p; b.y += ny * p;
+      }
+    }
+    for (const k of SP.kuehe) {
+      const dx = a.x - k.x, dy = a.y - k.y, rr = a.r + PAR.kuhR, d2 = dx * dx + dy * dy;
+      if (d2 < rr * rr) { const d = Math.sqrt(d2) || .01, p = Math.min(4, rr - d); a.x += dx / d * p; a.y += dy / d * p; }
+    }
+    if (!a.drin) for (const h of SP.hunde) {
+      const dx = a.x - h.x, dy = a.y - h.y, rr = a.r + PAR.hundR, d2 = dx * dx + dy * dy;
+      if (d2 < rr * rr) { const d = Math.sqrt(d2) || .01, p = Math.min(5, rr - d); a.x += dx / d * p; a.y += dy / d * p; }
+    }
+  }
+  // Welt-Kollision und Gatter
+  const g = WELT.gatter;
+  for (const sf of S) {
+    if (sf.drin) {
+      const m = sf.r + 7;
+      sf.x = clamp(sf.x, g.x + m, g.x + g.breiteG - m); sf.y = clamp(sf.y, g.y + m, g.y + g.hoeheG - m);
+      continue;
+    }
+    kollidiere(sf, sf.r); kollidiere(sf, sf.r);
+    if (steckt(sf)) { sf.x = sf.ox; sf.y = sf.oy; sf.vx *= -.3; sf.vy *= -.3; }
+    // gedrueckt: bedroht, aber kaum Bewegung (Wand, Ecke, Hindernis)
+    const weg = Math.hypot(sf.x - sf.ox, sf.y - sf.oy) / dt;
+    if (sf.bedroht > .25 && weg < PAR.lauf * .6) sf.gedrueckt = Math.min(2.5, (sf.gedrueckt || 0) + dt);
+    else sf.gedrueckt = Math.max(0, (sf.gedrueckt || 0) - dt * 1.5);
+    if (imGatter(sf.x, sf.y, sf.r + 7)) {
+      sf.drin = true; SP.drin++; SP.letztRein = SP.t;
+      sf.s *= .3; sf.modus = 'gras'; sf.t = zz(1, 3); sf.panik = false;
+      if (sf.buex) sf.buex.zustand = 'fertig';
+      effekt('herz', sf.x, sf.y - 10, { vx: zz(-12, 12), vy: -42, dauer: 1.3 });
+      if (zz() < .5) effekt('herz', sf.x + 8, sf.y - 4, { vx: zz(-12, 12), vy: -36, dauer: 1.2, verz: .2 });
+      if (zz() < .35 || sf.name) maehen(sf, sf.name ? sf.name + ' ist da!' : 'Mäh!', false);
+      klang('pling', { n: SP.drin - 1 });
+      for (const h of SP.hunde) h.freude = 1.2;
+    }
+  }
+  for (const k of SP.kuehe) kollidiere(k, PAR.kuhR, k.raus ? { gatterFrei: false } : null);
+  // Stress abbauen, Ruhe berechnen
+  let summe = 0, nd = 0;
+  for (const sf of S) {
+    if (sf.drin) continue;
+    const [h, hd] = naechsterHund(sf.x, sf.y);
+    // Stress baut sich langsam ab – schneller, wenn Bello weit weg ist oder sich hinlegt
+    let ab = .03;
+    if (hd > PAR.flucht * 1.4) ab += .03;
+    if (h && h.platz && hd < 320) ab += .05;
+    if (sf.bedroht === 0) ab += .015;
+    sf.s = Math.max(0, sf.s - dt * ab * (SP.hilfe ? 1.4 : 1));
+    summe += sf.s; nd++;
+  }
+  const ziel = nd ? 1 - Math.min(1, summe / nd * 1.5) : 1;
+  SP.ruhe += (ziel - SP.ruhe) * Math.min(1, dt * 3);
+  // Pruefung: kein Schaf im Wasser, in Baeumen/Felsen oder durch Zaeune
+  pruefeSchafe();
+}
+
+// steckt ein Schaf nach der Kollision noch in einem Hindernis/Bach oder ist es durch einen Zaun?
+function steckt(sf) {
+  const W = WELT;
+  for (const k of W.kreise) { const dx = sf.x - k.x, dy = sf.y - k.y, rr = k.r + sf.r - 2; if (dx * dx + dy * dy < rr * rr) return true; }
+  if (W.bach) { const d = bachAbstand(sf.x, sf.y)[0]; if (d < W.bach.hb && !aufBruecke(sf.x, sf.y)) return true; }
+  for (const s of W.strecken) { if (s.typ === 'fluegel' || s.typ === 'eng') continue; if (schneiden(sf.ox, sf.oy, sf.x, sf.y, s.x1, s.y1, s.x2, s.y2)) return true; }
+  return false;
+}
+function pruefeSchafe() {
+  const P = SP.pruef, W = WELT;
+  for (const sf of SP.schafe) {
+    if (W.bach) { const d = bachAbstand(sf.x, sf.y)[0]; if (d < W.bach.hb - 2 && !aufBruecke(sf.x, sf.y)) { P.wasser++; P.tiefe = Math.max(P.tiefe, W.bach.hb - d); } }
+    for (const k of W.kreise) { const d = Math.hypot(sf.x - k.x, sf.y - k.y); if (d < k.r + sf.r - 3) { P.baum++; P.tiefe = Math.max(P.tiefe, k.r + sf.r - d); } }
+    for (const s of W.strecken) { if (s.typ === 'fluegel') continue; if (schneiden(sf.ox, sf.oy, sf.x, sf.y, s.x1, s.y1, s.x2, s.y2)) { P.zaun++; P.zaunWo = `${s.typ} ${Math.round(sf.ox)},${Math.round(sf.oy)}→${Math.round(sf.x)},${Math.round(sf.y)} drin=${sf.drin}`; } }
+    if (sf.drin && !imGatter(sf.x, sf.y, 0)) P.raus++;
+  }
+}
+
+// ===== 06-spiel.js =====
+// 06-spiel.js – Leinwand, Kamera, Zeichnen, Eingabe (Touch/Maus/Tastatur), HUD und Spielablauf.
+
+const LW = document.getElementById('leinwand');
+const CTX = LW.getContext('2d');
+const R = { dpr: 1, sw: 1, sh: 1, s: 1, S: 1, camX: 600, camY: 420, x0: 0, y0: 0, bg: null, nebel: null, perf: [] };
+const SCHRITT = 1 / 60;
+const $ = id => document.getElementById(id);
+
+// ---------- Groesse / Kamera ----------
+function groesse() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const sw = Math.max(1, window.innerWidth), sh = Math.max(1, window.innerHeight);
+  R.dpr = dpr; R.sw = sw; R.sh = sh;
+  LW.width = Math.round(sw * dpr); LW.height = Math.round(sh * dpr);
+  const k = clamp(Math.min(sw / 1180, sh / 820), .58, 1.15);
+  document.documentElement.style.fontSize = (16 * k).toFixed(2) + 'px';
+  const b = document.body.classList;
+  b.toggle('hoch', sh > sw * 1.05);
+  b.toggle('flach', sh < 560);
+  b.toggle('schmal', sw < 720);
+  if (WELT) kameraMassstab();
+  if (typeof bildschirmeNeu === 'function') bildschirmeNeu();
+}
+function kameraMassstab() {
+  const W = WELT;
+  const fit = Math.min(R.sw / (W.w + 30), R.sh / (W.h + 30));
+  // Hochformat: naeher heran (Welt scrollt seitlich mit), sonst passt die ganze Welt ins Bild
+  const hoch = R.sh > R.sw * 1.05 ? Math.min(R.sh / (W.h + 120), R.sw / clamp(R.sw * 1.1, 540, 900)) : 0;
+  R.s = clamp(Math.max(fit, .58, hoch), .3, 1.3);
+  R.S = R.s * R.dpr;
+  baueSprites(R.S);
+  const vw = R.sw / R.s, vh = R.sh / R.s;
+  const mx = Math.max(70, (vw - W.w) / 2 + 60), my = Math.max(70, (vh - W.h) / 2 + 100);
+  let k = R.S;
+  const px = (W.w + 2 * mx) * (W.h + 2 * my);
+  if (px * k * k > 10e6) k = Math.sqrt(10e6 / px);
+  if (R.bg) freigeben(R.bg.c);
+  R.bg = malHintergrund(W, k, mx, my);
+  freigeben(R.nebel); R.nebel = null;
+  kameraZiel(true);
+}
+function kameraZiel(sofort) {
+  if (R.fest) return;
+  const W = WELT, vw = R.sw / R.s, vh = R.sh / R.s;
+  let fx = W.w / 2, fy = W.h / 2;
+  if (vw < W.w || vh < W.h) {
+    const m = herdeMitte();
+    let hx = 0, hy = 0;
+    for (const h of SP.hunde) { hx += h.x; hy += h.y; }
+    hx /= SP.hunde.length; hy /= SP.hunde.length;
+    if (m) { fx = m.x * .5 + hx * .5; fy = m.y * .5 + hy * .5; } else { fx = WELT.gatter.cx; fy = WELT.gatter.cy; }
+  }
+  const lim = (v, view, welt, extraA, extraB) => view >= welt + extraA + extraB ? (welt + extraB - extraA) / 2 : clamp(v, view / 2 - extraA, welt - view / 2 + extraB);
+  const oben = 70 / R.s * .6; // Platz fuer die Anzeige oben
+  const zx = lim(fx, vw, W.w, 30, 30), zy = lim(fy, vh, W.h, 30 + oben, 30);
+  if (sofort) { R.camX = zx; R.camY = zy; } else { R.camX += (zx - R.camX) * .06; R.camY += (zy - R.camY) * .06; }
+}
+const bildX = x => (x - R.x0) * R.s, bildY = y => (y - R.y0) * R.s;
+const weltX = px => R.x0 + px / R.s, weltY = py => R.y0 + py / R.s;
+function imBild(x, y, rand = 0) { return x > R.x0 - rand && y > R.y0 - rand && x < R.x0 + R.sw / R.s + rand && y < R.y0 + R.sh / R.s + rand; }
+
+// ---------- Zeichnen ----------
+function malSprite(sp, x, y, ang, sc) {
+  const S = R.S * (sc || 1);
+  if (ang) { const c = Math.cos(ang) * S, s = Math.sin(ang) * S; CTX.setTransform(c, s, -s, c, (x - R.x0) * R.S, (y - R.y0) * R.S); }
+  else CTX.setTransform(S, 0, 0, S, (x - R.x0) * R.S, (y - R.y0) * R.S);
+  CTX.drawImage(sp.c, -sp.ox, -sp.oy, sp.w, sp.h);
+}
+function weltTransform() { CTX.setTransform(R.S, 0, 0, R.S, -R.x0 * R.S, -R.y0 * R.S); }
+
+const ZLISTE = [];
+function zeichne() {
+  const ctx = CTX, W = WELT;
+  R.x0 = R.camX - R.sw / R.s / 2; R.y0 = R.camY - R.sh / R.s / 2;
+  // auf ganze Hintergrund-Bildpunkte runden: dann ist das Hintergrundbild eine reine Kopie (schneller, schaerfer)
+  { const f = R.bg.k; R.x0 = Math.round((R.x0 + R.bg.mx) * f) / f - R.bg.mx; R.y0 = Math.round((R.y0 + R.bg.my) * f) / f - R.bg.my; }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  // Hintergrund (Ausschnitt; Quelle immer innerhalb der Leinwand halten – Safari zeichnet sonst nichts)
+  const bg = R.bg, f = bg.k;
+  let sx = (R.x0 + bg.mx) * f, sy = (R.y0 + bg.my) * f, sw = R.sw / R.s * f, sh = R.sh / R.s * f;
+  let dx = 0, dy = 0, dw = LW.width, dh = LW.height;
+  const kx = dw / sw, ky = dh / sh;
+  if (sx < 0) { dx -= sx * kx; dw += sx * kx; sw += sx; sx = 0; }
+  if (sy < 0) { dy -= sy * ky; dh += sy * ky; sh += sy; sy = 0; }
+  if (sx + sw > bg.c.width) { const u = sx + sw - bg.c.width; sw -= u; dw -= u * kx; }
+  if (sy + sh > bg.c.height) { const u = sy + sh - bg.c.height; sh -= u; dh -= u * ky; }
+  if (dx > 0 || dy > 0 || dw < LW.width - 1 || dh < LW.height - 1) { ctx.fillStyle = '#6aa83f'; ctx.fillRect(0, 0, LW.width, LW.height); }
+  if (sw > 0 && sh > 0) { ctx.imageSmoothingEnabled = Math.abs(kx - 1) > .001; ctx.drawImage(bg.c, sx, sy, sw, sh, dx, dy, dw, dh); ctx.imageSmoothingEnabled = true; }
+
+  // Torfluegel
+  weltTransform();
+  for (const f of W.gatter.fluegel) {
+    // offen: etwas nach aussen versetzt, damit er neben dem Zaun sichtbar ist
+    const o = (1 - W.gatter.zu) * 7, ox = W.gatter.nx * o, oy = W.gatter.ny * o;
+    malZaun(ctx, f.s.x1 + ox, f.s.y1 + oy, f.s.x2 + ox, f.s.y2 + oy);
+  }
+
+  // Edelweiss
+  if (SP.edel && !SP.edelweiss) {
+    const p = 1 + Math.sin(SP.t * 3) * .06;
+    malSprite(SPR.edelweiss, SP.edel.x, SP.edel.y, 0, p);
+    const fa = (SP.t * 1.5) % 1;
+    CTX.globalAlpha = Math.sin(fa * Math.PI);
+    malSprite(SPR.funkel, SP.edel.x + 22, SP.edel.y - 22, fa * 2, .8 + fa * .5);
+    CTX.globalAlpha = 1;
+  }
+  // Effekte am Boden (Staub, Wellen, Bellringe)
+  for (const e of SP.fx) {
+    const q = e.t / e.dauer;
+    if (e.art === 'staub') { CTX.globalAlpha = (1 - q) * .8; malSprite(SPR.staub, e.x, e.y, 0, (e.gr || 1) * (.6 + q * .9)); }
+    else if (e.art === 'welle') { weltTransform(); CTX.globalAlpha = (1 - q) * .8; CTX.strokeStyle = '#e6f7ff'; CTX.lineWidth = 3; CTX.beginPath(); CTX.ellipse(e.x, e.y, 12 + q * 26, 8 + q * 18, 0, 0, TAU); CTX.stroke(); }
+    else if (e.art === 'ring') { weltTransform(); CTX.globalAlpha = (1 - q) * .9; CTX.strokeStyle = '#fffbe6'; CTX.lineWidth = 6 * (1 - q) + 1; CTX.beginPath(); CTX.arc(e.x, e.y, 30 + q * (PAR.bellRadius - 30), 0, TAU); CTX.stroke(); }
+  }
+  CTX.globalAlpha = 1;
+  // Schatten
+  for (const sf of SP.schafe) { const sc = sf.typ === 'lamm' ? .66 : sf.typ === 'bruno' ? 1.12 : 1; if (imBild(sf.x, sf.y, 40)) malSprite(SPR.schafSchatten, sf.x + 4 * sc, sf.y + 6 * sc, 0, sc); }
+  for (const k of SP.kuehe) if (imBild(k.x, k.y, 60)) malSprite(SPR.kuhSchatten, k.x + 5, k.y + 7, k.ang, 1);
+  for (const h of SP.hunde) { const hop = h.sprung > 0 ? Math.sin((1 - h.sprung / .4) * Math.PI) : 0; if (!h.nass) malSprite(SPR.hundSchatten, h.x + 5 + hop * 10, h.y + 7 + hop * 14, h.ang, 1.05 * (1 - hop * .15)); }
+  // Tiere nach y sortiert
+  ZLISTE.length = 0;
+  for (const sf of SP.schafe) if (imBild(sf.x, sf.y, 50)) ZLISTE.push(sf);
+  for (const k of SP.kuehe) if (imBild(k.x, k.y, 70)) ZLISTE.push(k);
+  for (const h of SP.hunde) ZLISTE.push(h);
+  ZLISTE.sort((a, b) => a.y - b.y);
+  for (const o of ZLISTE) { if (o.T) malSchaf(o); else if (o.heimX !== undefined) malKuh(o); else malHundFigur(o); }
+  // Baumkronen ueber den Tieren
+  for (const k of W.kreise) if (k.typ === 'baum' && imBild(k.x, k.y, k.rb * 1.5)) malSprite(baumSprite(k.rb, k.seed, k.art), k.x, k.y, 0, 1);
+  if (R.debugFeld) malFeldDebug();
+  // Wetter
+  if (SP.wetter.art === 'gewitter') malGewitter();
+  if (SP.wetter.art === 'nebel') malNebel();
+  // ueber allem: Herzen, Funkeln, Sprechblasen, Markierungen
+  for (const e of SP.fx) {
+    const q = e.t / e.dauer;
+    if (e.art === 'herz') { if (e.t < 0) continue; CTX.globalAlpha = q < .7 ? 1 : (1 - q) / .3; malSprite(SPR.herz, e.x, e.y, Math.sin(e.t * 6) * .2, .8 + Math.min(1, e.t * 5) * .3); }
+    else if (e.art === 'funkel') { CTX.globalAlpha = 1 - q; malSprite(SPR.funkel, e.x, e.y, e.t * 4, 1.2); }
+    else if (e.art === 'stern') { CTX.globalAlpha = 1 - q; malSprite(SPR.funkel, e.x, e.y, e.t * 5, 1.6); }
+    else if (e.art === 'blase') { const fo = e.folge; CTX.globalAlpha = q > .8 ? (1 - q) * 5 : 1; malSprite(blase(e.txt), fo ? fo.x : e.x, (fo ? fo.y - 34 : e.y) - Math.min(1, e.t * 8) * 6, 0, 1.1); }
+  }
+  CTX.globalAlpha = 1;
+  for (const sf of SP.schafe) {
+    if (sf.maeh > 0 && imBild(sf.x, sf.y, 60)) { const q = sf.maeh / 1.3; CTX.globalAlpha = q < .2 ? q * 5 : 1; malSprite(blase(sf.maehTxt), sf.x, sf.y - 16 - (1 - q) * 6, 0, sf.typ === 'lamm' ? .85 : 1); }
+    if (sf.buex && sf.buex.zustand === 'weg') { CTX.globalAlpha = 1; malSprite(SPR.ausruf, sf.x, sf.y - 44 + Math.sin(SP.t * 8) * 3, 0, .9); }
+  }
+  for (const k of SP.kuehe) if (k.maeh > 0 && imBild(k.x, k.y, 60)) { const q = k.maeh / 1.3; CTX.globalAlpha = q < .2 ? q * 5 : 1; malSprite(blase(k.maehTxt), k.x, k.y - 28, 0, 1.1); }
+  CTX.globalAlpha = 1;
+  // Namen der besonderen Schafe am Anfang
+  if (SP.namenZeit > 0) {
+    CTX.globalAlpha = Math.min(1, SP.namenZeit);
+    for (const sf of SP.schafe) if (sf.name && !sf.drin && sf.maeh <= 0) malSprite(blase(sf.name, '#ffe9a8'), sf.x, sf.y - 18, 0, 1);
+    CTX.globalAlpha = 1;
+  }
+  // Wisch-Steuerung: Kreis am Aufsetzpunkt und Linie zum Finger (Bildschirmkoordinaten)
+  if (wischen()) for (const z of ZEIGER.values()) {
+    if (!z.hund) continue;
+    const d = R.dpr, farbe = z.hund.name === 'luna' ? '63,134,214' : '255,251,230';
+    CTX.setTransform(1, 0, 0, 1, 0, 0);
+    CTX.globalAlpha = .7; CTX.strokeStyle = `rgba(${farbe},.9)`; CTX.lineWidth = 4 * d;
+    CTX.beginPath(); CTX.arc(z.fx0 * d, z.fy0 * d, 34 * d, 0, TAU); CTX.stroke();
+    CTX.setLineDash([6 * d, 8 * d]); CTX.beginPath(); CTX.moveTo(z.fx0 * d, z.fy0 * d); CTX.lineTo(z.x * d, z.y * d); CTX.stroke(); CTX.setLineDash([]);
+    CTX.fillStyle = `rgba(${farbe},.9)`; CTX.beginPath(); CTX.arc(z.fx0 * d, z.fy0 * d, 7 * d, 0, TAU); CTX.fill();
+    CTX.globalAlpha = 1;
+  }
+  // Finger-Ziel und Fluchtdistanz
+  for (const h of SP.hunde) {
+    if (!h.ziel || h.ziel.bot) continue;
+    malSprite(SPR.ziel, h.ziel.x, h.ziel.y, 0, 1);
+    weltTransform(); CTX.globalAlpha = .55; CTX.strokeStyle = '#fffbe6'; CTX.lineWidth = 3; CTX.setLineDash([8, 12]);
+    CTX.beginPath(); CTX.arc(h.x, h.y, PAR.flucht, 0, TAU); CTX.stroke(); CTX.setLineDash([]); CTX.globalAlpha = 1;
+  }
+  // Pfeile am Rand: Gatter und ausgebuexter Russi
+  randPfeil(W.gatter.cx, W.gatter.cy, '#3f9b4c');
+  for (const sf of SP.schafe) if (sf.buex && sf.buex.zustand === 'weg') randPfeil(sf.x, sf.y, '#e0533d');
+  for (const h of SP.hunde) if (!imBild(h.x, h.y, -10)) randPfeil(h.x, h.y, h.name === 'luna' ? '#3f86d6' : '#23302a');
+  CTX.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+function malSchaf(sf) {
+  const spr = SPR.schaf[sf.typ], sc = sf.typ === 'lamm' ? .66 : sf.typ === 'bruno' ? 1.12 : 1;
+  const sp = Math.hypot(sf.vx, sf.vy);
+  const a = sf.ang + Math.sin(sf.schritt) * .08 * Math.min(1, sp / 40);
+  const zitter = sf.panik ? 1.2 : 0;
+  const x = sf.x + (zitter ? zz(-zitter, zitter) : 0), y = sf.y + (zitter ? zz(-zitter, zitter) : 0);
+  malSprite(spr.koerper, x, y, a, sc);
+  const gras = sf.modus === 'gras' && sp < 9 && sf.bedroht === 0;
+  const hk = (21 + (gras ? 1.2 + Math.sin(SP.t * 7 + sf.id) * .9 : Math.sin(sf.schritt * 2) * .8 * Math.min(1, sp / 40))) * sc;
+  const kspr = sf.kranz ? (gras ? spr.kranzGras : spr.kranz) : (gras ? spr.gras : spr.kopf);
+  malSprite(kspr, x + Math.cos(a) * hk, y + Math.sin(a) * hk, a + sf.kopf, sc);
+}
+function malKuh(k) {
+  const a = k.ang + Math.sin(k.schritt) * .05;
+  malSprite(SPR.kuh.koerper, k.x, k.y, a, 1);
+  const gras = k.modus === 'gras' && Math.hypot(k.vx, k.vy) < 6;
+  const hk = 40 + (gras ? 2 + Math.sin(SP.t * 4 + k.heimX) : 0);
+  malSprite(gras ? SPR.kuh.gras : SPR.kuh.kopf, k.x + Math.cos(a) * hk, k.y + Math.sin(a) * hk, a + k.kopf, 1);
+}
+function malHundFigur(h) {
+  const spr = SPR.hund[h.name];
+  const pose = h.nass ? 'schwimm' : h.platz ? 'platz' : h.v > 25 ? 'lauf' + (Math.floor(h.schritt) % 4) : 'steh';
+  const hop = h.sprung > 0 ? Math.sin((1 - h.sprung / .4) * Math.PI) : 0;
+  const sc = 1.05 * (1 + hop * .16) * (h.bell > 0 ? 1 + Math.sin(h.bell / .5 * Math.PI) * .07 : 1);
+  if (h.nass) { weltTransform(); CTX.globalAlpha = .7; CTX.strokeStyle = '#e6f7ff'; CTX.lineWidth = 3; CTX.beginPath(); CTX.ellipse(h.x, h.y, 44, 22, h.ang, 0, TAU); CTX.stroke(); CTX.globalAlpha = 1; }
+  // Rute
+  const amp = h.freude > 0 ? .75 : h.platz ? .5 : h.v > 25 ? .12 : .3;
+  const ra = h.ang + Math.sin(h.rute) * amp;
+  const bx = h.x - Math.cos(h.ang) * 30 * sc, by = h.y - Math.sin(h.ang) * 30 * sc;
+  if (!h.nass) malSprite(spr.rute, bx, by, ra, sc);
+  malSprite(spr[pose], h.x, h.y, h.ang, sc);
+}
+function randPfeil(x, y, farbe) {
+  const vw = R.sw / R.s, vh = R.sh / R.s, m = 46 / R.s;
+  if (x > R.x0 + m * .3 && x < R.x0 + vw - m * .3 && y > R.y0 + m * .3 && y < R.y0 + vh - m * .3) return;
+  const cx = R.x0 + vw / 2, cy = R.y0 + vh / 2, dx = x - cx, dy = y - cy;
+  const k = Math.min((vw / 2 - m) / Math.abs(dx || 1e-6), (vh / 2 - m) / Math.abs(dy || 1e-6));
+  const px = cx + dx * k, py = cy + dy * k, a = Math.atan2(dy, dx);
+  const sc = 1 / R.s * .9;
+  malSprite(SPR.pfeil, px, py, a, sc);
+  weltTransform(); CTX.fillStyle = farbe; CTX.beginPath(); CTX.arc(px, py, 7 * sc, 0, TAU); CTX.fill();
+}
+// nur fuer Tests: Wegfeld als Pfeile, Hindernisse als Kreise/Linien
+function malFeldDebug() {
+  weltTransform();
+  const ctx = CTX;
+  ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(200,0,0,.7)';
+  for (let y = 20; y < WELT.h; y += 40) for (let x = 20; x < WELT.w; x += 40) {
+    const [rx, ry, d] = feldAn(x, y);
+    if (d > 1e5) { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(x - 4, y - 4, 8, 8); continue; }
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + rx * 16, y + ry * 16); ctx.stroke();
+    ctx.fillStyle = 'rgba(200,0,0,.8)'; ctx.fillRect(x + rx * 16 - 2, y + ry * 16 - 2, 4, 4);
+  }
+  ctx.strokeStyle = 'rgba(0,0,255,.8)';
+  for (const k of WELT.kreise) { ctx.beginPath(); ctx.arc(k.x, k.y, k.r, 0, TAU); ctx.stroke(); }
+  for (const s of WELT.strecken) { ctx.strokeStyle = s.typ === 'eng' ? 'rgba(255,0,255,.9)' : 'rgba(0,0,255,.8)'; ctx.lineWidth = s.r * 2; ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke(); }
+  ctx.lineWidth = 2;
+  for (const h of SP.hunde) if (h.ziel) { ctx.strokeStyle = '#ff0'; ctx.beginPath(); ctx.moveTo(h.x, h.y); ctx.lineTo(h.ziel.x, h.ziel.y); ctx.stroke(); }
+}
+function malGewitter() {
+  const w = SP.wetter, ctx = CTX;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = `rgba(28,38,70,${w.dunkel})`; ctx.fillRect(0, 0, LW.width, LW.height);
+  ctx.strokeStyle = 'rgba(220,235,255,.55)'; ctx.lineWidth = 1.6 * R.dpr; ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (const r of w.regen) {
+    const x = ((r.x * LW.width + SP.t * 160 * R.dpr * r.v) % LW.width), y = ((r.y * LW.height + SP.t * 900 * R.dpr * r.v) % LW.height);
+    ctx.moveTo(x, y); ctx.lineTo(x - 4 * R.dpr, y - 18 * R.dpr);
+  }
+  ctx.stroke();
+  if (w.blitz > 0) { ctx.fillStyle = `rgba(255,255,240,${Math.min(.75, w.blitz * 1.6)})`; ctx.fillRect(0, 0, LW.width, LW.height); }
+}
+function malNebel() {
+  const q = 6, nw = Math.ceil(LW.width / q), nh = Math.ceil(LW.height / q);
+  if (!R.nebel || R.nebel.width !== nw || R.nebel.height !== nh) { freigeben(R.nebel); R.nebel = leinwand(nw, nh); }
+  const n = R.nebel, c = n.getContext('2d');
+  c.globalCompositeOperation = 'source-over';
+  c.clearRect(0, 0, nw, nh);
+  c.fillStyle = 'rgba(226,234,236,.94)'; c.fillRect(0, 0, nw, nh);
+  // Schwaden
+  c.fillStyle = 'rgba(255,255,255,.25)';
+  for (let i = 0; i < 6; i++) { const x = ((i * 0.37 + SP.t * .01 * (i % 2 ? 1 : -1)) % 1 + 1) % 1 * nw, y = (i / 6 + .08) * nh; c.beginPath(); c.ellipse(x, y, nw * .3, nh * .08, 0, 0, TAU); c.fill(); }
+  c.globalCompositeOperation = 'destination-out';
+  const loch = (x, y, r) => {
+    const px = (x - R.x0) * R.S / q, py = (y - R.y0) * R.S / q, pr = r * R.S / q;
+    const g = c.createRadialGradient(px, py, pr * .35, px, py, pr);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(px, py, pr, 0, TAU); c.fill();
+  };
+  for (const h of SP.hunde) loch(h.x, h.y, 230);
+  loch(WELT.gatter.cx, WELT.gatter.cy, 170);
+  c.globalCompositeOperation = 'source-over';
+  CTX.setTransform(1, 0, 0, 1, 0, 0);
+  CTX.imageSmoothingEnabled = true;
+  CTX.drawImage(n, 0, 0, nw, nh, 0, 0, nw * q, nh * q);
+}
+
+// ---------- Eingabe ----------
+const ZEIGER = new Map();
+let ZWEI = null; // laufendes Zwei-Finger-Tippen
+// Wisch-Steuerung: Bello macht die Fingerbewegung nach (wie ein Trackpad), der Finger darf irgendwo sein
+const WISCH_FAKTOR = 1.5;
+const wischen = () => STAND.wischen !== false;
+function wischBasis(z, h) { z.bx = h.x; z.by = h.y; z.fx0 = z.x; z.fy0 = z.y; }
+function hundFuerZeiger(px, py) {
+  if (SP.hunde.length === 1) return SP.hunde[0];
+  if (wischen()) { // zu zweit: linke Bildschirmhaelfte Bello, rechte Luna; ist einer schon vergeben, der andere
+    const belegt = new Set([...ZEIGER.values()].map(z => z.hund));
+    const frei = SP.hunde.filter(h => !belegt.has(h));
+    if (frei.length === 1) return frei[0];
+    return px < R.sw / 2 ? SP.hunde[0] : SP.hunde[1];
+  }
+  const wx = weltX(px), wy = weltY(py);
+  const belegt = new Set([...ZEIGER.values()].map(z => z.hund));
+  const frei = SP.hunde.filter(h => !belegt.has(h));
+  const liste = frei.length ? frei : SP.hunde;
+  let best = liste[0], bd = 1e9;
+  for (const h of liste) { const d = Math.hypot(h.x - wx, h.y - wy); if (d < bd) { bd = d; best = h; } }
+  return best;
+}
+function zeigerRunter(e) {
+  e.preventDefault();
+  tonStart();
+  if (SP.zustand === 'intro') introSchliessen();
+  if (SP.zustand !== 'spiel') return;
+  if (e.pointerType === 'mouse' && e.button === 2) { bellen(SP.hunde[0]); return; }
+  try { LW.setPointerCapture(e.pointerId); } catch (er) { /* egal */ }
+  const jetzt = performance.now();
+  const z = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: jetzt, hund: null };
+  // Zwei-Finger-Tippen erkennen (zweiter Finger kurz nach dem ersten)
+  for (const [id, o] of ZEIGER) if (jetzt - o.t0 < 260 && Math.hypot(o.x - o.x0, o.y - o.y0) < 30) ZWEI = { t: jetzt, ids: [id, e.pointerId], fertig: false };
+  if (SP.zuZweit || ![...ZEIGER.values()].some(o => o.hund)) z.hund = hundFuerZeiger(e.clientX, e.clientY);
+  if (z.hund) wischBasis(z, z.hund);
+  ZEIGER.set(e.pointerId, z);
+}
+function zeigerBewegt(e) {
+  const z = ZEIGER.get(e.pointerId);
+  if (!z) return;
+  z.x = e.clientX; z.y = e.clientY;
+}
+function zeigerHoch(e) {
+  const z = ZEIGER.get(e.pointerId);
+  if (!z) return;
+  ZEIGER.delete(e.pointerId);
+  const jetzt = performance.now();
+  if (ZWEI && !ZWEI.fertig && ZWEI.ids.includes(e.pointerId) && jetzt - ZWEI.t < 420 && Math.hypot(z.x - z.x0, z.y - z.y0) < 30) {
+    ZWEI.fertig = true;
+    const andere = ZEIGER.get(ZWEI.ids.find(i => i !== e.pointerId));
+    const mx = andere ? (andere.x + z.x) / 2 : z.x, my = andere ? (andere.y + z.y) / 2 : z.y;
+    const [h] = naechsterHund(weltX(mx), weltY(my));
+    if (bellen(h)) tippWeg();
+    // beide Finger sollen den Hund nicht ans Ziel ziehen
+    if (andere) andere.hund = null;
+  }
+  if (z.hund) { // anderer Finger uebernimmt den Hund
+    const rest = [...ZEIGER.values()].find(o => !o.hund);
+    if (rest && !SP.zuZweit) { rest.hund = z.hund; wischBasis(rest, z.hund); }
+  }
+}
+LW.addEventListener('pointerdown', zeigerRunter);
+LW.addEventListener('pointermove', zeigerBewegt);
+LW.addEventListener('pointerup', zeigerHoch);
+LW.addEventListener('pointercancel', zeigerHoch);
+LW.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+document.addEventListener('dblclick', e => e.preventDefault());
+
+const TASTEN = new Set();
+window.addEventListener('keydown', e => {
+  if (SP.zustand === 'intro' && (e.key === ' ' || e.key === 'Enter')) { introSchliessen(); e.preventDefault(); return; }
+  if (e.key === ' ' && SP.zustand === 'spiel') { tonStart(); if (bellen(SP.hunde[0])) tippWeg(); e.preventDefault(); return; }
+  if ((e.key === 'Escape' || e.key === 'p') && (SP.zustand === 'spiel')) { pauseAuf(); return; }
+  TASTEN.add(e.key.toLowerCase());
+});
+window.addEventListener('keyup', e => TASTEN.delete(e.key.toLowerCase()));
+window.addEventListener('blur', () => { TASTEN.clear(); ZEIGER.clear(); if (SP.zustand === 'spiel') pauseAuf(); });
+
+function eingabeAnwenden() {
+  for (const h of SP.hunde) if (!h.ziel || !h.ziel.bot) h.ziel = null;
+  for (const z of ZEIGER.values()) {
+    if (!z.hund) continue;
+    if (wischen()) {
+      // Ziel = wo Bello beim Aufsetzen stand + Fingerweg (vergroessert); steht der Finger still, bleibt das Ziel stehen
+      const k = WISCH_FAKTOR / R.s;
+      z.hund.ziel = { x: clamp(z.bx + (z.x - z.fx0) * k, 0, WELT.w), y: clamp(z.by + (z.y - z.fy0) * k, 0, WELT.h), wisch: true };
+    } else z.hund.ziel = { x: clamp(weltX(z.x), 0, WELT.w), y: clamp(weltY(z.y), 0, WELT.h) };
+  }
+  // Tastatur (Desktop): Pfeile/WASD fuer Bello
+  let kx = 0, ky = 0;
+  if (TASTEN.has('arrowleft') || TASTEN.has('a')) kx--;
+  if (TASTEN.has('arrowright') || TASTEN.has('d')) kx++;
+  if (TASTEN.has('arrowup') || TASTEN.has('w')) ky--;
+  if (TASTEN.has('arrowdown') || TASTEN.has('s')) ky++;
+  if (kx || ky) { const h = SP.hunde[0], l = Math.hypot(kx, ky); h.ziel = { x: h.x + kx / l * 90, y: h.y + ky / l * 90 }; }
+}
+
+// ---------- Spielablauf ----------
+function spielSchritt(dt) {
+  eingabeAnwenden();
+  if (SP.bot && SP.zustand === 'spiel') botSchritt(dt);
+  simSchritt(dt);
+  // Effekte
+  for (let i = SP.fx.length - 1; i >= 0; i--) { const e = SP.fx[i]; e.t += dt; e.x += e.vx * dt; e.y += e.vy * dt; if (e.art === 'funkel') e.vy += 120 * dt; if (e.t > e.dauer) SP.fx.splice(i, 1); }
+  SP.namenZeit = Math.max(0, SP.namenZeit - dt);
+  wetterSchritt(dt);
+  // Gatter schliessen, wenn alle drin sind
+  const g = WELT.gatter;
+  if (SP.zustand === 'spiel') {
+    SP.zeit = Math.max(0, SP.zeit - dt);
+    if (SP.drin === SP.schafe.length && !SP.schliessen) { SP.schliessen = SP.t; klang('tor'); }
+    if (SP.schliessen) {
+      g.zu = Math.min(1, (SP.t - SP.schliessen) / .9);
+      const q = glatt(g.zu), mitte = Math.atan2(g.ny, g.nx);
+      for (const f of g.fluegel) {
+        f.winkel = q < .5 ? f.offen + winkelDiff(f.offen, mitte) * q * 2 : mitte + winkelDiff(mitte, f.zu) * (q - .5) * 2;
+        f.len = lerp(f.lenOffen, g.breite / 2, Math.min(1, q * 2));
+        f.s.x2 = f.hx + Math.cos(f.winkel) * f.len; f.s.y2 = f.hy + Math.sin(f.winkel) * f.len;
+        f.s.aus = q < .99;
+      }
+      if (SP.t - SP.schliessen > 1.3) beende(true);
+    } else if (SP.zeit <= 0) beende(false);
+  }
+  kameraZiel(false);
+}
+function wetterSchritt(dt) {
+  const w = SP.wetter;
+  if (w.art !== 'gewitter') return;
+  w.blitz = Math.max(0, w.blitz - dt * 2.2);
+  if (SP.zustand !== 'spiel') return;
+  w.naechster -= dt;
+  if (w.naechster <= 0) {
+    w.naechster = zz(15, 22) * (SP.hilfe ? 1.4 : 1);
+    w.blitz = .6;
+    klang('donner');
+    meldung('Donner! Duck dich, Bello!', 1.8);
+    for (const sf of SP.schafe) {
+      if (sf.drin) continue;
+      const [h, hd] = naechsterHund(sf.x, sf.y);
+      const ruhigerHund = h && h.platz && hd < 260 ? .45 : 1;
+      sf.s = Math.min(1, sf.s + .42 * sf.T.stress * SP.stressF * ruhigerHund);
+      const a = zz(0, TAU); sf.px = Math.cos(a); sf.py = Math.sin(a);
+      if (zz() < .3) sf.maehNaechst = zz(.1, 1);
+    }
+  }
+}
+function beende(gewonnen) {
+  if (SP.ende) return;
+  const L = SP.L;
+  let maske = 0;
+  if (gewonnen) {
+    maske |= 1;
+    if (SP.gebellt <= L.bellMax && SP.kuhFehler === 0) maske |= 2;
+    if (SP.edelweiss) maske |= 4;
+  }
+  const vorher = STAND.ziele[SP.nr - 1] || 0;
+  STAND.ziele[SP.nr - 1] = vorher | maske;
+  STAND.gespielt = (STAND.gespielt || 0) + 1;
+  speichereStand();
+  SP.ende = { gewonnen, maske, vorher, zeit: SP.zeitMax - SP.zeit, drin: SP.drin, gesamt: SP.schafe.length, gebellt: SP.gebellt, kuh: SP.kuhFehler, edelweiss: SP.edelweiss };
+  SP.zustand = 'ende';
+  ZEIGER.clear();
+  for (const h of SP.hunde) if (h.ziel && !h.ziel.bot) h.ziel = null;
+  if (gewonnen) { klang('sieg'); for (let i = 0; i < 14; i++) effekt('herz', WELT.gatter.cx + zz(-80, 80), WELT.gatter.cy + zz(-60, 60), { vx: zz(-20, 20), vy: zz(-70, -30), dauer: 1.6, t: -zz(0, .8) }); }
+  else klang('schade');
+  if (!SP.ohneDialog) setTimeout(zeigeErgebnis, gewonnen ? 900 : 700);
+}
+
+// ---------- HUD ----------
+const ICON = {
+  schaf: () => {
+    const c = leinwand(80, 80), x = c.getContext('2d'); x.scale(2, 2); x.translate(17, 20); x.scale(.8, .8);
+    malSchafKoerper(x, SCHAF_FARBEN.weiss, 1); x.translate(21, 0); malSchafKopf(x, SCHAF_FARBEN.weiss, 'normal', '');
+    return `<img alt="" src="${c.toDataURL()}" style="width:2.1rem;height:2.1rem">`;
+  },
+  pause: PF.svg(28, 28, '<rect x="5" y="3" width="6" height="22" rx="2" fill="#23302a"/><rect x="17" y="3" width="6" height="22" rx="2" fill="#23302a"/>'),
+  hand: PF.svg(44, 44, '<circle cx="15" cy="16" r="9" fill="#f2c9a4" stroke="#b8865f" stroke-width="2.5"/><circle cx="31" cy="16" r="9" fill="#f2c9a4" stroke="#b8865f" stroke-width="2.5"/><path d="M8,30 q14,10 28,0" stroke="#23302a" stroke-width="3" fill="none" stroke-linecap="round"/>'),
+  taste: PF.svg(44, 44, '<rect x="4" y="14" width="36" height="18" rx="5" fill="#fffaf0" stroke="#23302a" stroke-width="3"/><path d="M12,24 h20" stroke="#23302a" stroke-width="3" stroke-linecap="round"/>'),
+  edel: PF.svg(40, 40, (() => { let g = ''; for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; g += `<ellipse cx="${20 + Math.cos(a) * 8}" cy="${20 + Math.sin(a) * 8}" rx="7.5" ry="4.2" transform="rotate(${a / GRAD} ${20 + Math.cos(a) * 8} ${20 + Math.sin(a) * 8})" fill="#f6f6f0" stroke="#9fa294" stroke-width="1.4"/>`; } return g + '<circle cx="20" cy="20" r="4.6" fill="#e8d36a"/>'; })()),
+  hundKopf: (fell, weiss, band) => PF.svg(60, 60, `<g transform="translate(30,32)"><path d="M-14,-4 C-16,-20 -4,-24 0,-24 C6,-24 16,-20 14,-4 C13,8 6,14 0,14 C-6,14 -13,8 -14,-4Z" fill="${fell}"/><path d="M-12,-12 L-18,-28 L-4,-18Z M12,-12 L18,-28 L4,-18Z" fill="${fell}"/><path d="M-2,-24 C-2,-14 -6,-2 -9,4 C-5,13 5,13 9,4 C6,-2 2,-14 2,-24Z" fill="${weiss}"/><ellipse cx="0" cy="1" rx="3.5" ry="2.6" fill="#111"/><circle cx="-6" cy="-8" r="2.4" fill="#fff"/><circle cx="6" cy="-8" r="2.4" fill="#fff"/><circle cx="-6" cy="-8" r="1.2" fill="#111"/><circle cx="6" cy="-8" r="1.2" fill="#111"/><path d="M-10,15 Q0,20 10,15" stroke="${band}" stroke-width="4" fill="none" stroke-linecap="round"/></g>`),
+};
+const HUD = { letzt: {} };
+function hudAufbauen() {
+  $('icoSchaf').innerHTML = ICON.schaf();
+  $('knopfPause').innerHTML = ICON.pause;
+  $('edelHud').innerHTML = ICON.edel;
+  $('wuffBello').querySelector('.wuffIco').innerHTML = ICON.hundKopf('#1d1b1d', '#f4f1ea', '#e0533d');
+  $('wuffLuna').querySelector('.wuffIco').innerHTML = ICON.hundKopf('#8a5530', '#f6efe2', '#3f86d6');
+}
+function sonneSvg(p) {
+  const th = Math.PI * (1 - p), x = 125 + 95 * Math.cos(th), y = 86 - 70 * Math.sin(th);
+  const farbe = p > .8 ? '#f08a3c' : '#ffd34d';
+  return PF.svg(250, 92, `<path d="M30,86 A95,70 0 0 1 220,86" stroke="#e6dcc6" stroke-width="12" fill="none" stroke-linecap="round"/>` +
+    (p > .01 ? `<path d="M30,86 A95,70 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}" stroke="#f5b731" stroke-width="12" fill="none" stroke-linecap="round"/>` : '') +
+    `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${farbe}" stroke="#23302a" stroke-width="4"/>` +
+    `<path d="M200,86 l12,-26 l12,26z" fill="#8aa0b0" stroke="#23302a" stroke-width="3" stroke-linejoin="round"/>`);
+}
+function hudSetzen(id, wert, fn) { if (HUD.letzt[id] !== wert) { HUD.letzt[id] = wert; fn(wert); } }
+function hudAktualisieren() {
+  hudSetzen('zaehler', `${SP.drin} / ${SP.schafe.length}`, v => { $('zaehler').textContent = v; });
+  const p = 1 - SP.zeit / SP.zeitMax;
+  hudSetzen('sonne', Math.round(p * 120), () => { $('sonneSvg').innerHTML = sonneSvg(p); });
+  const sek = Math.ceil(SP.zeit);
+  hudSetzen('zeit', sek, v => { $('zeitTxt').textContent = `noch ${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`; $('sonne').classList.toggle('knapp', v <= 20 && SP.zustand === 'spiel'); });
+  const r = Math.round(SP.ruhe * 50) / 50;
+  hudSetzen('ruhe', r, v => {
+    const el = $('ruheBalken'); el.style.width = Math.max(4, v * 100) + '%';
+    const [txt, farbe] = v > .66 ? ['gut', '#3f9b4c'] : v > .36 ? ['unruhig', '#e9a21c'] : ['Panik!', '#e0533d'];
+    el.style.backgroundColor = farbe; $('ruheTxt').textContent = txt; $('ruheTxt').style.color = farbe;
+  });
+  hudSetzen('edel', SP.edelweiss, v => $('edelHud').classList.toggle('an', v));
+  hudSetzen('bell', SP.gebellt, v => {
+    const n = SP.L.bellMax;
+    const html = Array.from({ length: n }, (_, i) => `<i class="${i < v ? 'leer' : ''}"></i>`).join('');
+    for (const id of ['wuffBello', 'wuffLuna']) $(id).querySelector('.wuffPunkte').innerHTML = html;
+  });
+  // Meldungen nacheinander
+  const m = SP.meldungen[0];
+  if (m) {
+    hudSetzen('meldung', m.txt, v => { const el = $('meldung'); el.textContent = v; el.classList.remove('versteckt'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+  } else hudSetzen('meldung', '', () => $('meldung').classList.add('versteckt'));
+}
+// HUD-Teile durchsichtig machen, wenn ein Tier dahinter steht (Schafe in Ecken nicht verstecken)
+const HUD_TEILE = ['ruhe', 'wuffBello', 'wuffLuna', 'tipp'];
+function hudDurchsicht() {
+  for (const id of HUD_TEILE) {
+    const el = $(id);
+    if (el.classList.contains('versteckt')) continue;
+    const r = el.getBoundingClientRect();
+    let hinter = false;
+    if (r.width) {
+      for (const sf of SP.schafe) { if (sf.drin) continue; const x = bildX(sf.x), y = bildY(sf.y); if (x > r.left - 12 && x < r.right + 12 && y > r.top - 12 && y < r.bottom + 12) { hinter = true; break; } }
+      if (!hinter) for (const h of SP.hunde) { const x = bildX(h.x), y = bildY(h.y); if (x > r.left && x < r.right && y > r.top && y < r.bottom) { hinter = true; break; } }
+    }
+    el.classList.toggle('durchsichtig', hinter);
+  }
+}
+function meldungenSchritt(dt) {
+  const m = SP.meldungen[0];
+  if (m) { m.dauer -= dt; if (m.dauer <= 0) SP.meldungen.shift(); }
+}
+let TIPP_T = 0;
+function tippWeg() { $('tipp').classList.add('weg'); }
+
+// ---------- Level starten / Hauptschleife ----------
+function starteLevel(nr) {
+  levelAufbauen(nr);
+  ZEIGER.clear();
+  HUD.letzt = {};
+  kameraMassstab();
+  zeigeSchirm('hud');
+  document.body.classList.toggle('zuZweit', SP.zuZweit);
+  $('wuffLuna').classList.toggle('versteckt', !SP.zuZweit);
+  const fein = window.matchMedia && window.matchMedia('(pointer: fine)').matches && !('ontouchstart' in window);
+  $('tippIco').innerHTML = fein ? ICON.taste : ICON.hand;
+  $('tippTitel').textContent = fein ? 'Leertaste = Bellen' : 'Zwei Finger = Bellen';
+  $('tippText').textContent = fein ? 'Maus gedrückt halten = laufen' : 'Schiebt stark – macht aber Unruhe!';
+  $('tipp').classList.toggle('weg', nr > 3);
+  TIPP_T = 9;
+  // Einleitung mit Opa Hias
+  $('introNr').textContent = `Level ${nr} · ${SP.L.gebiet}`;
+  $('introTitel').textContent = SP.L.name;
+  $('introText').textContent = SP.L.text + (nr === 1 && wischen() && !fein ? ' Wisch einfach irgendwo – Bello macht es nach.' : '');
+  $('intro').classList.remove('versteckt');
+  SP.zustand = 'intro';
+  SP.introZeit = 0;
+  hudAktualisieren();
+}
+function introSchliessen() {
+  if (SP.zustand !== 'intro') return;
+  $('intro').classList.add('versteckt');
+  SP.zustand = 'spiel';
+  SP.namenZeit = 4;
+}
+function pauseAuf() {
+  if (SP.zustand !== 'spiel') return;
+  SP.zustand = 'pause'; ZEIGER.clear();
+  schalterSetzen('pTon', STAND.ton); schalterSetzen('pZwei', STAND.zuZweit);
+  $('pause').classList.remove('versteckt');
+}
+function pauseZu() { $('pause').classList.add('versteckt'); if (SP.zustand === 'pause') SP.zustand = 'spiel'; }
+
+let LETZT = 0, AKKU = 0;
+function rahmen(jetzt) {
+  requestAnimationFrame(rahmen);
+  const dt = Math.min(.1, Math.max(0, (jetzt - LETZT) / 1000)); LETZT = jetzt;
+  if (!WELT || SP.zustand === 'aus') return;
+  const t0 = performance.now();
+  if (SP.zustand === 'spiel' || SP.zustand === 'intro' || SP.zustand === 'ende') {
+    AKKU += dt; let n = 0;
+    while (AKKU >= SCHRITT && n < 6) { spielSchritt(SCHRITT); AKKU -= SCHRITT; n++; }
+    if (n >= 6) AKKU = 0;
+    meldungenSchritt(dt);
+    if (TIPP_T > 0) { TIPP_T -= dt; if (TIPP_T <= 0) tippWeg(); }
+  }
+  zeichne();
+  hudAktualisieren();
+  if ((HUD.n = (HUD.n || 0) + 1) % 6 === 0) hudDurchsicht();
+  const ms = performance.now() - t0;
+  R.perf.push(ms); if (R.perf.length > 300) R.perf.shift();
+}
+
+// ===== 07-bildschirme.js =====
+// 07-bildschirme.js – Titel (nach Mockup g1/titel.html), Almkarte mit Infokarte (nach g1/zweit.html),
+// Ergebnis und Pause. Bilder als Inline-SVG, je nach Bildschirmformat neu erzeugt.
+
+let SCHIRM = 'titel';
+let KARTE_WAHL = 1;
+
+function zeigeSchirm(name) {
+  SCHIRM = name;
+  for (const id of ['titel', 'karte', 'hud', 'pause', 'ergebnis']) $(id).classList.toggle('versteckt', id !== name);
+  LW.style.visibility = name === 'hud' ? 'visible' : 'hidden';
+  if (name !== 'hud') { SP.zustand = 'aus'; ZEIGER.clear(); }
+  bildschirmeNeu();
+}
+function bildschirmeNeu() {
+  if (SCHIRM === 'titel') $('titelBild').innerHTML = titelSvg();
+  if (SCHIRM === 'karte') karteZeichnen();
+}
+function schalterSetzen(id, an) { $(id).classList.toggle('an', !!an); }
+const freigeschaltet = nr => nr === 1 || STAND.alle || ((STAND.ziele[nr - 2] || 0) & 1);
+
+// ---------- Titelbild (Mockup g1/titel.html, als Funktion) ----------
+function titelSvg() {
+  const W = 1920, H = 1080, R = rng(11), asp = R_ASPEKT();
+  let vx = 0, vy = 0, vw = W, vh = H;
+  if (asp > W / H) { vh = W / asp; vy = H - vh; } else { vw = H * asp; vx = clamp((asp < 1 ? 600 : 900) - vw / 2, 0, W - vw); }
+  let s = `<defs>
+  <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ea"/><stop offset=".55" stop-color="#bfe3f2"/><stop offset="1" stop-color="#fbe9c8"/></linearGradient>
+  <radialGradient id="sonneG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d6"/><stop offset=".35" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+  <linearGradient id="berg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa7c4"/><stop offset="1" stop-color="#b6c9dc"/></linearGradient>
+  <linearGradient id="berg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8fae"/><stop offset="1" stop-color="#9ab3c8"/></linearGradient>
+  <linearGradient id="wiese" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd067"/><stop offset="1" stop-color="#6fae45"/></linearGradient>
+  <linearGradient id="huegel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb85a"/><stop offset="1" stop-color="#5f9c46"/></linearGradient>
+</defs>`;
+  s += `<rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="url(#himmel)"/>`;
+  s += `<circle cx="1500" cy="250" r="260" fill="url(#sonneG)"/><circle cx="1500" cy="250" r="62" fill="#fff4cf"/>`;
+  const wolke = (x, y, sc) => `<g transform="translate(${x},${y}) scale(${sc})" opacity=".92"><ellipse cx="0" cy="0" rx="90" ry="30" fill="#fff"/><circle cx="-30" cy="-18" r="34" fill="#fff"/><circle cx="20" cy="-28" r="42" fill="#fff"/><circle cx="60" cy="-8" r="28" fill="#fff"/><ellipse cx="0" cy="10" rx="90" ry="14" fill="#e3eef5"/></g>`;
+  s += `<g class="wolken">${wolke(1180, 170, 1.1)}${wolke(1720, 380, .8)}${wolke(260, 120, .7)}</g>`;
+  const bergkette = (pts, fill, schnee, sh) => {
+    let g = `<path d="M0,${H} L` + pts.map(p => p.join(',')).join(' L') + ` L${W},${H}Z" fill="${fill}"/>`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [x, y] = pts[i], [xl, yl] = pts[i - 1], [xr, yr] = pts[i + 1];
+      if (y > yl || y > yr) continue;
+      const a = [x + (xl - x) * schnee, y + (yl - y) * schnee], b = [x + (xr - x) * schnee, y + (yr - y) * schnee];
+      g += `<path d="M${x},${y} L${a[0]},${a[1]} l18,-14 l16,18 l20,-22 l14,16 L${b[0]},${b[1]}Z" fill="#f7fbff"/>`;
+      g += `<path d="M${x},${y} L${b[0]},${b[1]} l-14,6 l-20,-16 l-10,8Z" fill="${sh}" opacity=".35"/>`;
+    }
+    return g;
+  };
+  s += bergkette([[0, 520], [160, 430], [330, 360], [470, 420], [640, 300], [760, 230], [900, 330], [1060, 270], [1220, 380], [1380, 300], [1540, 360], [1700, 280], [1920, 400]], 'url(#berg1)', .36, '#6b84a3');
+  s += bergkette([[0, 640], [200, 520], [380, 600], [560, 470], [700, 540], [880, 450], [1050, 560], [1250, 480], [1450, 580], [1650, 500], [1920, 600]], 'url(#berg2)', .3, '#4d6d8f');
+  s += `<path d="${PF.smooth([[-20, 740], [300, 660], [700, 700], [1100, 640], [1500, 690], [1940, 640]])} L1940,1080 L-20,1080Z" fill="url(#huegel)"/>`;
+  const tanne = (x, y, h, c1, c2) => { const w = h * .42; return `<path d="M${x},${y - h} L${x - w * .55},${y - h * .45} L${x - w * .3},${y - h * .48} L${x - w},${y} L${x + w},${y} L${x + w * .3},${y - h * .48} L${x + w * .55},${y - h * .45}Z" fill="${c1}"/><path d="M${x},${y - h} L${x + w * .55},${y - h * .45} L${x + w * .3},${y - h * .48} L${x + w},${y} L${x},${y}Z" fill="${c2}"/><rect x="${x - 4}" y="${y}" width="8" height="${h * .08}" fill="#5a3d22"/>`; };
+  const baeume = [];
+  for (let i = 0; i < 70; i++) { const x = R() * 1960 - 20; if (x > 1180 && x < 1560) continue; baeume.push([x, 690 - 30 * Math.sin(x / 300) + R() * 60, 50 + R() * 50]); }
+  baeume.sort((a, b) => a[1] - b[1]).forEach(([x, y, h]) => { s += tanne(x, y, h, '#3f7d48', '#336b3c'); });
+  s += `<path d="${PF.smooth([[-20, 800], [400, 760], [900, 790], [1400, 750], [1940, 780]])} L1940,1080 L-20,1080Z" fill="url(#wiese)"/>`;
+  // Almhuette
+  const x = 1380, y = 790;
+  let g = `<ellipse cx="${x + 10}" cy="${y + 6}" rx="210" ry="20" fill="#2c4d1c" opacity=".25"/><rect x="${x - 170}" y="${y - 40}" width="340" height="40" fill="#a9a49a"/>`;
+  for (let i = 0; i < 14; i++) g += `<ellipse cx="${x - 160 + i * 25}" cy="${y - 20 + (i % 2) * 8}" rx="13" ry="9" fill="#bdb8ad" stroke="#8d887e" stroke-width="2"/>`;
+  g += `<rect x="${x - 160}" y="${y - 190}" width="320" height="150" fill="#8a5a33"/>`;
+  for (let i = 0; i < 7; i++) g += `<rect x="${x - 160}" y="${y - 190 + i * 21.4}" width="320" height="3" fill="#6e4524"/>`;
+  g += `<path d="M${x - 205},${y - 182} L${x},${y - 300} L${x + 205},${y - 182} L${x + 190},${y - 172} L${x},${y - 280} L${x - 190},${y - 172}Z" fill="#5c4a3c"/><path d="M${x - 190},${y - 172} L${x},${y - 280} L${x + 190},${y - 172}Z" fill="#a0612f"/><path d="M${x - 150},${y - 190} L${x},${y - 276} L${x + 150},${y - 190}Z" fill="#7a4a26"/>`;
+  g += `<rect x="${x + 70}" y="${y - 330}" width="34" height="80" fill="#a9a49a"/><path class="rauch" d="M${x + 87},${y - 340} q-30,-40 0,-80 q30,-40 -10,-90" stroke="#fff" stroke-width="20" fill="none" stroke-linecap="round" opacity=".55"/>`;
+  for (const fx of [x - 110, x + 50]) {
+    g += `<rect x="${fx}" y="${y - 150}" width="60" height="56" fill="#f4e7c4" stroke="#4a2f18" stroke-width="6"/><line x1="${fx + 30}" y1="${y - 150}" x2="${fx + 30}" y2="${y - 94}" stroke="#4a2f18" stroke-width="5"/><line x1="${fx}" y1="${y - 122}" x2="${fx + 60}" y2="${y - 122}" stroke="#4a2f18" stroke-width="5"/><rect x="${fx - 8}" y="${y - 92}" width="76" height="14" fill="#6e4524"/>`;
+    for (let i = 0; i < 6; i++) g += `<circle cx="${fx - 2 + i * 13}" cy="${y - 98 + (i % 2) * 4}" r="8" fill="${i % 2 ? '#e0433a' : '#f05a4f'}"/><circle cx="${fx + 4 + i * 13}" cy="${y - 92}" r="5" fill="#3f7d48"/>`;
+  }
+  g += `<rect x="${x - 30}" y="${y - 120}" width="56" height="80" rx="4" fill="#5b3a1d" stroke="#3d2610" stroke-width="5"/><circle cx="${x + 14}" cy="${y - 80}" r="4" fill="#d9b25a"/><rect x="${x + 120}" y="${y - 26}" width="90" height="10" rx="3" fill="#7a4a26"/><rect x="${x + 128}" y="${y - 16}" width="8" height="16" fill="#5b3a1d"/><rect x="${x + 194}" y="${y - 16}" width="8" height="16" fill="#5b3a1d"/>`;
+  s += g;
+  s += `<g transform="translate(1630,792)">${opaFigur()}</g>`;
+  for (let i = 0; i < 9; i++) s += `<rect x="${1250 + i * 85 - 6}" y="${870 + i * 14 - 70}" width="13" height="80" rx="3" fill="#7a4a26"/>`;
+  s += `<path d="M1244,824 L1930,936" stroke="#8a5a33" stroke-width="10"/><path d="M1244,850 L1930,962" stroke="#8a5a33" stroke-width="10"/>`;
+  const schaf = (x, y, sc, dir = 1, schwarz = false, grasen = false) => {
+    const wolle = schwarz ? '#3c3634' : '#fbfaf4', wolle2 = schwarz ? '#2a2523' : '#e4ded0', kopf = schwarz ? '#141111' : '#3a3230';
+    let q = `<g transform="translate(${x},${y}) scale(${sc * dir},${sc})"><ellipse cx="0" cy="4" rx="58" ry="10" fill="#2c4d1c" opacity=".22"/>`;
+    for (const lx of [-34, -18, 20, 34]) q += `<rect x="${lx - 5}" y="-34" width="10" height="38" rx="4" fill="${kopf}"/>`;
+    q += `<path d="${PF.blob(0, -58, 44, 10, .16, .2)}" transform="translate(0,-58) scale(1,.72) translate(0,58)" fill="${wolle2}"/><path d="${PF.blob(-3, -64, 40, 10, .16, .5)}" transform="translate(0,-64) scale(1,.68) translate(0,64)" fill="${wolle}"/>`;
+    const hy = grasen ? -18 : -78, hx = grasen ? 54 : 50;
+    q += `<ellipse cx="${hx}" cy="${hy}" rx="17" ry="13" transform="rotate(${grasen ? 60 : 20} ${hx} ${hy})" fill="${kopf}"/><ellipse cx="${hx - 10}" cy="${hy - 8}" rx="11" ry="5" transform="rotate(-20 ${hx - 10} ${hy - 8})" fill="${kopf}"/><circle cx="${hx + 4}" cy="${hy - 4}" r="2.6" fill="#fff"/><path d="${PF.blob(hx - 12, hy - 12, 9, 6, .3, 0)}" fill="${wolle}"/>`;
+    return q + `</g>`;
+  };
+  for (let i = 0; i < 160; i++) { const x2 = R() * W, y2 = 880 + R() * 200; s += `<path d="M${x2},${y2} q-3,-16 -1,-26 M${x2},${y2} q4,-12 9,-20" stroke="${R() > .5 ? '#4f8f36' : '#8cc860'}" stroke-width="4" fill="none" stroke-linecap="round"/>`; }
+  for (let i = 0; i < 70; i++) { const x2 = R() * W, y2 = 870 + R() * 210, c = ['#fff', '#f7d24a', '#d98ad8', '#6d9eea', '#fff'][Math.floor(R() * 5)], r = 5 + R() * 5; s += `<circle cx="${x2}" cy="${y2}" r="${r}" fill="${c}"/><circle cx="${x2}" cy="${y2}" r="${r * .35}" fill="#f4b73a"/>`; }
+  const herde = [];
+  for (let i = 0; i < 26; i++) herde.push([700 + R() * 560, 815 + R() * 90, .55 + R() * .2, R() > .35 ? 1 : -1, i === 7, R() > .6]);
+  herde.sort((a, b) => a[1] - b[1]).forEach(hh => { s += schaf(...hh); });
+  s += schaf(1090, 1010, 1.25, -1, false, false) + schaf(1290, 1050, 1.05, -1, false, true) + schaf(940, 1030, .7, 1, false, false);
+  s += `<g transform="translate(520,1010) scale(1.45)"><ellipse cx="10" cy="2" rx="120" ry="16" fill="#2c4d1c" opacity=".25"/>
+  <g class="wedel"><path d="M-70,-20 C-120,-20 -140,-50 -128,-90" stroke="#1f1c1e" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M-130,-82 C-134,-96 -128,-106 -120,-110" stroke="#f6f3ec" stroke-width="24" fill="none" stroke-linecap="round"/></g>
+  <path d="M-80,0 C-100,-60 -70,-120 -10,-130 C40,-138 60,-100 50,-60 L40,0Z" fill="#1f1c1e"/><path d="M-75,0 C-82,-30 -60,-50 -30,-45 C-10,-42 -5,-20 -10,0Z" fill="#2b2729"/>
+  <path d="M0,-150 C40,-150 62,-110 56,-60 C52,-30 40,-10 30,0 L-6,0 C6,-40 -8,-90 0,-150Z" fill="#f6f3ec"/>
+  <rect x="2" y="-70" width="20" height="72" rx="9" fill="#f6f3ec"/><rect x="30" y="-70" width="20" height="72" rx="9" fill="#ebe6db"/><ellipse cx="12" cy="0" rx="15" ry="7" fill="#f6f3ec"/><ellipse cx="41" cy="0" rx="15" ry="7" fill="#ebe6db"/>
+  <g transform="translate(22,-178)"><path d="M-48,-10 C-52,-50 -20,-66 0,-66 C24,-66 52,-50 48,-10 C46,18 26,34 0,34 C-26,34 -46,18 -48,-10Z" fill="#1f1c1e"/>
+    <path d="M-40,-40 L-58,-92 L-16,-60Z" fill="#1f1c1e"/><path d="M40,-40 L60,-86 L18,-60Z" fill="#1f1c1e"/><path d="M44,-58 L56,-82 L50,-58Z" fill="#3a3436"/>
+    <path d="M-6,-66 C-4,-40 -16,-10 -26,10 C-14,34 14,34 26,10 C16,-10 4,-40 6,-66Z" fill="#f6f3ec"/><ellipse cx="0" cy="14" rx="30" ry="22" fill="#f6f3ec"/>
+    <ellipse cx="0" cy="4" rx="11" ry="8" fill="#1a1718"/><ellipse cx="-3" cy="1" rx="4" ry="2.5" fill="#666"/>
+    <path d="M0,12 q-10,12 -18,6 M0,12 q10,12 18,6" stroke="#1a1718" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-8,22 q8,22 16,0z" fill="#e8667a"/>
+    <circle cx="-22" cy="-22" r="9" fill="#5a3a1c"/><circle cx="22" cy="-22" r="9" fill="#5a3a1c"/><circle cx="-19" cy="-25" r="3.5" fill="#fff"/><circle cx="25" cy="-25" r="3.5" fill="#fff"/></g>
+  <path d="M-12,-140 Q22,-124 58,-142" stroke="#d8432f" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="24" cy="-122" r="10" fill="#f2c341" stroke="#9b7414" stroke-width="3"/></g>`;
+  for (let i = 0; i < 40; i++) { const x2 = R() * W, y2 = 1062 + R() * 24; s += `<path d="M${x2},${y2} q-3,-16 -1,-26 M${x2},${y2} q4,-12 9,-20" stroke="#4f8f36" stroke-width="4" fill="none" stroke-linecap="round"/>`; }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid slice"><style>.wedel{transform-origin:-70px -20px;animation:wedel 1.1s ease-in-out infinite}@keyframes wedel{50%{transform:rotate(-14deg)}}.wolken{animation:zieh 40s linear infinite alternate}@keyframes zieh{to{transform:translateX(-80px)}}</style>${s}</svg>`;
+}
+function opaFigur() {
+  return `<ellipse cx="0" cy="2" rx="30" ry="7" fill="#2c4d1c" opacity=".25"/>
+  <rect x="-15" y="-62" width="12" height="62" rx="5" fill="#4b3a2a"/><rect x="3" y="-62" width="12" height="62" rx="5" fill="#4b3a2a"/>
+  <rect x="-22" y="-120" width="44" height="66" rx="14" fill="#3e6b3f"/><rect x="-22" y="-98" width="44" height="8" fill="#e8dcc2"/>
+  <circle cx="0" cy="-138" r="18" fill="#f0c7a0"/><path d="M-14,-132 q14,22 28,0 q-4,16 -14,16 q-10,0 -14,-16z" fill="#f2f2f2"/>
+  <ellipse cx="0" cy="-152" rx="30" ry="7" fill="#3a3a32"/><path d="M-17,-153 q17,-30 34,0z" fill="#4a4a40"/><rect x="-17" y="-160" width="34" height="5" fill="#a33"/>
+  <path d="M28,-170 L34,4" stroke="#7a5230" stroke-width="7" stroke-linecap="round"/><path d="M22,-110 L30,-100" stroke="#3e6b3f" stroke-width="12" stroke-linecap="round"/>`;
+}
+function opaKopfSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 -186 68 68"><rect x="-40" y="-190" width="80" height="80" fill="#cfe8f5"/><rect x="-22" y="-124" width="44" height="40" rx="14" fill="#3e6b3f"/><circle cx="0" cy="-138" r="18" fill="#f0c7a0"/><circle cx="-6" cy="-141" r="2" fill="#23302a"/><circle cx="6" cy="-141" r="2" fill="#23302a"/><path d="M-14,-132 q14,22 28,0 q-4,16 -14,16 q-10,0 -14,-16z" fill="#f2f2f2"/><path d="M-6,-131 q6,4 12,0" stroke="#c98" stroke-width="2" fill="none"/><ellipse cx="0" cy="-152" rx="30" ry="7" fill="#3a3a32"/><path d="M-17,-153 q17,-30 34,0z" fill="#4a4a40"/><rect x="-17" y="-160" width="34" height="5" fill="#a33"/></svg>`;
+}
+function R_ASPEKT() { return Math.max(.3, window.innerWidth / Math.max(1, window.innerHeight)); }
+
+// ---------- Almkarte ----------
+const KARTE = { punkte: [] };
+function karteZeichnen() {
+  // erst die Infokarte fuellen (ihre Groesse bestimmt den freien Platz fuer den Weg)
+  infokarteFuellen(KARTE_WAHL);
+  const sw = window.innerWidth, sh = window.innerHeight, hoch = sh > sw * 1.05;
+  const W = hoch ? 620 : Math.max(900, 820 * sw / sh), H = hoch ? 620 * sh / sw : 820, sk = sw / W;
+  const ib = $('infokarte').getBoundingClientRect(), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  // freier Bereich fuer den Weg (in Karteneinheiten)
+  let ax0 = 70, ax1 = W - 70, ay0 = 250, ay1 = H - 80;
+  if (hoch) { ay0 = (5.5 * rem) / sk + 120; ay1 = Math.min(H - 70, (ib.top / sk) - 105); }
+  else { ax1 = Math.min(W - 70, ib.left / sk - 50); ay0 = Math.max(200, (5.5 * rem) / sk + 130); }
+  const bw = ax1 - ax0, bh = ay1 - ay0;
+  const rowY = r => ay1 - r * bh / 4;
+  const reihen = [[.13, .5, .87], [.76, .3], [.24, .7], [.8, .36], [.56]];
+  const pts = [], weg = [[ax0 - 40, ay1 + 50]];
+  let nr = 1;
+  reihen.forEach((reihe, r) => {
+    reihe.forEach((fx, i) => { const p = [ax0 + fx * bw, rowY(r) + (i % 2 ? -8 : 8)]; pts.push(p); weg.push(p); nr++; });
+    if (r < 4) { const rechts = r % 2 === 0; weg.push([ax0 + (rechts ? 1.04 : -.04) * bw, (rowY(r) + rowY(r + 1)) / 2]); }
+  });
+  KARTE.punkte = pts;
+  const R = rng(21);
+  let s = `<defs><linearGradient id="kh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ccdf0"/><stop offset="1" stop-color="#d9f0f7"/></linearGradient>
+  <linearGradient id="kfels" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa3ad"/><stop offset="1" stop-color="#7b8590"/></linearGradient></defs>`;
+  s += `<rect width="${W}" height="${H}" fill="url(#kh)"/>`;
+  // Gipfel hinten (Zacken ueber die ganze Breite)
+  const gy = rowY(4) - 70;
+  let gip = `M-20,${gy + 60}`, spitzen = [];
+  for (let x = 0, i = 0; x <= W + 120; x += 120 + R() * 60, i++) { const y = gy - (i % 2 ? 40 + R() * 40 : 150 + R() * 70); gip += ` L${x},${y}`; if (i % 2 === 0) spitzen.push([x, y]); }
+  s += `<path d="${gip} L${W + 200},${gy + 60} L${W + 200},${H} L-20,${H}Z" fill="url(#kfels)"/>`;
+  for (const [x, y] of spitzen) s += `<path d="M${x},${y} L${x - 26},${y + 40} L${x - 8},${y + 34} L${x + 6},${y + 50} L${x + 20},${y + 36} L${x + 30},${y + 44}Z" fill="#f6fbff"/>`;
+  // Gebietsbaender
+  const baender = [
+    { y: (rowY(3) + rowY(4)) / 2 + 10, c: '#a8cf74', c2: '#93bf61' },
+    { y: (rowY(2) + rowY(3)) / 2, c: '#6fae55', c2: '#5e9a48' },
+    { y: (rowY(1) + rowY(2)) / 2, c: '#86c25e', c2: '#74b04f' },
+    { y: (rowY(0) + rowY(1)) / 2, c: '#9fd067', c2: '#8cc058' },
+  ];
+  baender.forEach((st, i) => {
+    const p = []; for (let x = -40; x <= W + 120; x += 90) p.push([x, st.y + Math.sin(x / 130 + i) * 18 + (R() - .5) * 12]);
+    s += `<path d="${PF.smooth(p)} L${W + 120},${H + 10} L-40,${H + 10}Z" fill="${st.c}"/>`;
+    s += `<path d="${PF.smooth(p.map(([x, y]) => [x, y + 16]))} L${W + 120},${H + 10} L-40,${H + 10}Z" fill="${st.c2}" opacity=".35"/>`;
+  });
+  // Tannen im Laerchenwald
+  const tanne = (x, y, h) => { const w = h * .4; return `<path d="M${x},${y - h} L${x - w},${y} L${x + w},${y}Z" fill="#2f6b3a"/><path d="M${x},${y - h} L${x + w},${y} L${x},${y}Z" fill="#285c32"/>`; };
+  const wy0 = baender[1].y + 30, wy1 = baender[2].y - 4;
+  const tn = [];
+  for (let i = 0; i < 34 * W / 1180; i++) { const x = R() * W, y = wy0 + R() * Math.max(10, wy1 - wy0); if (pts.slice(5, 7).some(p => Math.hypot(p[0] - x, p[1] - y) < 60)) continue; tn.push([x, y, 30 + R() * 20]); }
+  tn.sort((a, b) => a[1] - b[1]).forEach(t => { s += tanne(...t); });
+  // Bach im Bachgraben
+  const by = (baender[2].y + baender[3].y) / 2 + 20;
+  const bp = []; for (let x = -20; x <= W + 40; x += 160) bp.push([x, by + Math.sin(x / 170) * 14]);
+  s += `<path d="${PF.smooth(bp)}" stroke="#6ec6ec" stroke-width="16" fill="none" stroke-linecap="round"/>`;
+  // Dorf unten links
+  const haus = (x, y, w, c) => `<rect x="${x}" y="${y - w * .6}" width="${w}" height="${w * .6}" fill="${c}"/><path d="M${x - 6},${y - w * .6} L${x + w / 2},${y - w} L${x + w + 6},${y - w * .6}Z" fill="#9b4a2e"/><rect x="${x + w * .4}" y="${y - w * .3}" width="${w * .2}" height="${w * .3}" fill="#6b4226"/>`;
+  const dx0 = Math.max(-30, pts[0][0] - 190), dy0 = H + 4;
+  s += haus(dx0, dy0, 60, '#f4ead2') + haus(dx0 + 70, dy0 + 12, 50, '#fff3dc');
+  s += `<rect x="${dx0 + 146}" y="${dy0 - 100}" width="30" height="110" fill="#f6efe0"/><path d="M${dx0 + 142},${dy0 - 100} L${dx0 + 161},${dy0 - 160} L${dx0 + 180},${dy0 - 100}Z" fill="#3f6e58"/><circle cx="${dx0 + 161}" cy="${dy0 - 72}" r="9" fill="#d9b25a"/>`;
+  // Almhuette beim letzten Punkt
+  const [hx, hy] = pts[9];
+  s += `<g transform="translate(${hx + 95},${hy + 10})"><rect x="-40" y="-36" width="80" height="36" fill="#8a5a33"/><path d="M-52,-34 L0,-72 L52,-34Z" fill="#6e4524"/><rect x="-8" y="-22" width="16" height="22" fill="#4a2f18"/><rect x="-32" y="-28" width="14" height="12" fill="#f4e7c4"/></g>`;
+  // Weg
+  const wegD = PF.smooth(weg);
+  s += `<path d="${wegD}" stroke="#d8c38c" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<path d="${wegD}" stroke="#efe0b4" stroke-width="10" fill="none" stroke-dasharray="2 18" stroke-linecap="round"/>`;
+  // Schilder
+  const schild = (x, y, txt, rot) => { const w = txt.length * 12 + 30; return `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="-17" width="${w}" height="36" rx="10" fill="${rot ? '#c8553d' : '#8a5a2e'}" stroke="${rot ? '#6e2a1c' : '#4a2f18'}" stroke-width="4"/><rect x="${-w / 2}" y="15" width="${w}" height="5" rx="2" fill="#000" opacity=".2"/><text x="0" y="8" text-anchor="middle" font-family="Fredoka, 'Arial Rounded MT Bold', sans-serif" font-weight="600" font-size="21" fill="#fff8e6">${txt}</text></g>`; };
+  s += schild(ax0 + .31 * bw, rowY(0) + 58, 'Talwiese');
+  s += schild(ax0 + .53 * bw, rowY(1) + 52, 'Bachgraben');
+  s += schild(ax0 + .47 * bw, rowY(2) + 52, 'Lärchenwald');
+  s += schild(ax0 + .58 * bw, rowY(3) + 52, 'Gipfelweide');
+  s += schild(pts[9][0] - (hoch ? 0 : 130), pts[9][1] + (hoch ? 62 : 0), 'Almabtrieb', true);
+  // Level-Punkte
+  const aktuell = aktuellesLevel();
+  for (let i = 0; i < 10; i++) {
+    const [x, y] = pts[i], n = i + 1, m = STAND.ziele[i] || 0, frei = freigeschaltet(n), gewaehlt = n === KARTE_WAHL;
+    let g = `<g class="levelPunkt" data-nr="${n}">`;
+    g += `<circle cx="${x}" cy="${y}" r="40" fill="#000" opacity="0"/>`;
+    if (gewaehlt) g += `<circle cx="${x}" cy="${y}" r="42" fill="#fff8c4" opacity=".6"><animate attributeName="r" values="38;46;38" dur="1.6s" repeatCount="indefinite"/></circle>`;
+    if (n === 10) { g += `<circle cx="${x}" cy="${y}" r="35" fill="none" stroke="#3f7d48" stroke-width="10"/>`; for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; g += `<circle cx="${x + Math.cos(a) * 35}" cy="${y + Math.sin(a) * 35}" r="6" fill="${['#e0433a', '#f5b731', '#fff', '#6d9eea'][k % 4]}"/>`; } }
+    if (m & 1) {
+      g += `<circle cx="${x}" cy="${y + 4}" r="25" fill="#000" opacity=".2"/><circle cx="${x}" cy="${y}" r="25" fill="#f5b731" stroke="#23302a" stroke-width="4"/>`;
+      g += `<text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Fredoka, 'Arial Rounded MT Bold', sans-serif" font-weight="600" font-size="23" fill="#23302a">${n}</text>`;
+      for (let k = 0; k < 3; k++) g += PF.star(x - 20 + k * 20, y + 36, 9, !!(m & (1 << k)));
+    } else if (frei) {
+      g += `<circle cx="${x}" cy="${y + 5}" r="31" fill="#000" opacity=".2"/><circle cx="${x}" cy="${y}" r="31" fill="#4E8B3A" stroke="#23302a" stroke-width="5"/>`;
+      g += `<text x="${x}" y="${y + 10}" text-anchor="middle" font-family="Fredoka, 'Arial Rounded MT Bold', sans-serif" font-weight="600" font-size="28" fill="#fff">${n}</text>`;
+    } else {
+      g += `<circle cx="${x}" cy="${y + 4}" r="22" fill="#000" opacity=".15"/><circle cx="${x}" cy="${y}" r="22" fill="#d9d4c7" stroke="#6c6a62" stroke-width="4"/>`;
+      g += `<rect x="${x - 8}" y="${y - 3}" width="16" height="13" rx="3" fill="#6c6a62"/><path d="M${x - 5},${y - 3} v-5 a5,5 0 0 1 10,0 v5" stroke="#6c6a62" stroke-width="3.5" fill="none"/>`;
+    }
+    if (n === aktuell) g += `<g transform="translate(${x + 40},${y - 50})"><circle r="26" fill="#fffaf0" stroke="#23302a" stroke-width="4"/><path d="M-14,-4 C-16,-20 -4,-24 0,-24 C6,-24 16,-20 14,-4 C13,8 6,14 0,14 C-6,14 -13,8 -14,-4Z" fill="#1f1c1e"/><path d="M-12,-12 L-18,-28 L-4,-18Z M12,-12 L18,-28 L4,-18Z" fill="#1f1c1e"/><path d="M-2,-24 C-2,-14 -6,-2 -9,4 C-5,13 5,13 9,4 C6,-2 2,-14 2,-24Z" fill="#f6f3ec"/><ellipse cx="0" cy="1" rx="3.5" ry="2.6" fill="#111"/><circle cx="-6" cy="-8" r="2.4" fill="#fff"/><circle cx="6" cy="-8" r="2.4" fill="#fff"/></g>`;
+    s += g + '</g>';
+  }
+  $('karteBild').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" preserveAspectRatio="xMidYMid slice">${s}</svg>`;
+  $('karteBild').querySelectorAll('.levelPunkt').forEach(el => el.addEventListener('click', () => {
+    const n = Number(el.getAttribute('data-nr'));
+    klang('klick');
+    if (!freigeschaltet(n)) { $('infoNeu').textContent = 'Noch gesperrt – schaff zuerst Level ' + (n - 1) + '!'; return; }
+    KARTE_WAHL = n; karteZeichnen();
+  }));
+  // oben: Sterne und Kraenze
+  let summe = 0, kraenze = 0;
+  for (let i = 0; i < 10; i++) { summe += sterneVon(STAND.ziele[i] || 0); if ((STAND.ziele[i] || 0) === 7) kraenze++; }
+  $('sterneGesamt').textContent = summe;
+  $('kraenze').textContent = `${kraenze} / 10`;
+}
+function aktuellesLevel() {
+  for (let n = 1; n <= 10; n++) if (freigeschaltet(n) && !((STAND.ziele[n - 1] || 0) & 1)) return n;
+  return 10;
+}
+function zielZeilen(L, m) {
+  const zeile = (an, txt) => `<div class="ziel">${PF.svg(30, 30, PF.star(15, 16, 12, an))}<span>${txt}</span></div>`;
+  return zeile(m & 1, `Alle ${L.schafe} Schafe ins Gatter`) +
+    zeile(m & 2, `Höchstens ${L.bellMax}× bellen` + (KUH_LEVEL(L) ? ', keine Kuh im Gatter' : '')) +
+    zeile(m & 4, 'Das Edelweiß finden');
+}
+function infokarteFuellen(n) {
+  const L = LEVELS[n - 1], m = STAND.ziele[n - 1] || 0;
+  $('infoNr').textContent = `Level ${n} · ${L.gebiet}`;
+  $('infoTitel').textContent = L.name;
+  $('infoVorschau').innerHTML = vorschauSvg(L);
+  $('infoZiele').innerHTML = zielZeilen(L, m);
+  $('infoNeu').textContent = n === 1 && wischen() ? 'Wisch irgendwo über den Bildschirm – Bello läuft mit.' : L.neu;
+}
+// kleine Draufsicht eines Levels fuer die Infokarte
+function vorschauSvg(L) {
+  const w = L.welt ? L.welt[0] : 1200, h = L.welt ? L.welt[1] : 840, pal = PALETTEN[L.typ] || PALETTEN.tal;
+  let s = `<rect width="${w}" height="${h}" fill="${pal.g[1]}"/>`;
+  if (L.pfad) s += `<path d="${PF.smooth(L.pfad)}" stroke="#dcc894" stroke-width="50" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  if (L.bach) { s += `<path d="${PF.smooth(L.bach.pts)}" stroke="#d7c69a" stroke-width="${L.bach.breite + 40}" fill="none"/><path d="${PF.smooth(L.bach.pts)}" stroke="#6ec6ec" stroke-width="${L.bach.breite}" fill="none"/>`; }
+  for (const b of L.bruecken || []) s += `<rect x="${-b.len / 2}" y="${-b.br / 2}" width="${b.len}" height="${b.br}" rx="8" fill="#a06c3a" stroke="#6e4723" stroke-width="10" transform="translate(${b.x},${b.y}) rotate(${b.ang})"/>`;
+  for (const [x, y, r] of L.felsen || []) s += `<circle cx="${x}" cy="${y}" r="${r}" fill="#a7a49b"/>`;
+  for (const [x, y, r] of L.baeume || []) s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${L.baumTyp === 'laerche' ? '#2a6b3a' : '#2f7a3b'}"/>`;
+  const g = L.gatter;
+  s += `<rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" fill="#b9d77f" stroke="#8a5a2e" stroke-width="16"/>`;
+  for (const [x, y] of L.kuehe || []) s += `<ellipse cx="${x}" cy="${y}" rx="34" ry="22" fill="#f6f3ec" stroke="#2a2626" stroke-width="8"/>`;
+  const Rr = rng(L.nr);
+  for (let i = 0; i < Math.min(L.schafe, 24); i++) { const a = Rr() * TAU, d = Math.sqrt(Rr()) * L.start.r; s += `<circle cx="${L.start.x + Math.cos(a) * d}" cy="${L.start.y + Math.sin(a) * d}" r="20" fill="#f8f6ef" stroke="#d2cbb9" stroke-width="5"/>`; }
+  if (L.edelweiss) s += `<circle cx="${L.edelweiss[0]}" cy="${L.edelweiss[1]}" r="18" fill="#fff" stroke="#e8d36a" stroke-width="8"/>`;
+  if (L.wetter === 'nebel') s += `<rect width="${w}" height="${h}" fill="#e6eef0" opacity=".55"/>`;
+  if (L.wetter === 'gewitter') s += `<rect width="${w}" height="${h}" fill="#1c2646" opacity=".3"/><path d="M${w * .7},40 l-60,140 h50 l-50,140" stroke="#ffe86a" stroke-width="22" fill="none" stroke-linejoin="round"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">${s}</svg>`;
+}
+
+// ---------- Ergebnis ----------
+function zeigeErgebnis() {
+  const e = SP.ende, L = SP.L;
+  if (!e) return;
+  const n = sterneVon(e.maske);
+  $('ergTitel').textContent = !e.gewonnen ? 'Die Sonne ist weg!' : n === 3 ? 'Meisterhirte!' : n === 2 ? 'Super gehütet!' : 'Geschafft!';
+  $('ergSterne').innerHTML = [0, 1, 2].map(i => PF.svg(60, 60, PF.star(30, 32, 25, !!(e.maske & (1 << i))))).join('');
+  const zeile = (ok, txt) => `<div class="ziel">${ok ? PF.svg(30, 30, '<circle cx="15" cy="15" r="13" fill="#3f9b4c" stroke="#23302a" stroke-width="3"/><path d="M8,15 l5,5 l9,-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') : PF.svg(30, 30, '<circle cx="15" cy="15" r="13" fill="#d9cfb8" stroke="#23302a" stroke-width="3"/><path d="M10,10 l10,10 M20,10 l-10,10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')}<span>${txt}</span></div>`;
+  let html = zeile(e.gewonnen, `${e.drin} von ${e.gesamt} Schafen im Gatter`);
+  html += zeile(e.gewonnen && e.gebellt <= L.bellMax && e.kuh === 0, `${e.gebellt}× gebellt (höchstens ${L.bellMax})` + (KUH_LEVEL(L) ? (e.kuh ? ` · ${e.kuh}× Kuh im Gatter` : ' · keine Kuh im Gatter') : ''));
+  html += zeile(e.gewonnen && e.edelweiss, e.edelweiss ? 'Edelweiß gefunden' : 'Edelweiß nicht gefunden');
+  $('ergZiele').innerHTML = html;
+  let hinweis = '';
+  if (e.gewonnen && e.maske === 7 && e.vorher !== 7) hinweis = 'Neuer Blumenkranz für den Almabtrieb!';
+  else if (e.gewonnen && !(e.vorher & 1) && SP.nr < 10) hinweis = `Level ${SP.nr + 1} ist jetzt offen!`;
+  else if (!e.gewonnen && !SP.hilfe) hinweis = `Noch ${e.gesamt - e.drin} ${e.gesamt - e.drin === 1 ? 'Schaf' : 'Schafe'} draußen. Tipp: Mit der Hirtenhilfe geht es leichter.`;
+  else if (!e.gewonnen) hinweis = `Noch ${e.gesamt - e.drin} ${e.gesamt - e.drin === 1 ? 'Schaf' : 'Schafe'} draußen – gleich nochmal!`;
+  $('ergHinweis').textContent = hinweis;
+  $('eWeiter').textContent = e.gewonnen ? (SP.nr < 10 ? 'Weiter' : 'Zur Karte') : 'Zur Karte';
+  $('ergebnis').classList.remove('versteckt');
+  const svgs = $('ergSterne').querySelectorAll('svg');
+  svgs.forEach((el, i) => setTimeout(() => { el.classList.add('zeig'); if (e.maske & (1 << i)) klang('stern', { n: i }); }, 250 + i * 330));
+}
+
+// ---------- Knoepfe ----------
+function knopf(id, fn) { $(id).addEventListener('click', e => { e.stopPropagation(); tonStart(); klang('klick'); fn(e); }); }
+function bildschirmeVerdrahten() {
+  knopf('knopfSpielen', () => { KARTE_WAHL = aktuellesLevel(); zeigeSchirm('karte'); });
+  knopf('schHilfe', () => { STAND.hilfe = !STAND.hilfe; speichereStand(); schalterSetzen('schHilfe', STAND.hilfe); });
+  knopf('schWisch', () => { STAND.wischen = !wischen(); speichereStand(); schalterSetzen('schWisch', wischen()); });
+  knopf('schZwei', () => { STAND.zuZweit = !STAND.zuZweit; speichereStand(); schalterSetzen('schZwei', STAND.zuZweit); });
+  knopf('tonTitel', () => { tonAn(!STAND.ton); tonKnopf(); });
+  knopf('karteZurueck', () => zeigeSchirm('titel'));
+  knopf('knopfLos', () => { $('ergebnis').classList.add('versteckt'); starteLevel(KARTE_WAHL); });
+  knopf('knopfPause', () => pauseAuf());
+  knopf('pWeiter', () => pauseZu());
+  knopf('pNochmal', () => { $('pause').classList.add('versteckt'); starteLevel(SP.nr); });
+  knopf('pKarte', () => { KARTE_WAHL = SP.nr; zeigeSchirm('karte'); });
+  knopf('pTon', () => { tonAn(!STAND.ton); schalterSetzen('pTon', STAND.ton); tonKnopf(); });
+  knopf('pZwei', () => { STAND.zuZweit = !STAND.zuZweit; speichereStand(); schalterSetzen('pZwei', STAND.zuZweit); schalterSetzen('schZwei', STAND.zuZweit); zuZweitSetzen(STAND.zuZweit); });
+  knopf('eNochmal', () => { $('ergebnis').classList.add('versteckt'); starteLevel(SP.nr); });
+  knopf('eWeiter', () => {
+    $('ergebnis').classList.add('versteckt');
+    KARTE_WAHL = SP.ende && SP.ende.gewonnen && SP.nr < 10 ? SP.nr + 1 : SP.nr;
+    zeigeSchirm('karte');
+  });
+  // Bellen-Knoepfe (pointerdown, damit es sofort reagiert)
+  for (const [id, i] of [['wuffBello', 0], ['wuffLuna', 1]]) {
+    const el = $(id);
+    el.addEventListener('pointerdown', e => {
+      e.preventDefault(); e.stopPropagation(); tonStart();
+      if (SP.zustand === 'intro') introSchliessen();
+      if (bellen(SP.hunde[i] || SP.hunde[0])) tippWeg();
+      el.classList.add('druck'); setTimeout(() => el.classList.remove('druck'), 120);
+    });
+  }
+  $('intro').addEventListener('pointerdown', e => { e.preventDefault(); tonStart(); introSchliessen(); });
+  // geheim: 5× auf den Titel tippen schaltet alle Level frei
+  let tipps = [];
+  $('logo').addEventListener('click', () => {
+    const t = Date.now(); tipps = tipps.filter(x => t - x < 3000); tipps.push(t);
+    if (tipps.length >= 5) { STAND.alle = true; speichereStand(); tipps = []; $('logo').classList.add('alle'); klang('sieg'); }
+  });
+}
+// Luna im laufenden Level dazuholen oder heimschicken
+function zuZweitSetzen(an) {
+  if (!WELT || !SP.hunde.length) return;
+  if (an && SP.hunde.length === 1) { const b = SP.hunde[0]; const l = neuerHund('luna', clamp(b.x + 40, 30, WELT.w - 30), clamp(b.y + 40, 30, WELT.h - 30)); l.ang = b.ang; SP.hunde.push(l); }
+  if (!an && SP.hunde.length > 1) SP.hunde.length = 1;
+  SP.zuZweit = an;
+  document.body.classList.toggle('zuZweit', an);
+  $('wuffLuna').classList.toggle('versteckt', !an);
+}
+function tonKnopf() {
+  $('tonTitel').innerHTML = PF.svg(28, 28, '<path d="M4,10 h5 l7,-6 v20 l-7,-6 h-5z" fill="#23302a"/>' +
+    (STAND.ton ? '<path d="M19,9 q4,5 0,10 M22,6 q7,8 0,16" stroke="#23302a" stroke-width="2.6" fill="none" stroke-linecap="round"/>' : '<path d="M19,10 l7,8 M26,10 l-7,8" stroke="#e0533d" stroke-width="3" stroke-linecap="round"/>'));
+}
+
+// ===== 08-start-und-tests.js =====
+// 08-start-und-tests.js – Hueten-Bot, Test-Hooks (window.__…) und Programmstart.
+
+// ---------- Hueten-Bot (nach Stroembom: sammeln, wenn einer zu weit weg ist, sonst von hinten treiben) ----------
+const BOT = { t: 0, modus: '', edel: false, edelFertig: false, weit: null, wx: 0, wy: 0, steh: 0, druck: 0 };
+function botSchritt(dt) {
+  const h = SP.hunde[0];
+  BOT.t -= dt;
+  if (BOT.t > 0) return;
+  BOT.t = BOT.schlampig ? .6 : .1;
+  const aktiv = SP.schafe.filter(s => !s.drin);
+  if (!aktiv.length) { h.ziel = null; BOT.modus = 'fertig'; return; }
+  // Edelweiss zuerst holen (nur wenn gewuenscht)
+  if (BOT.edel && SP.edel && !SP.edelweiss) { h.ziel = { x: SP.edel.x, y: SP.edel.y, bot: true, tempo: .9 }; BOT.modus = 'edelweiss'; return; }
+  // zu viel Unruhe: hinlegen und warten
+  if (SP.ruhe < .38 || (BOT.modus === 'ruhe' && SP.ruhe < .6)) { h.ziel = null; BOT.modus = 'ruhe'; return; }
+  // nur die hintere Gruppe (nach Wegabstand zum Gatter) bearbeiten – Vorausgelaufene nie zuruecktreiben
+  let maxD = 0;
+  for (const s of aktiv) { s.fd = feldAn(s.x, s.y)[2]; if (s.fd < 1e5) maxD = Math.max(maxD, s.fd); }
+  const hinten = aktiv.filter(s => s.fd >= maxD - 150 || s.fd >= 1e5);
+  let cx = 0, cy = 0;
+  for (const s of hinten) { cx += s.x; cy += s.y; }
+  const n = hinten.length; cx /= n; cy /= n;
+  // Wegrichtung: dem Feld vom hintersten Punkt der Gruppe ein Stueck vorausfolgen
+  let px = cx, py = cy;
+  if (feldAn(px, py)[2] > 1e5) { let best = hinten[0]; for (const s of hinten) if (Math.hypot(s.x - cx, s.y - cy) < Math.hypot(best.x - cx, best.y - cy)) best = s; px = best.x; py = best.y; }
+  const p0x = px, p0y = py;
+  for (let i = 0; i < 6; i++) { const f = feldAn(px, py); px += f[0] * 10; py += f[1] * 10; }
+  let rx = px - p0x, ry = py - p0y;
+  const rl = Math.hypot(rx, ry) || 1; rx /= rl; ry /= rl;
+  const fN = 34 + 20 * Math.sqrt(n);
+  let weit = null, wd = 0;
+  for (const s of hinten) { const d = Math.hypot(s.x - cx, s.y - cy); if (d > wd) { wd = d; weit = s; } }
+  let tx, ty;
+  if (wd > fN) {
+    // Sammeln: hinter das entfernteste Schaf, Richtung Herde druecken
+    let ux = (weit.x - cx) / wd, uy = (weit.y - cy) / wd;
+    if (!freieSicht(weit.x, weit.y, cx, cy)) { const f = feldAn(weit.x, weit.y); ux = -f[0]; uy = -f[1]; BOT.modus = 'sammeln-weg'; }
+    else BOT.modus = 'sammeln';
+    // tut sich beim Sammeln 2 s nichts, aus einem anderen Winkel anlaufen
+    if (BOT.weit === weit && Math.hypot(weit.x - BOT.wx, weit.y - BOT.wy) < 25) BOT.steh += .1; else { BOT.weit = weit; BOT.wx = weit.x; BOT.wy = weit.y; BOT.steh = 0; }
+    if (BOT.steh > 2) { const a = Math.sin(BOT.steh * .8) * 1.2, c = Math.cos(a), sn = Math.sin(a); [ux, uy] = [ux * c - uy * sn, ux * sn + uy * c]; BOT.modus += '+winkel'; }
+    if (BOT.steh > 8) BOT.steh = 0;
+    tx = weit.x + ux * 48; ty = weit.y + uy * 48;
+  } else {
+    // Treiben: hinter die Herde, gegen die Wegrichtung
+    let fmin = 1; for (const s of hinten) fmin = Math.min(fmin, s.T.flucht);
+    const ab = Math.max(24, wd) + 50 * fmin;
+    tx = cx - rx * ab; ty = cy - ry * ab; BOT.modus = 'treiben';
+  }
+  // nicht mitten durch die Herde: im Bogen aussen herum (in Schritten von hoechstens 50°)
+  const hr = Math.max(60, Math.min(wd, fN)) + 50;
+  const dhx = h.x - cx, dhy = h.y - cy, dh = Math.hypot(dhx, dhy);
+  const sx = tx - h.x, sy = ty - h.y, sl = Math.hypot(sx, sy) || 1;
+  const t = clamp(((cx - h.x) * sx + (cy - h.y) * sy) / (sl * sl), 0, 1);
+  const qx = h.x + sx * t, qy = h.y + sy * t;
+  if (dh > hr * .6 && t > 0 && t < 1 && Math.hypot(qx - cx, qy - cy) < hr * .9) {
+    const ah = Math.atan2(dhy, dhx), at = Math.atan2(ty - cy, tx - cx), d = winkelDiff(ah, at);
+    const b = ah + Math.sign(d) * Math.min(Math.abs(d), 50 * GRAD);
+    tx = cx + Math.cos(b) * hr * 1.15; ty = cy + Math.sin(b) * hr * 1.15;
+    BOT.modus += '+aussen';
+  }
+  // Zielpunkt im Hindernis oder ausserhalb? Im Bogen um den Bezugspunkt einen freien suchen
+  if (!hundFrei(tx, ty)) {
+    const bx = BOT.modus.startsWith('sammeln') ? weit.x : cx, by = BOT.modus.startsWith('sammeln') ? weit.y : cy;
+    const r0 = Math.hypot(tx - bx, ty - by), a0 = Math.atan2(ty - by, tx - bx);
+    let gef = false;
+    for (let k = 1; k <= 7 && !gef; k++) for (const sg of [1, -1]) {
+      const a = a0 + sg * k * 18 * GRAD, x = bx + Math.cos(a) * r0, y = by + Math.sin(a) * r0;
+      if (hundFrei(x, y)) { tx = x; ty = y; gef = true; break; }
+    }
+  }
+  const nahe = Math.hypot(tx - h.x, ty - h.y);
+  if (BOT.schlampig) { tx += zz(-60, 60); ty += zz(-60, 60); }
+  h.ziel = { x: clamp(tx, 10, WELT.w - 10), y: clamp(ty, 10, WELT.h - 10), bot: true, tempo: BOT.schlampig ? 1 : nahe > 220 ? .9 : .62 };
+}
+
+// kann der Hund dort stehen? (Baeume, Felsen, Haeuser, Weltrand; Wasser ist erlaubt, er schwimmt)
+function hundFrei(x, y) {
+  const r = PAR.hundR + 4;
+  if (x < RAND_W + r || y < RAND_W + r || x > WELT.w - RAND_W - r || y > WELT.h - RAND_W - r) return false;
+  for (const k of WELT.kreise) if (Math.hypot(x - k.x, y - k.y) < k.r + r) return false;
+  for (const s of WELT.strecken) { if (s.springbar) continue; const [qx, qy] = naechsterAufStrecke(x, y, s); if (Math.hypot(x - qx, y - qy) < s.r + r) return false; }
+  return true;
+}
+// freie Strecke zwischen zwei Punkten (keine Zaeune/Gelaender, kein Wasser)?
+function freieSicht(ax, ay, bx, by) {
+  for (const s of WELT.strecken) if (s.typ !== 'fluegel' && schneiden(ax, ay, bx, by, s.x1, s.y1, s.x2, s.y2)) return false;
+  if (WELT.bach) { const n = Math.ceil(Math.hypot(bx - ax, by - ay) / 15); for (let i = 1; i < n; i++) if (imWasser(ax + (bx - ax) * i / n, ay + (by - ay) * i / n)) return false; }
+  return true;
+}
+
+// ---------- Test-Hooks ----------
+function info() {
+  return {
+    nr: SP.nr, zustand: SP.zustand, drin: SP.drin, gesamt: SP.schafe.length, zeit: Math.round(SP.zeit * 10) / 10,
+    gebellt: SP.gebellt, ruhe: Math.round(SP.ruhe * 100) / 100, kuh: SP.kuhFehler, edelweiss: SP.edelweiss,
+    ende: SP.ende, pruef: SP.pruef, bot: BOT.modus,
+  };
+}
+window.__S = SP;
+window.__info = info;
+window.__lvl = (n, opt = {}) => {
+  if (opt.hilfe !== undefined) STAND.hilfe = !!opt.hilfe;
+  if (opt.zwei !== undefined) STAND.zuZweit = !!opt.zwei;
+  SP.saat = opt.saat || 0;
+  $('ergebnis').classList.add('versteckt'); $('pause').classList.add('versteckt');
+  starteLevel(n);
+  if (!opt.intro) introSchliessen();
+  return info();
+};
+window.__step = (sek = 1, raffer = true) => {
+  SP.zeitraffer = raffer;
+  const n = Math.round(sek / SCHRITT);
+  for (let i = 0; i < n; i++) { if (SP.zustand === 'spiel' || SP.zustand === 'intro' || SP.zustand === 'ende') spielSchritt(SCHRITT); meldungenSchritt(SCHRITT); }
+  SP.zeitraffer = false;
+  zeichne(); hudAktualisieren();
+  return info();
+};
+window.__bot = (an = true, opt = {}) => { BOT.druck = 0; BOT.steh = 0; SP.bot = !!an; BOT.edel = !!opt.edel; BOT.schlampig = !!opt.schlampig; BOT.t = 0; if (!an) for (const h of SP.hunde) h.ziel = null; return info(); };
+// ganzes Level im Zeitraffer mit dem Bot spielen
+window.__lauf = (n, opt = {}) => {
+  window.__lvl(n, opt);
+  window.__bot(true, opt);
+  const t0 = performance.now();
+  SP.zeitraffer = true; SP.ohneDialog = true;
+  let sim = 0;
+  while (SP.zustand === 'spiel' && sim < 1200) { spielSchritt(SCHRITT); meldungenSchritt(SCHRITT); sim += SCHRITT; }
+  SP.zeitraffer = false; SP.ohneDialog = false;
+  SP.bot = false;
+  const e = SP.ende || {};
+  return { nr: n, gewonnen: !!e.gewonnen, sterne: sterneVon(e.maske || 0), maske: e.maske, zeit: Math.round((e.zeit || sim) * 10) / 10, zeitMax: SP.zeitMax,
+           drin: SP.drin, gesamt: SP.schafe.length, gebellt: SP.gebellt, kuh: SP.kuhFehler, edelweiss: SP.edelweiss, pruef: SP.pruef, rechenMs: Math.round(performance.now() - t0) };
+};
+// Bildrate: n Bilder (Simulation + Zeichnen) synchron messen
+window.__bench = (n = 120) => {
+  const ms = [];
+  const sim = [];
+  for (let i = 0; i < n; i++) {
+    const t0 = performance.now(); spielSchritt(SCHRITT); const t1 = performance.now(); zeichne();
+    CTX.getImageData(0, 0, 1, 1); // Rastern erzwingen, sonst misst man nur das Aufzeichnen der Befehle
+    ms.push(performance.now() - t0); sim.push(t1 - t0);
+  }
+  sim.sort((a, b) => a - b);
+  ms.sort((a, b) => a - b);
+  return { bilder: n, schnitt: +(ms.reduce((a, b) => a + b, 0) / n).toFixed(2), p95: +ms[Math.floor(n * .95)].toFixed(2), max: +ms[n - 1].toFixed(2), simSchnitt: +(sim.reduce((a, b) => a + b, 0) / n).toFixed(2), schafe: SP.schafe.length };
+};
+// Abstaende echter Bilder (requestAnimationFrame) messen
+window.__fps = (ms = 3000) => new Promise(res => { const t = []; const f = x => { t.push(x); if (x - t[0] < ms) requestAnimationFrame(f); else { const d = t.slice(1).map((v, i) => v - t[i]).sort((a, b) => a - b); res({ bilder: d.length, fps: +(1000 / (d.reduce((a, b) => a + b, 0) / d.length)).toFixed(1), p95ms: +d[Math.floor(d.length * .95)].toFixed(1) }); } }; requestAnimationFrame(f); });
+window.__perf = () => { const a = R.perf.slice().sort((x, y) => x - y); return a.length ? { bilder: a.length, schnitt: +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(2), p95: +a[Math.floor(a.length * .95)].toFixed(2) } : null; };
+window.__titel = () => zeigeSchirm('titel');
+window.__karte = (wahl) => { if (wahl) KARTE_WAHL = wahl; zeigeSchirm('karte'); };
+window.__stand = (o) => { Object.assign(STAND, o); speichereStand(); bildschirmeNeu(); return JSON.parse(JSON.stringify(STAND)); };
+window.__ergebnis = () => { zeigeErgebnis(); };
+window.__cam = (x, y) => { R.camX = x; R.camY = y; zeichne(); };
+// Nahaufnahme (nur Tests): Massstab s, Kamera fest auf (x,y); __zoom() hebt es auf
+window.__zoom = (s, x, y) => { if (!s) { R.fest = false; kameraMassstab(); return; } R.fest = true; R.s = s; R.S = s * R.dpr; baueSprites(R.S); R.bg = malHintergrund(WELT, Math.min(R.S, 3), 400, 400); R.camX = x; R.camY = y; zeichne(); };
+window.__debug = (an = true) => { R.debugFeld = an; zeichne(); };
+window.__W = () => WELT;
+window.__R = () => R;
+window.__feld = (x, y) => Array.from(feldAn(x, y));
+window.__bell = (i = 0) => bellen(SP.hunde[i]);
+
+// ---------- Start ----------
+function start() {
+  ladeStand();
+  let q = null;
+  try { q = new URLSearchParams(window.location.search); } catch (e) { q = null; }
+  if (q && q.has('alle')) STAND.alle = true;
+  $('logo').innerHTML = 'Bello hütet<span class="ruf">!</span>';
+  $('karteZurueck').innerHTML = PF.svg(28, 28, '<path d="M4,14 L14,5 L24,14 M7,12 V23 H21 V12" stroke="#23302a" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+  $('icoStern').innerHTML = PF.svg(40, 40, PF.star(20, 21, 15));
+  $('icoKranz').innerHTML = PF.svg(40, 40, '<circle cx="20" cy="20" r="11" fill="none" stroke="#3f7d48" stroke-width="5"/><circle cx="20" cy="9" r="4" fill="#e0433a"/><circle cx="30" cy="24" r="4" fill="#f5b731"/><circle cx="10" cy="24" r="4" fill="#6d9eea"/>');
+  $('opaKopf').innerHTML = opaKopfSvg();
+  hudAufbauen();
+  tonKnopf();
+  schalterSetzen('schHilfe', STAND.hilfe);
+  schalterSetzen('schZwei', STAND.zuZweit);
+  schalterSetzen('schWisch', wischen());
+  bildschirmeVerdrahten();
+  let warte = 0;
+  const neu = () => { clearTimeout(warte); warte = setTimeout(groesse, 120); };
+  window.addEventListener('resize', neu);
+  window.addEventListener('orientationchange', neu);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', neu);
+  groesse();
+  zeigeSchirm('titel');
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { BLASEN.clear(); bildschirmeNeu(); }).catch(() => {});
+  if (q && q.get('lvl')) window.__lvl(Number(q.get('lvl')) || 1, { intro: true });
+  requestAnimationFrame(t => { LETZT = t; rahmen(t); });
+}
+start();
+
+})();
+
+</script>
+</body>
+</html>
