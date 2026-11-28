@@ -11,7 +11,7 @@ Kleine Spiele für Kinder – zum Ausprobieren im Browser, gemacht fürs iPad.
 - **Spurensucher** – Als Junior-Ranger Spuren lesen, Tiere fotografieren und den Bartgeier Fini finden. *(bald)*
 - **Tiergarten-Baumeister** – Gehege wie Puzzleteile legen, damit jedes Tier glücklich ist.
 - **Die Tierbande** – Eichhörnchen Flitz und Dachs Brummer retten zu zweit die Igelkinder. *(bald)*
-- **Klappers große Reise** – Flieg als junger Storch von Rust bis nach Afrika – mit Freunden und viel Aufwind. *(bald)*
+- **Klappers große Reise** – Flieg als junger Storch von Rust bis nach Afrika – mit Freunden und viel Aufwind.
 
 Jedes Spiel ist eine einzelne HTML-Datei. Spielstände bleiben im Browser (localStorage).
 Schriften: [Fredoka](https://fonts.google.com/specimen/Fredoka) und [Nunito](https://fonts.google.com/specimen/Nunito) (OFL).
