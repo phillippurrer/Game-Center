@@ -34,7 +34,7 @@ svg { display: block; }
   box-shadow: 0 .3rem 0 rgba(0,0,0,.25); white-space: nowrap; }
 .pill .ico { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); flex: none; }
 .pill .ico svg { width: 2rem; height: 2rem; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 4rem; height: 4rem; padding: 0 1.3rem;
+.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 4rem; height: 4rem; padding: 0 1.3rem;
   border-radius: 2rem; font-family: var(--f); font-weight: 600; font-size: 1.5rem; color: #fff; letter-spacing: .02em; white-space: nowrap;
   background: var(--ok); border: var(--rand); box-shadow: 0 .35rem 0 var(--ink); text-shadow: 0 .12rem 0 rgba(0,0,0,.25);
   transition: transform .08s, box-shadow .08s; touch-action: manipulation; }
@@ -2150,8 +2150,11 @@ function zeichne(neu = false) {
 }
 
 // ---------- Kopfzeile
+// Laeuft das Spiel im Game Center (GitHub Pages)? Dann gibt es einen Knopf zurueck zur Spielauswahl.
+const IM_GC = (() => { try { return /\/game-center\//i.test(location.pathname) || new URLSearchParams(location.search).has('gc'); } catch (e) { return false; } })();
 function hudHtml(opt = {}) {
   let h = '<div class="hud">';
+  if (!opt.zurueck && !opt.titel && IM_GC) h += `<a class="btn weiss rund zurueck heim" href="../" aria-label="Zur Spielauswahl">${svgI(28, 28, '<path d="M4,14 L14,5 L24,14 M7,12 V23 H21 V12" stroke="#23302a" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')}</a>`;
   if (opt.zurueck) h += `<button class="btn weiss rund zurueck" data-akt="zeige" data-arg="hof" aria-label="Zurück zum Hof">${svgI(34, 34, ICO.zurueck)}</button>`;
   h += `<div class="pill" title="Karotten-Taler"><span class="ico">${ico('taler')}</span><b data-wert="taler">${S.taler}</b></div>`;
   h += `<div class="pill" title="Ansehen im Dorf"><span class="ico">${ico('rosette')}</span><b>${S.ansehen}</b></div>`;

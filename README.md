@@ -2,7 +2,7 @@
 
 Kleine Spiele für Kinder – zum Ausprobieren im Browser, gemacht fürs iPad.
 
-**Spielen:** https://phillippurrer.github.io/game-center/
+**Spielen:** https://phillippurrer.github.io/Game-Center/
 
 - **Christkindlmarkt** – Christbäume fällen, netzen und auf Weihnachtsmärkten verkaufen – von der Pötschen bis zum Rathausplatz.
 - **Bello hütet!** – Treib mit Hütehund Bello die Schafe über Brücken und durch den Wald ins Gatter.
