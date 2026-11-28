@@ -7,7 +7,7 @@ Kleine Spiele für Kinder – zum Ausprobieren im Browser, gemacht fürs iPad.
 - **Christkindlmarkt** – Christbäume fällen, netzen und auf Weihnachtsmärkten verkaufen – von der Pötschen bis zum Rathausplatz.
 - **Bello hütet!** – Treib mit Hütehund Bello die Schafe über Brücken und durch den Wald ins Gatter.
 - **Farbenfroh-Farm** – Züchte Kaninchen, Hühner, Schafe und Ponys – und entdecke die Sagen-Tiere aus Opas Zuchtbuch.
-- **Pfotenhof** – Hilf Tante Resi im Tierheim: Tiere pflegen, ihr Vertrauen gewinnen und ein Zuhause finden. *(bald)*
+- **Pfotenhof** – Hilf Tante Resi im Tierheim: Tiere pflegen, ihr Vertrauen gewinnen und ein Zuhause finden.
 - **Spurensucher** – Als Junior-Ranger Spuren lesen, Tiere fotografieren und den Bartgeier Fini finden.
 - **Tiergarten-Baumeister** – Gehege wie Puzzleteile legen, damit jedes Tier glücklich ist.
 - **Die Tierbande** – Eichhörnchen Flitz und Dachs Brummer retten zu zweit die Igelkinder.
