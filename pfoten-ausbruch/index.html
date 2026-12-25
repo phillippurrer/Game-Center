@@ -39,7 +39,7 @@
     transition: opacity .25s, transform .25s; max-width: 86vw; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
   #toast.zeig { opacity: 1; transform: translate(-50%, 0) scale(1); }
   #toast.alarm { background: #ffe1e1; border-color: #ff6b6b; }
-  #versteckt { left: 50%; top: calc(12px + env(safe-area-inset-top)); transform: translateX(-50%); background: #3fb36b; color: #fff;
+  #versteckt { left: 50%; top: calc(56px + env(safe-area-inset-top)); transform: translateX(-50%); background: #3fb36b; color: #fff;
     border-radius: 14px; padding: 5px 14px; font-size: 16px; font-weight: 700; display: none; }
   #stick { position: fixed; width: 124px; height: 124px; margin: -62px 0 0 -62px; border-radius: 50%;
     background: rgba(255,255,255,.28); border: 3px solid rgba(255,255,255,.7); display: none; pointer-events: none; }
@@ -53,16 +53,24 @@
   .tast { border: none; cursor: pointer; touch-action: none; font-family: var(--f); font-weight: 800; color: #3b2a1a;
     box-shadow: 0 4px 0 rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.18); }
   .tast:active, .tast.dr { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.18); }
-  #bAktion { min-height: 66px; min-width: 120px; max-width: 42vw; border-radius: 33px; padding: 8px 18px; background: #ffd23f; font-size: 17px; line-height: 1.15; }
+  #bAktion { width: 108px; height: 108px; border-radius: 50%; padding: 4px; background: #f3e6b8; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+  #bAktion .ic { font-size: 48px; line-height: 1; }
+  #bAktion small { font-size: 11px; max-width: 96px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  #bAktion.an { background: #ffd23f; box-shadow: 0 0 0 7px rgba(255,210,63,.55), 0 4px 0 rgba(0,0,0,.18); }
   #bAktion.neu { animation: wackel .6s ease-in-out 2; }
   @keyframes wackel { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-4deg) scale(1.06) } 75% { transform: rotate(4deg) scale(1.06) } }
   #bSprung { width: 92px; height: 92px; border-radius: 50%; background: #7fd3a0; font-size: 15px; }
-  #bSprung span { display: block; font-size: 30px; line-height: 1; }
+  #bSprung span { display: block; font-size: 44px; line-height: 1; }
   .schirm { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(120,190,240,.45);
     padding: 16px; pointer-events: auto; }
   .schirm.an { display: flex; }
   .karte { background: #fffaf0; border-radius: 28px; padding: 22px 26px; max-width: 520px; width: 100%; text-align: center;
     box-shadow: 0 10px 40px rgba(0,0,0,.25); max-height: 92vh; max-height: calc(100dvh - 24px); overflow: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  #gefahr { left: 50%; transform: translateX(-50%); top: calc(10px + env(safe-area-inset-top)); display: none; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.85); border-radius: 20px; padding: 4px 12px 4px 6px; font-size: 15px; font-weight: 800; box-shadow: 0 3px 10px rgba(0,0,0,.15); transition: background .3s; }
+  #gefahr .g { font-size: 26px; } #gefahr.gelb { background: #fff1b8; } #gefahr.rot { background: #ffb3b3; animation: puls .5s ease-in-out infinite alternate; }
+  @keyframes puls { to { transform: translateX(-50%) scale(1.08); } }
+  #vig.rot { background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(255,60,60,.42) 100%); }
   #vig { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(70,40,10,.22) 100%); }
   .karte h1 { margin: 0 0 4px; font-size: clamp(30px, 7vw, 44px); color: #e45b4f; letter-spacing: .5px; }
   .karte h2 { margin: 0 0 8px; font-size: 26px; color: #e45b4f; }
@@ -76,9 +84,11 @@
     #ziele { font-size: 12px; padding: 6px 10px; line-height: 1.35; }
     #hinweis { font-size: 13px; padding: 6px 10px; width: min(460px, 46vw); }
     .karte { padding: 12px 20px; max-width: 640px; } .karte p { font-size: 14.5px; margin: 4px 0; } .tiere { font-size: 28px; margin: 0; } .karte h1 { font-size: 30px; } .gross { margin-top: 6px; min-height: 56px; font-size: 21px; }
-    #bSprung { width: 80px; height: 80px; } #bAktion { min-height: 58px; font-size: 15px; }
+    #bSprung { width: 80px; height: 80px; } #bAktion { width: 94px; height: 94px; } #bAktion .ic { font-size: 40px; }
   }
   @media (max-width: 500px) {
+    #gefahr { left: auto; right: calc(10px + env(safe-area-inset-right)); top: calc(102px + env(safe-area-inset-top)); transform: none; font-size: 13px; max-width: 44vw; }
+    #gefahr.rot { animation: none; } #versteckt { top: calc(150px + env(safe-area-inset-top)); left: auto; right: calc(10px + env(safe-area-inset-right)); transform: none; }
     #hinweis { left: calc(12px + env(safe-area-inset-left)); transform: none; bottom: auto; top: calc(var(--zh, 150px) + 18px); width: 62vw; font-size: 13.5px; }
   }
 </style>
@@ -89,6 +99,7 @@
 <div id="touch"></div>
 
 <div id="ziele" class="hud"></div>
+<div id="gefahr" class="hud"><span class="g">👵</span><span id="gefahrT">weit weg</span></div>
 <div id="versteckt" class="hud">🤫 Versteckt!</div>
 <div id="zeit" class="hud">0:00</div>
 <div id="oben" class="hud">
@@ -97,11 +108,11 @@
 </div>
 <div id="hinweis" class="hud"></div>
 <div id="toast" class="hud"></div>
-<div id="stickTipp" class="hud">Hier<br>laufen</div>
+<div id="stickTipp" class="hud">🐾<br>laufen</div>
 <div id="stick"><div id="knopf"></div></div>
 <div id="rechts" class="hud">
   <button id="bAktion" class="tast">🐶 Wuff!</button>
-  <button id="bSprung" class="tast"><span>⤒</span>Springen</button>
+  <button id="bSprung" class="tast" aria-label="Springen"><span>⬆️</span></button>
 </div>
 
 <div id="sStart" class="schirm an">
@@ -128,9 +139,9 @@
 <div id="sErwischt" class="schirm">
   <div class="karte">
     <h2>Erwischt! 👵</h2>
-    <p>„Hab ich dich, kleiner Racker!“ Frau Dutt bringt dich zurück in den Käfig.</p>
-    <p>Kein Problem – probier's gleich nochmal! Tipp: Unter Tischen bist du versteckt. 🤫</p>
-    <button id="bNochmal" class="tast gross">Nochmal! 🐾</button>
+    <p>„Hab ich dich, kleiner Racker!“ Frau Dutt setzt dich zurück zu deiner Box.</p>
+    <p>Kein Problem – alles Geschaffte bleibt! Tipp: Unter Tischen bist du versteckt. 🤫</p>
+    <button id="bNochmal" class="tast gross">Weiter geht's! 🐾</button><br><button id="bNochmalNeu" class="tast klein">Ganz von vorne</button>
   </div>
 </div>
 
@@ -242,6 +253,9 @@ const meshDoor = (() => { const a = [];  // Gittertür: Scharnier bei x=0, Breit
   pushBox(a, 0, .94, -.5, 1, 1, .5, WHITE); pushBox(a, 0, 0, -.5, 1, .06, .5, WHITE); pushBox(a, 0, .47, -.5, 1, .53, .5, WHITE);
   for (let x = .14; x < .9; x += .12) pushBox(a, x, 0, -.4, x + .03, 1, .4, WHITE);
   return makeMesh(a); })();
+const meshCone = (() => { const a = [], N = 14, A = Math.acos(.45);
+  for (let i = 0; i < N; i++) { const a0 = -A + 2 * A * i / N, a1 = -A + 2 * A * (i + 1) / N;
+    a.push(0, 0, 0, 0, 1, 0, 1, 1, 1, Math.sin(a0), 0, Math.cos(a0), 0, 1, 0, 1, 1, 1, Math.sin(a1), 0, Math.cos(a1), 0, 1, 0, 1, 1, 1); } return makeMesh(a); })();
 const meshNetz = (() => { const a = [];
   for (let x = 0; x <= 1.001; x += .125) pushBox(a, x - .012, 0, -.5, x + .012, 1, .5, WHITE);
   for (let y = 0; y <= 1.001; y += .14) pushBox(a, 0, y - .015, -.5, 1, y + .015, .5, WHITE);
@@ -462,7 +476,7 @@ function drawLady(o, t) { const B = mul(T(o.x, o.y, o.z), RY(o.yaw)); const sw =
   ball(B, 0, 1.5, .16, .05, .06, .05, 0xf0b89a); cube(B, 0, 1.43, .155, .09, .02, .02, 0xb5504a);
   const hb = Math.abs(Math.sin(t * 6)) * .06;
   if (o.mode === 'chase') { cube(B, 0, 2.15 + hb, 0, .09, .26, .09, C.red); cube(B, 0, 1.94 + hb, 0, .09, .09, .09, C.red); }
-  else if (o.mode === 'check' || o.mode === 'search') { cube(B, 0, 2.16 + hb, 0, .2, .08, .08, 0xffa62b); cube(B, .07, 2.08 + hb, 0, .08, .14, .08, 0xffa62b); cube(B, 0, 1.92 + hb, 0, .08, .08, .08, 0xffa62b); }
+  else if (o.mode === 'check' || o.mode === 'search' || o.seenT > 0) { cube(B, 0, 2.16 + hb, 0, .2, .08, .08, 0xffa62b); cube(B, .07, 2.08 + hb, 0, .08, .14, .08, 0xffa62b); cube(B, 0, 1.92 + hb, 0, .08, .08, .08, 0xffa62b); }
 }
 function drawSelf(t) {
   const B = mul(T(P.x, P.y, P.z), RY(P.yaw)); const sw = Math.sin(P.walkT * 11) * .07 * P.move;
@@ -526,7 +540,7 @@ function moveBody(o, dx, dz, r, h, stepH) {
     const nx = ax === 'x' ? o.x + d : o.x, nz = ax === 'z' ? o.z + d : o.z;
     const top = overlap(nx, o.y, nz, r, h);
     if (top === null) { o[ax] += d; }
-    else if (o.ground && top - o.y <= stepH && overlap(nx, top + .002, nz, r, h) === null) { o[ax] += d; o.y = top + .002; }
+    else if ((o.ground ? top - o.y <= stepH : (o.vy < 1.5 && top - o.y <= .22)) && overlap(nx, top + .002, nz, r, h) === null) { o[ax] += d; o.y = top + .002; if (!o.ground) { o.vy = 0; o.ground = true; } }
     else o.blocked = true; }
 }
 function vertical(o, dt, r, h) {
@@ -582,7 +596,9 @@ let curHint = null, hintTarget = null;
 function setHint() { const h = hint(); hintTarget = h.p || null; if (h.t !== curHint) { curHint = h.t; $('hinweis').textContent = h.t; } }
 function hint() {
   if (!st.dogFree) return st.bird === 'cage' ? { t: '🐦 Der Vogel nebenan kann durch den Schlitz in seinem Käfig fliegen. Tipp auf den gelben Knopf!', p: [BIRDCAGE.x, 1.7, BIRDCAGE.z] } : { t: 'Der Vogel holt den Schlüssel … 🔑' };
-  if (L.mode === 'chase' && insideHouse(P.x, P.z)) return { t: '🏃 Frau Dutt hat dich gesehen! Schnell unter einen Tisch!' };
+  if (L.mode === 'chase' && insideHouse(P.x, P.z)) { let p = null, bd = 1e9; for (const t of hides) { const cx = (t.x0 + t.x1) / 2, cz = (t.z0 + t.z1) / 2, d = Math.hypot(cx - P.x, cz - P.z); if (d < bd) { bd = d; p = [cx, .4, cz]; } }
+    return { t: '🏃 Frau Dutt hat dich gesehen! Lauf zum Stern unter den Tisch!', p }; }
+  if ((L.mode === 'search' || L.mode === 'check') && isHidden()) return { t: '🤫 Bleib still – gleich geht sie weiter …' };
   const keyP = st.key === 'floor' ? [st.keyPos.x, st.keyPos.y + .5, st.keyPos.z] : null;
   const front = c => [(c.x0 + c.x1) / 2, c.h + .4, c.z1 + .3];
   if (!st.catFree) { if (st.holding === 'key') return { t: '🐱 Geh zum lila Käfig und befrei die Katze!', p: front(CAGES.cat) };
@@ -596,9 +612,10 @@ function hint() {
 let curAct = null, actList = [];
 function setAction(force) { actList = actions(); const a = actList[0];
   const label = a ? a.label : st.holding ? (st.holding === 'key' ? '👄 Schlüssel fallen lassen' : '👄 Maus absetzen') : '🐶 Wuff!';
-  if (label !== curAct || force) { const neu = curAct !== null && label !== curAct && a; curAct = label; const b = $('bAktion'); b.textContent = label;
-    if (neu) { b.classList.remove('neu'); void b.offsetWidth; b.classList.add('neu'); } } }
-function near(x, z, r) { return Math.hypot(P.x - x, P.z - z) < r; }
+  if (label !== curAct || force) { const neu = curAct !== null && label !== curAct && a; curAct = label; const b = $('bAktion'); const i = label.indexOf(' '); b.innerHTML = `<span class="ic">${label.slice(0, i)}</span><small>${label.slice(i + 1)}</small>`; b.classList.toggle('an', !!a); b.setAttribute('aria-label', label);
+    if (neu) { b.classList.remove('neu'); void b.offsetWidth; b.classList.add('neu'); try { if (soundOn && window.speechSynthesis) { const u = new SpeechSynthesisUtterance(label.slice(label.indexOf(' ') + 1)); u.lang = 'de-DE'; u.rate = 1.05; speechSynthesis.cancel(); speechSynthesis.speak(u); } } catch (e) {} } } }
+function near(x, z, r) { const dx = x - P.x, dz = z - P.z, d = Math.hypot(dx, dz); if (d < r) return true;
+  if (d > r * 1.4) return false; return (Math.sin(P.yaw) * dx + Math.cos(P.yaw) * dz) / (d || 1) > .7; }
 function actions() {
   const a = []; if (mode !== 'play') return a;
   if (!st.dogFree) { if (st.bird === 'cage' && near(BIRDCAGE.x, BIRDCAGE.z, 1.7)) a.push({ label: '🐦 Vogel, hol den Schlüssel!', fn: birdFetch }); return a; }
@@ -666,14 +683,15 @@ function ladySees() {
   return los(L.x, L.y + 1.55, L.z, P.x, P.y + .3, P.z); }
 function updateLady(dt) {
   const seen = ladySees();
-  if (seen) { L.seenT += dt; if (L.mode !== 'chase' && L.seenT > .25) { L.mode = 'chase'; st.chaseCount++; SND.alarm(); toast('„Halt! Stehen bleiben!“ 👵 Versteck dich!', 2.4, true); } if (L.mode === 'chase') { L.lx = P.x; L.lz = P.z; L.lostT = 0; } }
+  if (seen) { L.seenT += dt; if (L.mode !== 'chase' && L.seenT > .6) { L.mode = 'chase'; L.chaseT = 0; st.chaseCount++; SND.alarm(); toast('„Halt! Stehen bleiben!“ 👵 Versteck dich!', 2.4, true); } if (L.mode === 'chase') { L.lx = P.x; L.lz = P.z; L.lostT = 0; } }
   else L.seenT = 0;
+  L.chaseT = (L.chaseT || 0) + dt;
   let tx = null, tz = null, sp = 0;
   if (L.mode === 'patrol') { const w = WP[L.wp]; tx = w[0]; tz = w[1]; sp = 1.05;
     if (Math.hypot(tx - L.x, tz - L.z) < .2) { L.wait += dt; tx = null; L.yaw += Math.sin(time * 2) * dt * 1.2; if (L.wait > 1.3) { L.wait = 0; L.wp = (L.wp + 1) % WP.length; } } }
   else if (L.mode === 'chase' || L.mode === 'check') { tx = L.lx; tz = L.lz; sp = L.mode === 'chase' ? 2.05 : 1.4;
     if (!seen) L.lostT += dt;
-    if (Math.hypot(tx - L.x, tz - L.z) < .5 || L.lostT > 3.2) { if (L.mode === 'chase' && !seen) toast('„Hmpf! Wo ist er denn hin?“ 👵', 2); L.mode = 'search'; L.searchT = 2.4; tx = null; } }
+    if ((!seen || L.mode === 'check') && Math.hypot(tx - L.x, tz - L.z) < .5 || L.lostT > 3.2) { if (L.mode === 'chase' && !seen) { toast(isHidden() ? 'Puh! Gut versteckt! 😅' : '„Hmpf! Wo ist er denn hin?“ 👵', 2); if (isHidden()) SND.pling(); } L.mode = 'search'; L.searchT = 2.4; tx = null; } }
   else if (L.mode === 'search') { L.searchT -= dt; L.yaw += dt * 2.2;
     if (L.searchT <= 0) { let bi = 0, bd = 1e9; WP.forEach((w, i) => { const d = Math.hypot(w[0] - L.x, w[1] - L.z); if (d < bd) { bd = d; bi = i; } }); L.wp = bi; L.mode = 'patrol'; } }
   if (tx !== null) { tx = clamp(tx, .45, 13.55); tz = clamp(tz, .45, 9.55);
@@ -684,7 +702,9 @@ function updateLady(dt) {
       if (prog < s * .3) { L.stuck += dt; if (L.stuck > 1.2) { L.stuck = 0; if (L.mode === 'patrol') L.wp = (L.wp + 1) % WP.length; else { L.mode = 'search'; L.searchT = 1.5; } } } else L.stuck = 0; } }
   else L.moving = 0;
   vertical(L, dt, .3, 1.7);
-  if (st.dogFree && !isHidden() && insideHouse(P.x, P.z) && Math.hypot(P.x - L.x, P.z - L.z) < .72 && Math.abs(P.y - L.y) < 1.2) caught();
+  if (st.dogFree && !isHidden() && insideHouse(P.x, P.z) && Math.hypot(P.x - L.x, P.z - L.z) < .62 && Math.abs(P.y - L.y) < 1.2) {
+    if (L.mode === 'chase' && L.chaseT > .9) caught();
+    else if (L.mode !== 'chase') { L.mode = 'chase'; L.chaseT = 0; L.lx = P.x; L.lz = P.z; L.lostT = 0; st.chaseCount++; SND.alarm(); toast('„Huch! Wer bist denn du?“ 👵 Lauf!', 2, true); } }
 }
 function caught() { mode = 'caught'; SND.oops(); $('sErwischt').classList.add('an'); }
 
@@ -707,14 +727,19 @@ function updateFollower(f, dt) {
 function update(dt) {
   time += dt; st.time += dt;
   // Eingabe
-  let fw = -inp.jy, sd = inp.jx; const k = inp.keys;
+  let fw = -inp.jy, sd = inp.jx * .55; const k = inp.keys;
   if (k.KeyW || k.ArrowUp) fw += 1; if (k.KeyS || k.ArrowDown) fw -= 1; if (k.KeyD) sd += 1; if (k.KeyA) sd -= 1;
   if (k.ArrowLeft || k.KeyQ) P.yaw += 2.3 * dt; if (k.ArrowRight) P.yaw -= 2.3 * dt;
-  P.yaw -= inp.jx * 1.5 * dt * (Math.abs(inp.jy) < .9 ? 1 : .5);
+  P.yaw -= inp.jx * Math.abs(inp.jx) * 2.0 * dt;
   let mag = Math.hypot(fw, sd); if (mag > 1) { fw /= mag; sd /= mag; mag = 1; }
+  { const ls = 1 - Math.exp(-dt * 28), ux = lookDX * ls, uy = lookDY * ls; lookDX -= ux; lookDY -= uy;
+    P.yaw -= ux; P.pitch = clamp(P.pitch - uy, -1.0, .75);
+    lookT += dt; if (lookId === null && lookT > .8 && mag > .2) P.pitch += (-.12 - P.pitch) * Math.min(1, dt * 2.2); }
   const sx = Math.sin(P.yaw), cz = Math.cos(P.yaw);
   const vx = (sx * fw - cz * sd) * SPEED, vz = (cz * fw + sx * sd) * SPEED;
-  if (inp.jumpQ) { inp.jumpQ = false; if (P.ground) { P.vy = JUMPV; P.ground = false; SND.jump(); } }
+  if (inp.jumpQ) { inp.jumpQ = false; P.jbuf = .15; }
+  P.coyote = P.ground ? .12 : (P.coyote || 0) - dt; P.jbuf = (P.jbuf || 0) - dt;
+  if (P.jbuf > 0 && P.coyote > 0) { P.vy = JUMPV; P.ground = false; P.coyote = 0; P.jbuf = 0; SND.jump(); }
   if (inp.actQ) { inp.actQ = false; doAction(); }
   const n = Math.max(1, Math.ceil(dt / .012)), h = dt / n;
   for (let i = 0; i < n; i++) { moveBody(P, vx * h, vz * h, PR, PH, .32); vertical(P, h, PR, PH); }
@@ -731,7 +756,7 @@ function update(dt) {
   updateParts(dt);
   if (st.dogFree) updateLady(dt);
   // Draußen?
-  if (!st.outside && P.z > 10.4) { st.outside = true; SND.pling(); burst(P.x + Math.sin(P.yaw) * 1.5, 1, P.z + Math.cos(P.yaw) * 1.5, 30); toast('Du bist draußen! 🌞 Ab ins Baumhaus!', 2.6); renderGoals(); }
+  if (!st.outside && P.z > 10.4) { st.outside = true; L.mode = 'check'; L.lx = 6.6; L.lz = 9.3; L.lostT = 0; setTimeout(() => { if (mode === 'play') toast('„Nanu, wer ist denn da ausgebüxt?!“ 👵 Schnell ins Baumhaus!', 2.6, true); }, 2800); SND.pling(); burst(P.x + Math.sin(P.yaw) * 1.5, 1, P.z + Math.cos(P.yaw) * 1.5, 30); toast('Du bist draußen! 🌞 Ab ins Baumhaus!', 2.6); renderGoals(); }
   const onPlat = P.y > PLATFORM.y && P.x > PLATFORM.x0 && P.x < PLATFORM.x1 && P.z > PLATFORM.z0 && P.z < PLATFORM.z1;
   if (onPlat && !st.won) {
     const miss = []; if (!st.catFree) miss.push('🐱 Katze'); if (st.mouse === 'box') miss.push('🐭 Maus');
@@ -741,10 +766,16 @@ function update(dt) {
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').classList.remove('zeig'); }
   $('versteckt').style.display = st.dogFree && isHidden() ? 'block' : 'none';
   const s = Math.floor(st.time); $('zeit').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-  hintClock -= dt; if (hintClock <= 0) { hintClock = .3; setHint(); }
+  hintClock -= dt; if (hintClock <= 0) { hintClock = .3; setHint(); updGefahr(); }
+  if (st.dogFree && insideHouse(L.x, L.z) && L.moving) { const dd = Math.hypot(P.x - L.x, P.z - L.z); stepT -= dt * (L.mode === 'chase' ? 1.9 : 1);
+    if (stepT <= 0) { stepT = .55; if (dd < 7) tone(140, 90, .08, 'triangle', .1 * (1 - dd / 7) + .01); } }
   setAction(false);
 }
-let hintClock = 0;
+let hintClock = 0, stepT = 0, gefahrS = '';
+function updGefahr() { const e = $('gefahr'); if (!st.dogFree || st.won || !insideHouse(P.x, P.z) && L.mode !== 'chase') { e.style.display = 'none'; $('vig').classList.remove('rot'); gefahrS = ''; return; }
+  e.style.display = 'flex'; const d = Math.hypot(P.x - L.x, P.z - L.z);
+  const s = L.mode === 'chase' ? 'rot' : (L.mode === 'check' || L.mode === 'search' || d < 3.5) ? 'gelb' : '';
+  if (s !== gefahrS) { gefahrS = s; e.className = 'hud ' + s; $('gefahrT').textContent = s === 'rot' ? 'Sie sieht dich! Versteck dich!' : s === 'gelb' ? (L.mode === 'patrol' ? 'ganz nah!' : 'sucht …') : 'weit weg'; $('vig').classList.toggle('rot', s === 'rot'); } }
 function win() { st.won = true; mode = 'won'; winT = 0; renderGoals(); SND.win(); $('toast').classList.remove('zeig'); $('hinweis').textContent = '🎉 Geschafft!';
   const spots = [[11.4, 16.2], [12.8, 16.1], [13.0, 17.9], [11.2, 18.0], [12.0, 15.9], [12.9, 17.0]];
   const list = ['bird', 'cat', 'mouse', 'ham', 'kit1', 'kit2'].filter(k => F[k].free || (k === 'mouse' && st.mouse !== 'box'));
@@ -753,11 +784,14 @@ function win() { st.won = true; mode = 'won'; winT = 0; renderGoals(); SND.win()
   const extra = (st.hamFree ? 1 : 0) + (st.kitFree ? 1 : 0); const t = Math.round(st.time);
   const best = save.best && save.best < t ? save.best : t; save.best = best; save.extra = Math.max(save.extra || 0, extra);
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
-  $('siegSterne').textContent = '⭐⭐⭐' + '🌟'.repeat(extra);
+  const s2 = st.chaseCount === 0 ? 1 : 0, s3 = t < 240 ? 1 : 0, sn = 1 + s2 + s3; save.sterne = Math.max(save.sterne || 0, sn);
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  $('siegSterne').textContent = '⭐'.repeat(sn) + '☆'.repeat(3 - sn) + '🌟'.repeat(extra);
   $('siegTiere').textContent = '🐶 🐦 🐱 🐭' + (st.hamFree ? ' 🐹' : '') + (st.kitFree ? ' 🐱🐱' : '');
   const zeit = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
   $('siegText').innerHTML = `Zeit: <b>${zeit}</b> (Rekord: ${Math.floor(best / 60)}:${String(best % 60).padStart(2, '0')})<br>` +
-    (extra === 2 ? 'Wow, du hast sogar alle Extra-Freunde gerettet! 🐹🐱🐱' : 'Tipp: Mit dem Schlüssel kannst du auch den Hamster und die Babykatzen befreien!');
+    (extra === 2 ? 'Wow, du hast sogar alle Extra-Freunde gerettet! 🐹🐱🐱' : 'Tipp: Mit dem Schlüssel kannst du auch den Hamster und die Babykatzen befreien!') +
+    (!s2 ? '<br>🥷 Schaffst du\'s, ohne gesehen zu werden?' : '') + (!s3 ? '<br>⏱ Schaffst du\'s in unter 4 Minuten?' : '');
   setTimeout(() => { if (mode === 'won') $('sSieg').classList.add('an'); }, 2200); }
 
 // ===================== Rendern =====================
@@ -808,6 +842,7 @@ function render() {
   // Durchsichtiges zuletzt
   gl.enable(gl.BLEND); gl.depthMask(false);
   drawShadow(L.x, L.y, L.z, .6);
+  if (st.dogFree && mode === 'play' && insideHouse(L.x, L.z)) draw(meshCone, TRS(L.x, .03, L.z, L.yaw, 0, 0, 6.2, 1, 6.2), L.mode === 'chase' ? 0xff5050 : 0xffe14d, L.mode === 'chase' ? .28 : .16);
   for (const k in F) { const f = F[k]; if (k === 'mouse' && st.mouse === 'mouth') continue; if (k === 'bird' && !f.free && !f.anim) continue; drawShadow(f.x, k === 'bird' ? groundBelow(f) : f.y, f.z, k === 'bird' ? .25 : k.startsWith('kit') ? .3 : .4); }
   gl.depthMask(true);
   for (const b of bushes) { const inside = Math.hypot(eye[0] - b.x, eye[2] - b.z) < b.r * 1.05 && eye[1] < 1.3;
@@ -828,17 +863,21 @@ function drawDogBody(B) { ball(B, 0, .3, 0, .34, .3, .5, C.dog); ball(B, 0, .48,
 
 // ===================== Eingabe =====================
 const layer = $('touch'), stick = $('stick'), knopf = $('knopf');
+let lookDX = 0, lookDY = 0, lookT = 9;
 let joyId = null, joyOx = 0, joyOy = 0, lookId = null, lookX = 0, lookY = 0;
 layer.addEventListener('pointerdown', e => { if (mode !== 'play') return; e.preventDefault(); ac();
   try { layer.setPointerCapture(e.pointerId); } catch (_) {}
-  if (e.pointerType !== 'mouse' && e.clientX < innerWidth * .45 && joyId === null) { joyId = e.pointerId; joyOx = e.clientX; joyOy = e.clientY;
+  if (e.pointerType !== 'mouse' && e.clientX < innerWidth * .45 && joyId === null) { joyId = e.pointerId; joyOx = Math.max(72, e.clientX); joyOy = clamp(e.clientY, 72, innerHeight - 72);
     stick.style.left = joyOx + 'px'; stick.style.top = joyOy + 'px'; stick.style.display = 'block'; knopf.style.transform = ''; $('stickTipp').style.display = 'none'; }
   else if (lookId === null) { lookId = e.pointerId; lookX = e.clientX; lookY = e.clientY; } });
 layer.addEventListener('pointermove', e => {
-  if (e.pointerId === joyId) { let dx = e.clientX - joyOx, dy = e.clientY - joyOy; const m = Math.hypot(dx, dy), R = 52; if (m > R) { dx *= R / m; dy *= R / m; }
-    inp.jx = Math.abs(dx) < 6 ? 0 : dx / R; inp.jy = Math.abs(dy) < 6 ? 0 : dy / R; knopf.style.transform = `translate(${dx}px,${dy}px)`; }
+  if (e.pointerId === joyId) { const R = 58, DZ = .14; let dx = e.clientX - joyOx, dy = e.clientY - joyOy, m = Math.hypot(dx, dy);
+    if (m > R * 1.35) { const f = (m - R * 1.35) / m; joyOx += dx * f; joyOy += dy * f; stick.style.left = joyOx + 'px'; stick.style.top = joyOy + 'px'; dx = e.clientX - joyOx; dy = e.clientY - joyOy; m = Math.hypot(dx, dy); }
+    const kx = m > R ? dx * R / m : dx, ky = m > R ? dy * R / m : dy, n = Math.min(1, m / R);
+    const out = n < DZ ? 0 : Math.pow(Math.min(1, (n - DZ) / (.85 - DZ)), 1.3);
+    inp.jx = n ? kx / R / n * out : 0; inp.jy = n ? ky / R / n * out : 0; knopf.style.transform = `translate(${kx}px,${ky}px)`; }
   else if (e.pointerId === lookId) { const dx = e.clientX - lookX, dy = e.clientY - lookY; lookX = e.clientX; lookY = e.clientY;
-    const k = e.pointerType === 'mouse' ? .005 : .0068; P.yaw -= dx * k; P.pitch = clamp(P.pitch - dy * k, -1.25, .9); } });
+    const k = e.pointerType === 'mouse' ? .005 : clamp(2.7 / Math.min(innerWidth, innerHeight), .0028, .0075); lookDX += dx * k; lookDY += dy * k * .8; lookT = 0; } });
 const pUp = e => { if (e.pointerId === joyId) { joyId = null; inp.jx = inp.jy = 0; stick.style.display = 'none'; } if (e.pointerId === lookId) lookId = null; };
 layer.addEventListener('pointerup', pUp); layer.addEventListener('pointercancel', pUp); layer.addEventListener('lostpointercapture', pUp);
 function tbtn(id, fn) { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); b.classList.add('dr'); fn(); });
@@ -861,12 +900,19 @@ document.addEventListener('dblclick', e => e.preventDefault());
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') pause(true); });
 function pause(on) { mode = on ? 'pause' : 'play'; $('sPause').classList.toggle('an', on); inp.keys = {}; }
-function start() { ac(); reset(); mode = 'play'; time = 0; ['sStart', 'sErwischt', 'sSieg', 'sPause'].forEach(id => $(id).classList.remove('an'));
+function start() { ac(); try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch (e) {} reset(); mode = 'play'; time = 0; ['sStart', 'sErwischt', 'sSieg', 'sPause'].forEach(id => $(id).classList.remove('an'));
   $('stickTipp').style.display = matchMedia('(pointer: coarse)').matches ? 'flex' : 'none';
   toast('Du sitzt im Käfig! 🐶 Der Vogel nebenan kann helfen.', 3.2); }
-$('bLos').addEventListener('click', start); $('bNochmal').addEventListener('click', start); $('bSiegNochmal').addEventListener('click', start);
+$('bLos').addEventListener('click', start); $('bNochmal').addEventListener('click', retry); $('bNochmalNeu').addEventListener('click', start);
+function retry() { ac(); mode = 'play'; $('sErwischt').classList.remove('an');
+  if (st.holding === 'key') { st.holding = null; st.key = 'floor'; st.keyPos = { x: 1.3, y: 0, z: 2.4 }; }
+  if (st.holding === 'mouse') { st.holding = null; st.mouse = 'free'; F.mouse.free = true; F.mouse.x = 1.6; F.mouse.y = 0; F.mouse.z = 2.4; }
+  Object.assign(P, { x: 1.1, y: 0, z: 2.1, vy: 0, yaw: 0, pitch: -.12 });
+  Object.assign(L, { x: 9.2, y: 0, z: 8.6, mode: 'patrol', wp: 1, seenT: 0, lostT: 0, wait: -2, chaseT: 0 });
+  trail.length = 0; for (const k in F) { const f = F[k]; if (f.free && !f.anim && !f.ride && !(k === 'mouse' && st.mouse !== 'free')) { f.x = P.x + (Math.random() - .5) * .6; f.z = P.z + .4; f.y = k === 'bird' ? 1 : 0; } }
+  toast('Zurück bei deiner Box – alles Geschaffte bleibt! 🐾', 2.6); setHint(); setAction(true); } $('bSiegNochmal').addEventListener('click', start);
 $('bWeiter').addEventListener('click', () => pause(false)); $('bNeu').addEventListener('click', start);
-if (save.best) $('rekord').textContent = `Dein Rekord: ${Math.floor(save.best / 60)}:${String(save.best % 60).padStart(2, '0')} ⭐`;
+if (save.best) $('rekord').textContent = `Dein Rekord: ${Math.floor(save.best / 60)}:${String(save.best % 60).padStart(2, '0')} ` + '⭐'.repeat(save.sterne || 1);
 
 // ===================== Schleife =====================
 reset();
@@ -879,7 +925,7 @@ function frame(now) { const raw = (now - last) / 1000, dt = Math.min(.05, raw); 
 requestAnimationFrame(frame);
 
 // Für automatische Tests
-window.__pfote = { get qual() { return qual; }, parts: () => PARTS.length, get st() { return st; }, get P() { return P; }, get L() { return L; }, get F() { return F; }, get mode() { return mode; },
+window.__pfote = { retry: () => retry(), get qual() { return qual; }, parts: () => PARTS.length, get st() { return st; }, get P() { return P; }, get L() { return L; }, get F() { return F; }, get mode() { return mode; },
   actions: () => actions().map(a => a.label), act: () => doAction(), start, step(n = 60) { for (let i = 0; i < n; i++) update(1 / 60); render(); },
   tp(x, y, z, yaw) { P.x = x; P.y = y; P.z = z; P.vy = 0; if (yaw !== undefined) P.yaw = yaw; }, ladyAway() { L.x = 13; L.z = 9; L.mode = 'patrol'; L.wp = 2; }, hidden: isHidden };
 </script>
