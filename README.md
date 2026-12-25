@@ -5,6 +5,7 @@ Kleine Spiele für Kinder – zum Ausprobieren im Browser, gemacht fürs iPad.
 **Spielen:** https://phillippurrer.github.io/Game-Center/
 
 - **Christkindlmarkt** – Christbäume fällen, netzen und auf Weihnachtsmärkten verkaufen – von der Pötschen bis zum Rathausplatz.
+- **Pfoten-Ausbruch** – Als kleiner Hund mit Vogel, Katze und Maus aus dem Tierheim fliehen – und die strenge Frau Dutt austricksen. (3D, aus Hundesicht)
 - **Bello hütet!** – Treib mit Hütehund Bello die Schafe über Brücken und durch den Wald ins Gatter.
 - **Farbenfroh-Farm** – Züchte Kaninchen, Hühner, Schafe und Ponys – und entdecke die Sagen-Tiere aus Opas Zuchtbuch.
 - **Pfotenhof** – Hilf Tante Resi im Tierheim: Tiere pflegen, ihr Vertrauen gewinnen und ein Zuhause finden.
